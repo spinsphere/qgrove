@@ -1,0 +1,11 @@
+{
+  // qgrove-probe — distributed TLS/PQC posture scanner (Cloudflare Worker).
+  // Free-tier only. cloudflare:sockets is a built-in module (no compat flag needed).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qgrove-probe",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "observability": {
+    "enabled": true
+  }
+}
