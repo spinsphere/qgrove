@@ -1,42 +1,42 @@
 # qgrove — PQC posture measurement summary
 
-_Generated 2026-07-16. 8486 result rows (5834 breadth, 2652 depth)._
+_Generated 2026-07-17. 47294 result rows (13784 breadth, 33510 depth)._
 
 ## Scan completeness (breadth)
 
 | value | count | share |
 |---|---:|---:|
-| ok | 3373 | 57.8% |
-| cf_blocked | 2012 | 34.5% |
-| ok_hrr | 193 | 3.3% |
-| timeout | 193 | 3.3% |
-| closed_no_data | 39 | 0.7% |
-| alert | 21 | 0.4% |
-| incomplete | 3 | 0.1% |
+| ok | 8017 | 58.2% |
+| cf_blocked | 4569 | 33.1% |
+| ok_hrr | 623 | 4.5% |
+| timeout | 348 | 2.5% |
+| closed_no_data | 162 | 1.2% |
+| alert | 62 | 0.4% |
+| incomplete | 3 | 0.0% |
 
 
-**Reachable (ok/ok_hrr): 3566/5834 (61.1%). Cloudflare-fronted & unmeasurable (cf_blocked): 2012 (34.5%).**
+**Reachable (ok/ok_hrr): 8640/13784 (62.7%). Cloudflare-fronted & unmeasurable (cf_blocked): 4569 (33.1%).**
 
 ## Key-exchange group distribution (overall, breadth, reachable)
 
 | value | count | share |
 |---|---:|---:|
-| x25519 | 1496 | 55.9% |
-| X25519MLKEM768 | 988 | 36.9% |
-| secp256r1 | 92 | 3.4% |
-| secp521r1 | 53 | 2.0% |
-| secp384r1 | 48 | 1.8% |
+| x25519 | 3064 | 51.3% |
+| X25519MLKEM768 | 2281 | 38.2% |
+| secp384r1 | 297 | 5.0% |
+| secp256r1 | 172 | 2.9% |
+| secp521r1 | 154 | 2.6% |
 
-**Headline (of TLS-1.3-capable reachable endpoints): hybrid PQC 988/2677 (36.9%) vs classical 1689/2677 (63.1%).**
+**Headline (of TLS-1.3-capable reachable endpoints): hybrid PQC 2281/5968 (38.2%) vs classical 3687/5968 (61.8%).**
 
-Denominator note: 3566 reachable; 2677 negotiated TLS 1.3 (have a key_share group), 889 negotiated TLS 1.2 only (24.9% of reachable, cannot do PQC). Hybrid PQC as a share of ALL reachable = 27.7%.
+Denominator note: 8640 reachable; 5968 negotiated TLS 1.3 (have a key_share group), 2672 negotiated TLS 1.2 only (30.9% of reachable, cannot do PQC). Hybrid PQC as a share of ALL reachable = 26.4%.
 
 ## Hybrid-PQC adoption by sector (breadth, reachable)
 
 | sector | reachable | hybrid | share |
 |---|---:|---:|---:|
+| government | 3764 | 1477 | 39.2% |
 | general | 1459 | 578 | 39.6% |
-| government | 473 | 184 | 38.9% |
 | telecom | 157 | 45 | 28.7% |
 | healthcare | 140 | 38 | 27.1% |
 | energy | 139 | 42 | 30.2% |
@@ -50,8 +50,8 @@ Denominator note: 3566 reachable; 2677 negotiated TLS 1.3 (have a key_share grou
 
 | jurisdiction | reachable | hybrid | share |
 |---|---:|---:|---:|
+| US | 3904 | 1533 | 39.3% |
 | unknown | 1459 | 578 | 39.6% |
-| US | 613 | 240 | 39.2% |
 | INT | 73 | 26 | 35.6% |
 | GB | 47 | 13 | 27.7% |
 | FR | 39 | 9 | 23.1% |
@@ -75,27 +75,37 @@ Denominator note: 3566 reachable; 2677 negotiated TLS 1.3 (have a key_share grou
 
 | colo | country | reachable | hybrid | share |
 |---|---|---:|---:|---:|
+| MAD | ES | 1801 | 587 | 32.6% |
+| ORD | US | 1793 | 583 | 32.5% |
+| VIE | AT | 1783 | 583 | 32.7% |
+| NRT | JP | 1767 | 583 | 33.0% |
+| LAX | US | 1762 | 584 | 33.1% |
+| AMS | NL | 1758 | 575 | 32.7% |
+| KIX | JP | 1738 | 580 | 33.4% |
+| AKL | NZ | 1723 | 560 | 32.5% |
 | ATL | US | 186 | 69 | 37.1% |
 | MXP | IT | 185 | 68 | 36.8% |
 | CDG | FR | 177 | 65 | 36.7% |
-| LAX | US | 176 | 67 | 38.1% |
 | SIN | SG | 154 | 54 | 35.1% |
-| AKL | NZ | 127 | 39 | 30.7% |
-| AMS | NL | 127 | 39 | 30.7% |
-| NRT | JP | 122 | 39 | 32.0% |
 
 ## Cross-vantage variance (depth) — the headline result
 
-- Depth-subsample domains reachable from **>=5 distinct colos**: **154**
-- ...that returned a **different key_exchange group** depending on vantage: **0** (0.0%)
-- ...that **flipped between classical and hybrid PQC** across vantages (HNDL-relevant): **0** (0.0%)
+- Depth-subsample domains reachable from **>=5 distinct colos**: **1787**
+- ...that returned a **different key_exchange group** depending on vantage: **3** (0.2%)
+- ...that **flipped between classical and hybrid PQC** across vantages (HNDL-relevant): **3** (0.2%)
+
+Examples (domain -> {colo: group}):
+
+- `imf.org` -> {"AMS": "x25519", "KIX": "x25519", "NRT": "x25519", "VIE": "x25519", "ORD": "x25519", "AKL": "x25519", "MAD": "X25519MLKEM768", "LAX": "x25519"}
+- `thefp.com` -> {"AMS": "X25519MLKEM768", "KIX": "x25519", "NRT": "X25519MLKEM768", "VIE": "X25519MLKEM768", "ORD": "X25519MLKEM768", "AKL": "x25519", "MAD": "X25519MLKEM768", "LAX": "X25519MLKEM768"}
+- `cookieconfirm.com` -> {"AMS": "x25519", "KIX": "x25519", "NRT": "x25519", "VIE": "x25519", "ORD": "x25519", "AKL": "x25519", "MAD": "X25519MLKEM768", "LAX": "x25519"}
 
 ## Negotiated TLS version (breadth, reachable)
 
 | value | count | share |
 |---|---:|---:|
-| TLS 1.3 | 2677 | 75.1% |
-| TLS 1.2 | 888 | 24.9% |
+| TLS 1.3 | 5968 | 69.1% |
+| TLS 1.2 | 2671 | 30.9% |
 | TLS 1.0 | 1 | 0.0% |
 
 ## Certificate signature algorithm (cert probe sample)

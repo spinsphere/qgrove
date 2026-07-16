@@ -29,21 +29,48 @@ Self-own worth recording: several apparent "throttle stalls" during development 
 killed its own shell before killing the target, leaving collectors alive), which doubled my
 request rate into the limiter. Once cleaned up, a single paced driver runs fine.
 
-## 3. The headline variance result is (so far) a NULL — and that's a real finding
+## 3. The headline variance result is a NEAR-NULL — and that's a real finding
 
-Across the depth-subsample domains reachable from ≥5 vantages, **0 returned a different
-key-exchange group depending on vantage** in this session's slice. The brief anticipated this:
-a null result "would validate single-vantage methodology generally," which is genuinely useful.
+**FULL DEPTH PASS COMPLETE: 32,000 probes (4,000 domains × 8 vantages).** Of the **1,787**
+domains reachable from ≥5 distinct colos, only **3 (0.17%)** returned a different key-exchange
+group depending on vantage — `imf.org`, `thefp.com`, `cookieconfirm.com`, all classical↔hybrid
+flips. The brief anticipated this: a null result "would validate single-vantage methodology
+generally," which is genuinely useful.
 
-**But there is a crucial caveat.** An early spot-check of `www.amazon.com` DID show
-vantage-dependent groups (classical from some North-American colos, hybrid from Europe/Asia) —
-*except* that repeated probes of the same domain from the *same* colo also flipped. So the
-apparent "geographic variance" was **substantially load-balancer heterogeneity** (a big site
-fanning out to a pool of non-identical origins/edges), **not** a stable per-region policy
-difference. Properly separating the two requires an **intra-vantage repeat-probe control** that
-this session did not run at scale. Treat the variance numbers as an *upper bound on stable
-geographic variance* and a lower bound on total observed flappiness. This is the finding most
-likely to draw reviewer scrutiny, and it should be stated exactly this way in the paper.
+**Independent corroboration:** the hybrid-PQC share per colo is near-identical across all eight
+vantages — MAD 32.6%, ORD 32.5%, VIE 32.7%, NRT 33.0%, LAX 33.1%, AMS 32.7%, KIX 33.4%,
+AKL 32.5% (spread <1 percentage point over ~1,750 probes each). Two independent framings
+(per-domain agreement and per-colo aggregate) agree: **negotiated PQC posture is essentially
+vantage-invariant.** For the HNDL threat model this means a single-vantage measurement of
+key-exchange posture generalises — you do not need global vantage coverage to characterise it.
+
+### The load-balancer confound — and the repeat-probe control that resolves it
+
+An early spot-check of `www.amazon.com` showed vantage-dependent groups (classical from some
+North-American colos, hybrid from Europe/Asia) — *except* repeated probes from the *same* colo
+also flipped. Large sites fan out to heterogeneous origin/edge pools, so a single probe per
+(domain × vantage) **conflates load-balancer heterogeneity with geographic policy**.
+
+**We ran the control.** Each of the 3 divergent domains was re-probed **6× per vantage** from
+weur/MAD and oc/AKL (2026-07-17). Result — the 0.17% splits cleanly:
+
+| domain | MAD (6 probes) | AKL (6 probes) | verdict |
+|---|---|---|---|
+| `imf.org` | x25519 ×6 (stable) | x25519 ×6 (stable) | **LB flap** — the single earlier hybrid reading at MAD did not reproduce |
+| `thefp.com` | X25519MLKEM768 ×6 | X25519MLKEM768 ×6 | **LB flap** — earlier classical readings at AKL/KIX did not reproduce |
+| `cookieconfirm.com` | X25519MLKEM768 ×6 | x25519 ×6 | **REAL geographic variance** — stable and different per region |
+
+So of 1,787 domains observed from ≥5 vantages:
+- **0.17% (3)** showed *any* between-vantage difference on single probes;
+- on re-test, **2 of those 3 were load-balancer flapping**, not geography;
+- **~1 domain (≈0.06%)** shows genuine, reproducible, stable geographic variance.
+
+**State it this way in the paper:** single-probe cross-vantage difference is an *upper bound*
+(0.17%); reproducible geographic variance is **≈0.06%**. Both round to "negotiated PQC posture
+is vantage-invariant." The residual caveat: the control was run on the 3 flagged domains, not on
+a random sample of the 1,784 agreeing ones (agreement across 8 vantages is already strong
+evidence of stability, and a flapping domain would have to flap *identically* everywhere to
+produce false agreement).
 
 ## 4. Other threats to validity / things to disclose
 

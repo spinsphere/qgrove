@@ -165,7 +165,9 @@ async function handleStatus(url, env) {
 async function handleExport(url, env) {
   const run_id = url.searchParams.get("run_id");
   const cursor = url.searchParams.get("cursor") || undefined;
-  const limit = Math.min(parseInt(url.searchParams.get("limit") || "200", 10) || 200, 400);
+  // Keep this SMALL: each listed object is a separate R2 get; a large page blows the
+  // invocation's time/resource budget and returns 503. 25/page is empirically reliable.
+  const limit = Math.min(parseInt(url.searchParams.get("limit") || "25", 10) || 25, 50);
   const listed = await env.BUCKET.list({ prefix: `${run_id}/results/`, cursor, limit });
   const parts = [];
   for (const obj of listed.objects) {

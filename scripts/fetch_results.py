@@ -12,7 +12,7 @@ def main():
     total = 0
     with open(out, "w") as f:
         while True:
-            q = {"run_id": run_id, "limit": "300"}
+            q = {"run_id": run_id, "limit": "25"}
             if cursor:
                 q["cursor"] = cursor
             req = urllib.request.Request(f"{WORKER}/export?{urllib.parse.urlencode(q)}", headers=UA)
