@@ -151,10 +151,13 @@ def run_depth(args):
 
     state = load_state(args.out + ".state")
     bsize = 25 if args.cert else 50
+    chunks = list(chunk(sub, bsize))
+    # Interleave region-outer -> batch-outer: process batch i across ALL regions before batch i+1,
+    # so the first domains get all vantages quickly and partial runs still yield full-vantage rows.
     jobs = []  # (region, idx, domains, shard)
-    for region in regions:
-        for i, b in enumerate(chunk(sub, bsize)):
-            jobs.append((region, i, b, i % 8))
+    for i, b in enumerate(chunks):
+        for ri, region in enumerate(regions):
+            jobs.append((region, i, b, ri % 8))
     jobs = [j for j in jobs if batch_key(args.run_id, f"d-{j[0]}", j[1]) not in state]
     print(f"  {len(jobs)} depth batches to run ({len(state)} already done)")
 
@@ -163,7 +166,7 @@ def run_depth(args):
         region, idx, doms, shard = job
         try:
             ramp_stagger(args.concurrency, args.pace)
-            body = {"domains": doms, "cert": args.cert, "run_id": args.run_id, "pass": "depth"}
+            body = {"domains": doms, "cert": args.cert, "run_id": args.run_id, "pass": "depth", "timeoutMs": args.timeout_ms}
             data = post("/scan-at", params={"region": region, "shard": shard}, body=body)
             rows = data.get("rows", [])
             write_rows(args.out, rows, {"region_hint": region})
@@ -197,6 +200,7 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--pace", type=float, default=0.0, help="seconds between submissions (paced sequential mode)")
+    ap.add_argument("--timeout-ms", dest="timeout_ms", type=int, default=10000, help="per-probe timeout in the worker")
     args = ap.parse_args()
     t0 = time.time()
     (run_breadth if args.mode == "breadth" else run_depth)(args)

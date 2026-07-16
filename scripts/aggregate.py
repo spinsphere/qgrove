@@ -109,7 +109,13 @@ def main():
     okn = sum(kg.values())
     A(dist_table(kg, okn))
     ks = kex_split(breadth)
-    A(f"\n**Headline: hybrid PQC {ks['hybrid']}/{okn} ({pct(ks['hybrid'],okn)}) vs classical {ks.get('classical',0)}/{okn} ({pct(ks.get('classical',0),okn)}).**\n")
+    reachable_total = sum(1 for r in breadth if r["status"] in REACH_OK)
+    tls12_only = reachable_total - okn  # reachable but negotiated TLS 1.2 -> cannot do PQC
+    A(f"\n**Headline (of TLS-1.3-capable reachable endpoints): hybrid PQC {ks['hybrid']}/{okn} "
+      f"({pct(ks['hybrid'],okn)}) vs classical {ks.get('classical',0)}/{okn} ({pct(ks.get('classical',0),okn)}).**")
+    A(f"\nDenominator note: {reachable_total} reachable; {okn} negotiated TLS 1.3 (have a key_share group), "
+      f"{tls12_only} negotiated TLS 1.2 only ({pct(tls12_only,reachable_total)} of reachable, cannot do PQC). "
+      f"Hybrid PQC as a share of ALL reachable = {pct(ks['hybrid'],reachable_total)}.\n")
 
     # ---------- KEX by sector ----------
     A("## Hybrid-PQC adoption by sector (breadth, reachable)\n")
