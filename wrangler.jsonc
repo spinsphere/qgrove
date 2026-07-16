@@ -7,5 +7,11 @@
   "compatibility_date": "2026-06-01",
   "observability": {
     "enabled": true
-  }
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "VANTAGE", "class_name": "Vantage" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Vantage"] }
+  ]
 }
