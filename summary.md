@@ -1,21 +1,32 @@
 # qgrove — PQC posture measurement summary
 
-_Generated 2026-07-17. 47294 result rows (13784 breadth, 33510 depth)._
+_Generated 2026-07-17. 51839 result rows (13784 breadth, 33510 depth)._
 
 ## Scan completeness (breadth)
 
 | value | count | share |
 |---|---:|---:|
 | ok | 8017 | 58.2% |
-| cf_blocked | 4569 | 33.1% |
+| cf_fronted | 2186 | 15.9% |
+| dns_fail | 1810 | 13.1% |
 | ok_hrr | 623 | 4.5% |
+| blocked_other | 573 | 4.2% |
 | timeout | 348 | 2.5% |
 | closed_no_data | 162 | 1.2% |
 | alert | 62 | 0.4% |
 | incomplete | 3 | 0.0% |
 
 
-**Reachable (ok/ok_hrr): 8640/13784 (62.7%). Cloudflare-fronted & unmeasurable (cf_blocked): 4569 (33.1%).**
+**Reachable (ok/ok_hrr): 8640/13784 (62.7%).**
+
+Status taxonomy note (IMPORTANT — see NOTES.md §0): the Workers runtime returns an identical
+error for Cloudflare IP ranges *and* for domains that do not resolve, so the raw `cf_blocked`
+status conflates them. Statuses below are **corrected** against out-of-band ground truth
+(local DNS + Cloudflare's published IP ranges):
+
+- `cf_fronted` — **genuinely Cloudflare-fronted**, unmeasurable from the edge: **2186 (15.9%)** ← the true blind spot; filled from the local host
+- `dns_fail` — no A/AAAA record (dead/apex-less domains in the list, a normal scan outcome, **not** a blind spot): **1810 (13.1%)**
+- `blocked_other` — refused but resolves outside published CF ranges (e.g. Cloudflare infra such as 1.1.1.1): **573 (4.2%)**
 
 ## Key-exchange group distribution (overall, breadth, reachable)
 
@@ -30,6 +41,47 @@ _Generated 2026-07-17. 47294 result rows (13784 breadth, 33510 depth)._
 **Headline (of TLS-1.3-capable reachable endpoints): hybrid PQC 2281/5968 (38.2%) vs classical 3687/5968 (61.8%).**
 
 Denominator note: 8640 reachable; 5968 negotiated TLS 1.3 (have a key_share group), 2672 negotiated TLS 1.2 only (30.9% of reachable, cannot do PQC). Hybrid PQC as a share of ALL reachable = 26.4%.
+
+## The Cloudflare-fronted cohort (blind-spot fill, vantage_class=local-host)
+
+Cloudflare Workers cannot open raw sockets to Cloudflare IP ranges, so these domains are
+**unmeasurable from the edge** (`cf_blocked`). They were probed from the operator's host using the
+**identical ClientHello and parser** (only the transport differs: `node:net` vs `cloudflare:sockets`).
+This is a *different measurement process*, so the cohort is reported as its own stratum and is **not**
+silently pooled with edge rows. See the vantage-class calibration (methodology.md §12) — measured
+agreement between the two classes is 99.89%, which licenses the labelled pooled estimate below.
+
+Composition of the 4545 ambiguous `cf_blocked` domains, by ground truth: **2169 cf_fronted**, **569 blocked_other**, **1807 dns_fail (dead)**.
+
+**Cloudflare-fronted (`cf_fronted`) — the genuine blind spot** — n=2169, reachable=2139 (98.6%), TLS-1.3-capable=2111, **hybrid PQC 2111/2111 (100.0%)**
+
+| value | count | share |
+|---|---:|---:|
+| X25519MLKEM768 | 2111 | 100.0% |
+
+**Worker-refused but not on published CF ranges (`blocked_other`)** — n=569, reachable=464 (81.5%), TLS-1.3-capable=460, **hybrid PQC 456/460 (99.1%)**
+
+| value | count | share |
+|---|---:|---:|
+| X25519MLKEM768 | 456 | 99.1% |
+| x25519 | 4 | 0.9% |
+
+### Pooled population estimate (LABELLED — two measurement processes)
+
+| stratum | vantage class | TLS-1.3-capable | hybrid | share |
+|---|---|---:|---:|---:|
+| edge-measurable population | cf-edge | 5968 | 2281 | 38.2% |
+| Cloudflare-fronted (`cf_fronted`) | local-host | 2111 | 2111 | 100.0% |
+| Worker-refused, non-CF (`blocked_other`) | local-host | 460 | 456 | 99.1% |
+| **pooled** | mixed | **8539** | **4848** | **56.8%** |
+
+**The pooled figure (56.8%) is the best estimate of population PQC adoption.** It is
+materially higher than the edge-only figure (38.2%) because the Cloudflare-fronted cohort —
+invisible to a Worker — is almost universally PQC-enabled. Two conditions must accompany this figure:
+(1) it pools two measurement processes, licensed by the 99.89% vantage-class calibration; and (2) an
+edge-only scan of this population is **biased low by construction** — a Worker-based study that reports
+its edge-measurable figure as an internet-wide rate systematically under-reports PQC adoption.
+`dns_fail` domains are excluded from every rate above (they have no key exchange to measure).
 
 ## Hybrid-PQC adoption by sector (breadth, reachable)
 
@@ -112,27 +164,27 @@ Examples (domain -> {colo: group}):
 
 | value | count | share |
 |---|---:|---:|
-| sha256WithRSAEncryption | 265 | 85.2% |
-| ecdsa-with-SHA384 | 43 | 13.8% |
-| sha512WithRSAEncryption | 2 | 0.6% |
-| ecdsa-with-SHA256 | 1 | 0.3% |
+| ecdsa-with-SHA256 | 2083 | 72.3% |
+| sha256WithRSAEncryption | 412 | 14.3% |
+| ecdsa-with-SHA384 | 386 | 13.4% |
+| sha512WithRSAEncryption | 2 | 0.1% |
 
-**PQC certificate signatures: 0/311 (0.0%).**
+**PQC certificate signatures: 0/2883 (0.0%).**
 
 ## Certificate public-key algorithm (cert probe sample)
 
 | value | count | share |
 |---|---:|---:|
-| rsaEncryption | 262 | 84.2% |
-| ecPublicKey(P-256) | 41 | 13.2% |
-| ecPublicKey(P-384) | 8 | 2.6% |
+| ecPublicKey(P-256) | 2465 | 85.5% |
+| rsaEncryption | 409 | 14.2% |
+| ecPublicKey(P-384) | 9 | 0.3% |
 
 ## Certificate validity period (cert probe sample)
 
-- n = 311; median = **89 days**; p90 = **396 days**; max = 3650 days
-- currently-valid certs expiring **>= 2030: 1** (0.3%); **>= 2035: 0** (0.0%)
+- n = 2883; median = **90 days**; p90 = **90 days**; max = 3650 days
+- currently-valid certs expiring **>= 2030: 1** (0.0%); **>= 2035: 0** (0.0%)
 
 ## TLS 1.2 forward secrecy (cert probe sample)
 
-- TLS 1.2 negotiated on 311 probes; **RSA key transport (NO forward secrecy): 6 (1.9%)** — full HNDL exposure.
+- TLS 1.2 negotiated on 2883 probes; **RSA key transport (NO forward secrecy): 14 (0.5%)** — full HNDL exposure.
 

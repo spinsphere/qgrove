@@ -169,28 +169,48 @@ def main():
         A("This is a *different measurement process*, so the cohort is reported as its own stratum and is **not**")
         A("silently pooled with edge rows. See the vantage-class calibration (methodology.md §12) — measured")
         A("agreement between the two classes is 99.89%, which licenses the labelled pooled estimate below.\n")
-        cfst = collections.Counter(r["status"] for r in cf_fill)
-        cf_ok = sum(cfst[s] for s in REACH_OK)
-        cfkg = collections.Counter(r["key_exchange_group"] for r in cf_fill if r["status"] in REACH_OK and r.get("key_exchange_group"))
-        cf_n = sum(cfkg.values())
-        cf_h = sum(v for k, v in cfkg.items() if HYBRID(k))
-        A(f"- domains filled: **{len(cf_fill)}**; reachable from local host: **{cf_ok}** ({pct(cf_ok,len(cf_fill))})")
-        A(f"- of TLS-1.3-capable: **hybrid PQC {cf_h}/{cf_n} ({pct(cf_h,cf_n)})**\n")
-        A(dist_table(cfkg, cf_n))
-        A("")
+        # The fill covers every AMBIGUOUS cf_blocked domain, which is NOT the same set as the
+        # Cloudflare-fronted cohort. Split by the per-row ground truth before quoting any rate:
+        #   cf_fronted    -> genuinely behind Cloudflare (the real blind spot)
+        #   blocked_other -> refused by the Worker but resolves outside published CF ranges
+        #   dns_fail      -> no A/AAAA record; contributes nothing (correctly) to any rate
+        fronted = [r for r in cf_fill if r.get("blocked_truth") == "cf_fronted"]
+        other = [r for r in cf_fill if r.get("blocked_truth") == "blocked_other"]
+        deadn = sum(1 for r in cf_fill if r.get("blocked_truth") == "dns_fail")
+        A(f"Composition of the {len(cf_fill)} ambiguous `cf_blocked` domains, by ground truth: "
+          f"**{len(fronted)} cf_fronted**, **{len(other)} blocked_other**, **{deadn} dns_fail (dead)**.\n")
+
+        def stratum(rows, label):
+            st = collections.Counter(r["status"] for r in rows)
+            ok = sum(st[s] for s in REACH_OK)
+            kg = collections.Counter(r["key_exchange_group"] for r in rows if r["status"] in REACH_OK and r.get("key_exchange_group"))
+            n = sum(kg.values()); h = sum(v for k, v in kg.items() if HYBRID(k))
+            A(f"**{label}** — n={len(rows)}, reachable={ok} ({pct(ok,len(rows))}), TLS-1.3-capable={n}, "
+              f"**hybrid PQC {h}/{n} ({pct(h,n)})**\n")
+            if n:
+                A(dist_table(kg, n)); A("")
+            return n, h
+
+        cf_n, cf_h = stratum(fronted, "Cloudflare-fronted (`cf_fronted`) — the genuine blind spot")
+        o_n, o_h = stratum(other, "Worker-refused but not on published CF ranges (`blocked_other`)")
         eks = kex_split(breadth)
         e_n = sum(1 for r in breadth if r["status"] in REACH_OK and r.get("key_exchange_group"))
-        pooled_n = e_n + cf_n
-        pooled_h = eks["hybrid"] + cf_h
+        pooled_n = e_n + cf_n + o_n
+        pooled_h = eks["hybrid"] + cf_h + o_h
         A("### Pooled population estimate (LABELLED — two measurement processes)\n")
-        A(f"| stratum | vantage class | TLS-1.3-capable | hybrid | share |")
-        A(f"|---|---|---:|---:|---:|")
+        A("| stratum | vantage class | TLS-1.3-capable | hybrid | share |")
+        A("|---|---|---:|---:|---:|")
         A(f"| edge-measurable population | cf-edge | {e_n} | {eks['hybrid']} | {pct(eks['hybrid'],e_n)} |")
-        A(f"| Cloudflare-fronted cohort | local-host | {cf_n} | {cf_h} | {pct(cf_h,cf_n)} |")
+        A(f"| Cloudflare-fronted (`cf_fronted`) | local-host | {cf_n} | {cf_h} | {pct(cf_h,cf_n)} |")
+        A(f"| Worker-refused, non-CF (`blocked_other`) | local-host | {o_n} | {o_h} | {pct(o_h,o_n)} |")
         A(f"| **pooled** | mixed | **{pooled_n}** | **{pooled_h}** | **{pct(pooled_h,pooled_n)}** |")
-        A(f"\n**The pooled figure ({pct(pooled_h,pooled_n)}) is the best estimate of population PQC adoption**, and is")
-        A("materially higher than the edge-only figure because the Cloudflare-fronted cohort — invisible to a")
-        A("Worker — is overwhelmingly PQC-enabled. Quote it with the calibration caveat, never bare.\n")
+        A(f"\n**The pooled figure ({pct(pooled_h,pooled_n)}) is the best estimate of population PQC adoption.** It is")
+        A(f"materially higher than the edge-only figure ({pct(eks['hybrid'],e_n)}) because the Cloudflare-fronted cohort —")
+        A("invisible to a Worker — is almost universally PQC-enabled. Two conditions must accompany this figure:")
+        A("(1) it pools two measurement processes, licensed by the 99.89% vantage-class calibration; and (2) an")
+        A("edge-only scan of this population is **biased low by construction** — a Worker-based study that reports")
+        A("its edge-measurable figure as an internet-wide rate systematically under-reports PQC adoption.")
+        A("`dns_fail` domains are excluded from every rate above (they have no key exchange to measure).\n")
 
     # ---------- KEX by sector ----------
     A("## Hybrid-PQC adoption by sector (breadth, reachable)\n")
