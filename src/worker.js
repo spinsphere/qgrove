@@ -51,6 +51,8 @@ export default {
           return json(await runOneBatch(env)); // debug: manually drive one cron step
         case "/export":
           return await handleExport(url, env);
+        case "/control":
+          return await handleControl(url, env);
         default:
           return await handleDebug(url, cf);
       }
@@ -83,7 +85,7 @@ async function stepBreadth(env, run_id, state) {
   if (cursor >= state.total) { state.done = true; await putJSON(env, `${run_id}/state.json`, state); return { run_id, done: true }; }
   const batch = await readBatch(env, run_id, cursor, state.batch);
   if (!batch.length) { state.done = true; await putJSON(env, `${run_id}/state.json`, state); return { run_id, done: true }; }
-  const rows = await mapPool(batch, 6, (d) => scanDomain(d, { cert: state.cert }));
+  const rows = await mapPool(batch, 6, (d) => scanDomain(d, { cert: state.cert, timeoutMs: 7000 }));
   const where = await coloOf();
   const ts = nowIso();
   for (const r of rows) { r.run_id = run_id; r.pass = "breadth"; r.colo = where.colo; r.colo_country = where.country; r.ts = ts; }
@@ -107,7 +109,7 @@ async function stepDepth(env, run_id, state) {
   const batch = await readBatch(env, run_id, cursor, state.batch);
   const id = env.VANTAGE.idFromName(`v3-${pick}-0`);
   const stub = env.VANTAGE.get(id, { locationHint: pick });
-  const resp = await stub.fetch("https://do/scan", { method: "POST", body: JSON.stringify({ domains: batch, cert: state.cert }) });
+  const resp = await stub.fetch("https://do/scan", { method: "POST", body: JSON.stringify({ domains: batch, cert: state.cert, timeoutMs: 7000 }) });
   const data = await resp.json();
   const rows = data.rows || [];
   const ts = nowIso();
@@ -118,6 +120,17 @@ async function stepDepth(env, run_id, state) {
   if (state.regions.every((r) => (state.region_cursors[r] || 0) >= state.total)) state.done = true;
   await putJSON(env, `${run_id}/state.json`, state);
   return { run_id, pass: "depth", region: pick, colo: data.colo, cursor, processed: rows.length, done: state.done };
+}
+
+// Reorder / inspect the active-run priority list (runs.json). e.g. ?order=depth-cron,breadth-cron
+async function handleControl(url, env) {
+  const order = url.searchParams.get("order");
+  if (order) {
+    const runs = order.split(",").map((s) => s.trim()).filter(Boolean);
+    await putJSON(env, "runs.json", runs);
+    return json({ runs });
+  }
+  return json({ runs: (await getJSON(env, "runs.json")) || [], hint: "pass ?order=run1,run2 to reorder" });
 }
 
 async function handleSeed(request, env) {
