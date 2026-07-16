@@ -19,11 +19,23 @@ export { Vantage } from "./vantage.js";
 
 const nowIso = () => new Date(Date.now()).toISOString();
 
-// Cache the colo per isolate. It was being re-fetched on EVERY batch, costing an extra external
-// subrequest (against the 50/invocation cap — 50 probes + 1 trace = 51, i.e. over the limit) plus
-// CPU for the fetch+regex, contributing to `error code: 1102` (Worker exceeded resource limits)
-// on ~31% of batches. An isolate does not migrate between colos, so one lookup is sufficient.
+// Colo recording, WITHOUT a per-batch trace fetch.
+//
+// Originally every batch fetched cdn-cgi/trace to learn its colo. That made 51 external
+// subrequests per invocation (50 probes + 1 trace) against the free plan's 50 cap, and burned
+// CPU/wall — invocations died with `503 error code: 1102` (Worker exceeded resource limits).
+// Caching it per isolate did NOT fix it: the batch that would populate the cache is the one that
+// dies, so the isolate is killed before the cache ever survives — a vicious cycle where every
+// cold isolate fails on its first batch.
+//
+// `/run-once` is a fetch request, so request.cf.colo gives the colo for free (no subrequest, no
+// CPU). We seed the module-level cache from it; the cron path (which has no request) then reuses
+// whatever a fetch-driven invocation on the same isolate already learned, and only falls back to
+// a trace fetch if it has never been seeded.
 let _coloCache = null;
+function seedColo(cf) {
+  if (!_coloCache && cf && cf.colo) _coloCache = { colo: cf.colo, country: cf.country || null };
+}
 async function coloOf() {
   if (_coloCache) return _coloCache;
   try {
@@ -40,6 +52,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const cf = request.cf || {};
+    seedColo(cf); // free colo — avoids a per-batch trace fetch (see coloOf above)
     try {
       switch (url.pathname) {
         case "/health":
