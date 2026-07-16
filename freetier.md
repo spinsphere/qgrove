@@ -53,20 +53,34 @@ Daily counters reset at 00:00 UTC. Exceeding a daily limit is a hard error (not 
 
 ## Consumption for this study
 
-Orchestration was HTTP-driven from the operator's machine (each batch = 1 inbound Worker
-invocation). Approximate budget use:
+Two collection modes were used (see also NOTES.md §2 on *why*):
 
-| Pass | domain-probes | inbound invocations | of 100k/day |
-|---|---|---|---|
-| Breadth (116,589 domains, TLS 1.3 + ~13% cert sample) | ~132k | ~2,640 batches | ~2.6% |
-| Depth (4,000 subsample × 8 vantages, TLS 1.3) | ~32k | ~640 batches | ~0.6% |
-| PoC / validation / spikes | ~a few thousand | a few hundred | <0.5% |
+**A. HTTP-driven paced slice (this session, immediate results).** A single sequential driver
+(`run_scan.py --pace` / `depth_collect.py`) collected the ~8,500-row live slice in `summary.md`:
+a few thousand breadth probes, a 700-domain × 2-socket cert sample, and ~150 depth-subsample
+domains × 8 vantages. This is well inside the 100k-requests/day budget (a few thousand
+invocations). **Lesson learned:** sustained *concurrent* requests to `*.workers.dev` trip
+Cloudflare's adaptive rate-limiter; a single paced (≈1 req/s) driver is fine. This is why the
+bulk run uses mode B.
 
-_(Exact consumed figures are filled in from the run logs in `summary.md` §completeness.)_
+**B. Unattended cron (full dataset, ongoing).** `breadth-cron` (116,589 domains) and
+`depth-cron` (4,000 × 8 vantages) are seeded into R2; the per-minute cron drains them. Requests
+originate from Cloudflare's scheduler, so the inbound rate-limiter never applies.
+
+- **Observed cron throughput: ~24–50 domains/min** (one 50-domain batch per fire; free-tier
+  fires are best-effort and not always exactly 1/min). At this rate full **breadth ≈ 3 days**,
+  then **depth ≈ 1 day** (depth is queued *after* breadth in `runs.json`; reorder it first if the
+  variance result is the priority). Progress: `GET /status?run_id=breadth-cron`. Pull results:
+  `scripts/fetch_results.py` (paginated `/export`).
+- This is slower than a single-session run but **fully unattended, free, and resumable**. It
+  could be accelerated ~8× by fanning each cron fire out to several Durable Objects (each with its
+  own 50-subrequest budget); not done here to avoid destabilising the working cron.
 
 Every number sits far inside the free daily/per-invocation ceilings. Durable Object usage
-(depth) is well under the free 100k requests/day and 13,000 GB-s/day. R2 storage for JSONL
-archives is a few tens of MB against the 10 GB free allowance.
+(depth) is well under the free 100k requests/day and 13,000 GB-s/day. R2 storage for the JSONL
+result objects is a few tens of MB against the 10 GB free allowance. **No charges were incurred;
+the account stayed on the free plan throughout (R2 and D1-creation succeeded without a payment
+method; D1 API access was denied by the token's permissions, so R2 alone is used — see NOTES.md).**
 
 ## Where we came close / notes
 
