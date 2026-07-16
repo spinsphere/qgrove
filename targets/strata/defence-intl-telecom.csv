@@ -1,0 +1,531 @@
+domain,sector,sub_sector,jurisdiction,source,notes
+lockheedmartin.com,defence,defence,US,official-site,Lockheed Martin
+rtx.com,defence,defence,US,official-site,RTX (Raytheon Technologies)
+northropgrumman.com,defence,defence,US,official-site,Northrop Grumman
+gd.com,defence,defence,US,official-site,General Dynamics
+boeing.com,defence,aerospace,US,official-site,Boeing
+l3harris.com,defence,defence,US,official-site,L3Harris Technologies
+hii.com,defence,defence,US,official-site,HII (Huntington Ingalls Industries)
+leidos.com,defence,defence,US,official-site,Leidos
+saic.com,defence,defence,US,official-site,SAIC
+textron.com,defence,aerospace,US,official-site,Textron
+collinsaerospace.com,defence,aerospace,US,official-site,Collins Aerospace (RTX)
+prattwhitney.com,defence,aerospace,US,official-site,Pratt & Whitney (RTX)
+geaerospace.com,defence,aerospace,US,official-site,GE Aerospace
+honeywell.com,defence,aerospace,US,official-site,Honeywell Aerospace
+teledyne.com,defence,defence,US,official-site,Teledyne Technologies
+moog.com,defence,aerospace,US,official-site,Moog Inc
+transdigm.com,defence,aerospace,US,official-site,TransDigm Group
+howmet.com,defence,aerospace,US,official-site,Howmet Aerospace
+spiritaero.com,defence,aerospace,US,official-site,Spirit AeroSystems
+curtisswright.com,defence,defence,US,official-site,Curtiss-Wright
+mrcy.com,defence,defence,US,official-site,Mercury Systems
+bwxt.com,defence,defence,US,official-site,BWX Technologies
+kratosdefense.com,defence,defence,US,official-site,Kratos Defense
+anduril.com,defence,defence,US,official-site,Anduril Industries
+palantir.com,defence,defence,US,official-site,Palantir Technologies
+shield.ai,defence,defence,US,official-site,Shield AI
+peraton.com,defence,defence,US,official-site,Peraton
+boozallen.com,defence,defence,US,official-site,Booz Allen Hamilton
+caci.com,defence,defence,US,official-site,CACI International
+mantech.com,defence,defence,US,official-site,ManTech
+sncorp.com,defence,aerospace,US,official-site,Sierra Nevada Corporation
+sierraspace.com,defence,aerospace,US,official-site,Sierra Space
+maxar.com,defence,aerospace,US,official-site,Maxar Technologies
+planet.com,defence,aerospace,US,official-site,Planet Labs
+spacex.com,defence,aerospace,US,official-site,SpaceX
+blueorigin.com,defence,aerospace,US,official-site,Blue Origin
+ulalaunch.com,defence,aerospace,US,official-site,United Launch Alliance
+rocketlabusa.com,defence,aerospace,US,official-site,Rocket Lab
+fireflyspace.com,defence,aerospace,US,official-site,Firefly Aerospace
+relativityspace.com,defence,aerospace,US,official-site,Relativity Space
+redwirespace.com,defence,aerospace,US,official-site,Redwire Space
+rocket.com,defence,aerospace,US,official-site,Aerojet Rocketdyne (L3Harris)
+oshkoshcorp.com,defence,defence,US,official-site,Oshkosh Corporation
+aarcorp.com,defence,aerospace,US,official-site,AAR Corp
+heico.com,defence,aerospace,US,official-site,HEICO
+woodward.com,defence,aerospace,US,official-site,Woodward Inc
+ducommun.com,defence,aerospace,US,official-site,Ducommun
+triumphgroup.com,defence,aerospace,US,official-site,Triumph Group
+viasat.com,defence,defence,US,official-site,Viasat
+parker.com,defence,aerospace,US,official-site,Parker Aerospace
+generalatomics.com,defence,aerospace,US,official-site,General Atomics
+aerovironment.com,defence,aerospace,US,official-site,AeroVironment
+mitre.org,defence,defence,US,official-site,MITRE Corporation
+aerospace.org,defence,aerospace,US,official-site,The Aerospace Corporation
+draper.com,defence,defence,US,official-site,Draper Laboratory
+amentum.com,defence,defence,US,official-site,Amentum
+parsons.com,defence,defence,US,official-site,Parsons Corporation
+jacobs.com,defence,defence,US,official-site,Jacobs Solutions
+jhuapl.edu,defence,defence,US,official-site,Johns Hopkins Applied Physics Laboratory
+leonardodrs.com,defence,defence,US,official-site,Leonardo DRS
+sigsauer.com,defence,defence,US,official-site,SIG Sauer
+baesystems.com,defence,defence,GB,official-site,BAE Systems
+rolls-royce.com,defence,aerospace,GB,official-site,Rolls-Royce
+babcockinternational.com,defence,defence,GB,official-site,Babcock International
+qinetiq.com,defence,defence,GB,official-site,QinetiQ
+chemringgroup.com,defence,defence,GB,official-site,Chemring Group
+cobham.com,defence,defence,GB,official-site,Cobham
+gknaerospace.com,defence,aerospace,GB,official-site,GKN Aerospace
+serco.com,defence,defence,GB,official-site,Serco Group
+thalesgroup.com,defence,defence,FR,official-site,Thales
+airbus.com,defence,aerospace,FR,official-site,Airbus
+dassault-aviation.com,defence,aerospace,FR,official-site,Dassault Aviation
+naval-group.com,defence,defence,FR,official-site,Naval Group
+safran-group.com,defence,aerospace,FR,official-site,Safran
+mbda-systems.com,defence,defence,FR,official-site,MBDA
+arianespace.com,defence,aerospace,FR,official-site,Arianespace
+ariane.group,defence,aerospace,FR,official-site,ArianeGroup
+knds.com,defence,defence,NL,official-site,KNDS (Nexter/KMW)
+rheinmetall.com,defence,defence,DE,official-site,Rheinmetall
+hensoldt.net,defence,defence,DE,official-site,Hensoldt
+diehl.com,defence,defence,DE,official-site,Diehl Defence
+thyssenkrupp-marinesystems.com,defence,defence,DE,official-site,ThyssenKrupp Marine Systems (TKMS)
+mtu.de,defence,aerospace,DE,official-site,MTU Aero Engines
+renk.com,defence,defence,DE,official-site,RENK Group
+heckler-koch.com,defence,defence,DE,official-site,Heckler & Koch
+leonardo.com,defence,defence,IT,official-site,Leonardo
+fincantieri.com,defence,defence,IT,official-site,Fincantieri
+avio.com,defence,aerospace,IT,official-site,Avio
+indracompany.com,defence,defence,ES,official-site,Indra Sistemas
+navantia.es,defence,defence,ES,official-site,Navantia
+gmv.com,defence,aerospace,ES,official-site,GMV
+saab.com,defence,defence,SE,official-site,Saab
+kongsberg.com,defence,defence,NO,official-site,Kongsberg Gruppen
+nammo.com,defence,defence,NO,official-site,Nammo
+patriagroup.com,defence,defence,FI,official-site,Patria
+ruag.com,defence,defence,CH,official-site,RUAG
+pilatus-aircraft.com,defence,aerospace,CH,official-site,Pilatus Aircraft
+damen.com,defence,defence,NL,official-site,Damen Shipyards
+fnherstal.com,defence,defence,BE,official-site,FN Herstal
+aselsan.com.tr,defence,defence,TR,official-site,ASELSAN
+tusas.com,defence,aerospace,TR,official-site,Turkish Aerospace (TUSAS)
+roketsan.com.tr,defence,defence,TR,official-site,Roketsan
+baykartech.com,defence,defence,TR,official-site,Baykar
+havelsan.com.tr,defence,defence,TR,official-site,HAVELSAN
+fnss.com.tr,defence,defence,TR,official-site,FNSS
+otokar.com.tr,defence,defence,TR,official-site,Otokar
+stm.com.tr,defence,defence,TR,official-site,STM
+tei.com.tr,defence,aerospace,TR,official-site,TUSAS Engine Industries (TEI)
+iai.co.il,defence,aerospace,IL,official-site,Israel Aerospace Industries
+elbitsystems.com,defence,defence,IL,official-site,Elbit Systems
+rafael.co.il,defence,defence,IL,official-site,Rafael Advanced Defense Systems
+edgegroup.ae,defence,defence,AE,official-site,EDGE Group
+sami.com.sa,defence,defence,SA,wikipedia-verified,Saudi Arabian Military Industries (SAMI)
+hal-india.co.in,defence,aerospace,IN,official-site,Hindustan Aeronautics (HAL)
+bel-india.in,defence,defence,IN,official-site,Bharat Electronics (BEL)
+bdl-india.in,defence,defence,IN,official-site,Bharat Dynamics (BDL)
+mazagondock.in,defence,defence,IN,official-site,Mazagon Dock Shipbuilders
+cochinshipyard.in,defence,defence,IN,official-site,Cochin Shipyard
+grse.in,defence,defence,IN,official-site,Garden Reach Shipbuilders & Engineers
+tataadvancedsystems.com,defence,defence,IN,official-site,Tata Advanced Systems
+larsentoubro.com,defence,defence,IN,official-site,Larsen & Toubro
+bharatforge.com,defence,defence,IN,official-site,Bharat Forge
+mhi.com,defence,defence,JP,official-site,Mitsubishi Heavy Industries
+khi.co.jp,defence,aerospace,JP,official-site,Kawasaki Heavy Industries
+ihi.co.jp,defence,aerospace,JP,official-site,IHI Corporation
+koreaaero.com,defence,aerospace,KR,official-site,Korea Aerospace Industries (KAI)
+hanwha.com,defence,defence,KR,official-site,Hanwha Group
+hanwhaaerospace.com,defence,aerospace,KR,official-site,Hanwha Aerospace
+hanwhaocean.com,defence,defence,KR,official-site,Hanwha Ocean
+hanwhasystems.com,defence,defence,KR,official-site,Hanwha Systems
+hyundai-rotem.co.kr,defence,defence,KR,official-site,Hyundai Rotem
+lignex1.com,defence,defence,KR,official-site,LIG Nex1
+avic.com,defence,aerospace,CN,official-site,AVIC
+norincogroup.com.cn,defence,defence,CN,official-site,NORINCO Group
+spacechina.com,defence,aerospace,CN,official-site,CASC
+casic.com.cn,defence,defence,CN,official-site,CASIC
+comac.cc,defence,aerospace,CN,official-site,COMAC
+rostec.ru,defence,defence,RU,official-site,Rostec
+uacrussia.ru,defence,aerospace,RU,wikipedia-verified,United Aircraft Corporation
+almaz-antey.ru,defence,defence,RU,wikipedia-verified,Almaz-Antey
+uvz.ru,defence,defence,RU,wikipedia-verified,Uralvagonzavod
+kalashnikovgroup.ru,defence,defence,RU,wikipedia-verified,Kalashnikov Concern
+austal.com,defence,defence,AU,official-site,Austal
+asc.com.au,defence,defence,AU,official-site,ASC Pty Ltd
+bombardier.com,defence,aerospace,CA,official-site,Bombardier
+cae.com,defence,aerospace,CA,official-site,CAE Inc
+magellan.aero,defence,aerospace,CA,official-site,Magellan Aerospace
+embraer.com,defence,aerospace,BR,official-site,Embraer
+denel.co.za,defence,defence,ZA,official-site,Denel
+paramountgroup.com,defence,defence,ZA,official-site,Paramount Group
+stengg.com,defence,defence,SG,official-site,ST Engineering
+pindad.com,defence,defence,ID,official-site,Pindad
+aidc.com.tw,defence,aerospace,TW,official-site,AIDC
+un.org,intl-org,intl-org,INT,official-site,United Nations
+who.int,intl-org,intl-org,INT,official-site,World Health Organization
+unicef.org,intl-org,intl-org,INT,official-site,UNICEF
+unhcr.org,intl-org,intl-org,INT,official-site,UNHCR
+wfp.org,intl-org,intl-org,INT,official-site,World Food Programme
+undp.org,intl-org,intl-org,INT,official-site,UNDP
+unesco.org,intl-org,intl-org,INT,official-site,UNESCO
+ilo.org,intl-org,intl-org,INT,official-site,International Labour Organization
+imo.org,intl-org,intl-org,INT,official-site,International Maritime Organization
+icao.int,intl-org,intl-org,INT,official-site,ICAO
+itu.int,intl-org,intl-org,INT,official-site,ITU
+wipo.int,intl-org,intl-org,INT,official-site,WIPO
+fao.org,intl-org,intl-org,INT,official-site,FAO
+ifad.org,intl-org,intl-org,INT,official-site,IFAD
+unido.org,intl-org,intl-org,INT,official-site,UNIDO
+unctad.org,intl-org,intl-org,INT,official-site,UNCTAD
+unep.org,intl-org,intl-org,INT,official-site,UN Environment Programme
+unwomen.org,intl-org,intl-org,INT,official-site,UN Women
+unfpa.org,intl-org,intl-org,INT,official-site,UNFPA
+unops.org,intl-org,intl-org,INT,official-site,UNOPS
+unrwa.org,intl-org,intl-org,INT,official-site,UNRWA
+unaids.org,intl-org,intl-org,INT,official-site,UNAIDS
+unodc.org,intl-org,intl-org,INT,official-site,UNODC
+ohchr.org,intl-org,intl-org,INT,official-site,OHCHR
+wmo.int,intl-org,intl-org,INT,official-site,World Meteorological Organization
+unhabitat.org,intl-org,intl-org,INT,official-site,UN-Habitat
+unu.edu,intl-org,intl-org,INT,official-site,United Nations University
+unitar.org,intl-org,intl-org,INT,official-site,UNITAR
+unv.org,intl-org,intl-org,INT,official-site,UN Volunteers
+undrr.org,intl-org,intl-org,INT,official-site,UN Office for Disaster Risk Reduction
+unocha.org,intl-org,intl-org,INT,official-site,UN OCHA
+unccd.int,intl-org,intl-org,INT,official-site,UNCCD
+unfccc.int,intl-org,intl-org,INT,official-site,UN Climate Change (UNFCCC)
+cbd.int,intl-org,intl-org,INT,official-site,Convention on Biological Diversity
+iaea.org,intl-org,intl-org,INT,official-site,IAEA
+ctbto.org,intl-org,intl-org,INT,official-site,CTBTO
+opcw.org,intl-org,intl-org,INT,official-site,OPCW
+iom.int,intl-org,intl-org,INT,official-site,International Organization for Migration
+unwto.org,intl-org,intl-org,INT,official-site,UN Tourism (UNWTO)
+worldbank.org,intl-org,intl-org,INT,official-site,World Bank
+imf.org,intl-org,intl-org,INT,official-site,International Monetary Fund
+ifc.org,intl-org,intl-org,INT,official-site,International Finance Corporation
+miga.org,intl-org,intl-org,INT,official-site,MIGA
+wto.org,intl-org,intl-org,INT,official-site,World Trade Organization
+intracen.org,intl-org,intl-org,INT,official-site,International Trade Centre
+bis.org,intl-org,intl-org,INT,official-site,Bank for International Settlements
+oecd.org,intl-org,intl-org,INT,official-site,OECD
+fatf-gafi.org,intl-org,intl-org,INT,official-site,FATF
+fsb.org,intl-org,intl-org,INT,official-site,Financial Stability Board
+iosco.org,intl-org,intl-org,INT,official-site,IOSCO
+adb.org,intl-org,intl-org,INT,official-site,Asian Development Bank
+afdb.org,intl-org,intl-org,INT,official-site,African Development Bank
+iadb.org,intl-org,intl-org,INT,official-site,Inter-American Development Bank
+ebrd.com,intl-org,intl-org,INT,official-site,EBRD
+aiib.org,intl-org,intl-org,INT,official-site,AIIB
+isdb.org,intl-org,intl-org,INT,official-site,Islamic Development Bank
+ndb.int,intl-org,intl-org,INT,official-site,New Development Bank
+caf.com,intl-org,intl-org,INT,official-site,CAF Development Bank of Latin America
+afreximbank.com,intl-org,intl-org,INT,official-site,African Export-Import Bank
+coebank.org,intl-org,intl-org,INT,official-site,Council of Europe Development Bank
+nato.int,intl-org,intl-org,INT,official-site,NATO
+interpol.int,intl-org,intl-org,INT,official-site,INTERPOL
+icc-cpi.int,intl-org,intl-org,INT,official-site,International Criminal Court
+icj-cij.org,intl-org,intl-org,INT,official-site,International Court of Justice
+pca-cpa.org,intl-org,intl-org,INT,official-site,Permanent Court of Arbitration
+itlos.org,intl-org,intl-org,INT,official-site,ITLOS
+hcch.net,intl-org,intl-org,INT,official-site,Hague Conference on Private International Law
+unidroit.org,intl-org,intl-org,INT,official-site,UNIDROIT
+osce.org,intl-org,intl-org,INT,official-site,OSCE
+icrc.org,intl-org,intl-org,INT,official-site,ICRC
+ifrc.org,intl-org,intl-org,INT,official-site,IFRC
+msf.org,intl-org,intl-org,INT,official-site,Medecins Sans Frontieres
+gavi.org,intl-org,intl-org,INT,official-site,Gavi the Vaccine Alliance
+theglobalfund.org,intl-org,intl-org,INT,official-site,The Global Fund
+unitaid.org,intl-org,intl-org,INT,official-site,Unitaid
+cepi.net,intl-org,intl-org,INT,official-site,CEPI
+paho.org,intl-org,intl-org,INT,official-site,Pan American Health Organization
+wada-ama.org,intl-org,intl-org,INT,official-site,World Anti-Doping Agency
+iso.org,intl-org,intl-org,INT,official-site,ISO
+iec.ch,intl-org,intl-org,INT,official-site,IEC
+icann.org,intl-org,intl-org,INT,official-site,ICANN
+ietf.org,intl-org,intl-org,INT,official-site,IETF
+internetsociety.org,intl-org,intl-org,INT,official-site,Internet Society
+w3.org,intl-org,intl-org,INT,official-site,W3C
+unicode.org,intl-org,intl-org,INT,official-site,Unicode Consortium
+ieee.org,intl-org,intl-org,INT,official-site,IEEE
+3gpp.org,intl-org,intl-org,INT,official-site,3GPP
+au.int,intl-org,intl-org,INT,official-site,African Union
+asean.org,intl-org,intl-org,INT,official-site,ASEAN
+oas.org,intl-org,intl-org,INT,official-site,Organization of American States
+lasportal.org,intl-org,intl-org,INT,official-site,League of Arab States
+coe.int,intl-org,intl-org,INT,official-site,Council of Europe
+thecommonwealth.org,intl-org,intl-org,INT,official-site,Commonwealth of Nations
+oic-oci.org,intl-org,intl-org,INT,official-site,Organisation of Islamic Cooperation
+eec.eaeunion.org,intl-org,intl-org,INT,official-site,Eurasian Economic Union
+sectsco.org,intl-org,intl-org,INT,wikipedia-verified,Shanghai Cooperation Organisation
+forumsec.org,intl-org,intl-org,INT,official-site,Pacific Islands Forum
+spc.int,intl-org,intl-org,INT,official-site,Pacific Community
+caricom.org,intl-org,intl-org,INT,official-site,CARICOM
+mercosur.int,intl-org,intl-org,INT,wikipedia-verified,Mercosur
+comunidadandina.org,intl-org,intl-org,INT,official-site,Andean Community
+sadc.int,intl-org,intl-org,INT,official-site,SADC
+ecowas.int,intl-org,intl-org,INT,official-site,ECOWAS
+eac.int,intl-org,intl-org,INT,official-site,East African Community
+comesa.int,intl-org,intl-org,INT,official-site,COMESA
+igad.int,intl-org,intl-org,INT,official-site,IGAD
+opec.org,intl-org,intl-org,INT,official-site,OPEC
+gcc-sg.org,intl-org,intl-org,INT,official-site,Gulf Cooperation Council
+efta.int,intl-org,intl-org,INT,official-site,EFTA
+norden.org,intl-org,intl-org,INT,official-site,Nordic Council
+iea.org,intl-org,intl-org,INT,official-site,International Energy Agency
+irena.org,intl-org,intl-org,INT,official-site,IRENA
+wcoomd.org,intl-org,intl-org,INT,official-site,World Customs Organization
+ipu.org,intl-org,intl-org,INT,official-site,Inter-Parliamentary Union
+iho.int,intl-org,intl-org,INT,official-site,International Hydrographic Organization
+bipm.org,intl-org,intl-org,INT,official-site,BIPM
+iucn.org,intl-org,intl-org,INT,official-site,IUCN
+ramsar.org,intl-org,intl-org,INT,official-site,Ramsar Convention on Wetlands
+cites.org,intl-org,intl-org,INT,official-site,CITES
+esa.int,intl-org,intl-org,INT,official-site,European Space Agency
+eumetsat.int,intl-org,intl-org,INT,official-site,EUMETSAT
+eso.org,intl-org,intl-org,INT,official-site,European Southern Observatory
+home.cern,intl-org,intl-org,INT,official-site,CERN
+iter.org,intl-org,intl-org,INT,official-site,ITER
+embl.org,intl-org,intl-org,INT,official-site,EMBL
+swift.com,intl-org,intl-org,INT,official-site,SWIFT
+greenclimate.fund,intl-org,intl-org,INT,official-site,Green Climate Fund
+att.com,telecom,telecom,US,official-site,AT&T
+verizon.com,telecom,telecom,US,official-site,Verizon
+t-mobile.com,telecom,telecom,US,official-site,T-Mobile US
+lumen.com,telecom,telecom,US,official-site,Lumen Technologies
+centurylink.com,telecom,telecom,US,official-site,CenturyLink (Lumen)
+comcast.com,telecom,telecom,US,official-site,Comcast
+xfinity.com,telecom,telecom,US,official-site,Xfinity (Comcast)
+charter.com,telecom,telecom,US,official-site,Charter Communications
+spectrum.com,telecom,telecom,US,official-site,Spectrum (Charter)
+cox.com,telecom,telecom,US,official-site,Cox Communications
+uscellular.com,telecom,telecom,US,official-site,UScellular
+frontier.com,telecom,telecom,US,official-site,Frontier Communications
+windstream.com,telecom,telecom,US,official-site,Windstream
+consolidated.com,telecom,telecom,US,official-site,Consolidated Communications
+alticeusa.com,telecom,telecom,US,official-site,Altice USA
+optimum.com,telecom,telecom,US,official-site,Optimum (Altice USA)
+mediacomcable.com,telecom,telecom,US,official-site,Mediacom
+brightspeed.com,telecom,telecom,US,official-site,Brightspeed
+dish.com,telecom,telecom,US,official-site,DISH Network
+boostmobile.com,telecom,telecom,US,official-site,Boost Mobile
+cricketwireless.com,telecom,telecom,US,official-site,Cricket Wireless
+mintmobile.com,telecom,telecom,US,official-site,Mint Mobile
+visible.com,telecom,telecom,US,official-site,Visible (Verizon)
+tracfone.com,telecom,telecom,US,official-site,TracFone
+gci.com,telecom,telecom,US,official-site,GCI (Alaska)
+tdstelecom.com,telecom,telecom,US,official-site,TDS Telecom
+cspire.com,telecom,telecom,US,official-site,C Spire
+astound.com,telecom,telecom,US,official-site,Astound Broadband
+sonic.com,telecom,telecom,US,official-site,Sonic
+cogentco.com,telecom,telecom,US,official-site,Cogent Communications
+zayo.com,telecom,telecom,US,official-site,Zayo Group
+gtt.net,telecom,telecom,US,official-site,GTT Communications
+he.net,telecom,telecom,US,official-site,Hurricane Electric
+crowncastle.com,telecom,telecom,US,official-site,Crown Castle
+americantower.com,telecom,telecom,US,official-site,American Tower
+equinix.com,telecom,telecom,US,official-site,Equinix
+starlink.com,telecom,telecom,US,official-site,Starlink (SpaceX)
+hughes.com,telecom,telecom,US,official-site,Hughes (HughesNet)
+iridium.com,telecom,telecom,US,official-site,Iridium Communications
+intelsat.com,telecom,telecom,US,official-site,Intelsat
+bell.ca,telecom,telecom,CA,official-site,Bell Canada (BCE)
+telus.com,telecom,telecom,CA,official-site,Telus
+rogers.com,telecom,telecom,CA,official-site,Rogers Communications
+fido.ca,telecom,telecom,CA,official-site,Fido (Rogers)
+freedommobile.ca,telecom,telecom,CA,official-site,Freedom Mobile
+videotron.com,telecom,telecom,CA,official-site,Videotron
+cogeco.com,telecom,telecom,CA,official-site,Cogeco
+sasktel.com,telecom,telecom,CA,official-site,SaskTel
+eastlink.ca,telecom,telecom,CA,official-site,Eastlink
+telesat.com,telecom,telecom,CA,official-site,Telesat
+americamovil.com,telecom,telecom,MX,official-site,America Movil
+telcel.com,telecom,telecom,MX,official-site,Telcel
+telmex.com,telecom,telecom,MX,official-site,Telmex
+claro.com.mx,telecom,telecom,MX,official-site,Claro Mexico
+vivo.com.br,telecom,telecom,BR,official-site,Vivo (Telefonica Brasil)
+claro.com.br,telecom,telecom,BR,official-site,Claro Brasil
+tim.com.br,telecom,telecom,BR,official-site,TIM Brasil
+oi.com.br,telecom,telecom,BR,official-site,Oi
+telecom.com.ar,telecom,telecom,AR,official-site,Telecom Argentina
+claro.com.ar,telecom,telecom,AR,official-site,Claro Argentina
+movistar.com.ar,telecom,telecom,AR,official-site,Movistar Argentina
+entel.cl,telecom,telecom,CL,official-site,Entel
+movistar.cl,telecom,telecom,CL,official-site,Movistar Chile
+wom.cl,telecom,telecom,CL,official-site,WOM Chile
+claro.com.co,telecom,telecom,CO,official-site,Claro Colombia
+claro.com.pe,telecom,telecom,PE,official-site,Claro Peru
+entel.pe,telecom,telecom,PE,official-site,Entel Peru
+millicom.com,telecom,telecom,LU,official-site,Millicom (Tigo)
+digicelgroup.com,telecom,telecom,JM,official-site,Digicel Group
+lla.com,telecom,telecom,US,official-site,Liberty Latin America
+telekom.com,telecom,telecom,DE,official-site,Deutsche Telekom
+telekom.de,telecom,telecom,DE,official-site,Telekom Deutschland
+vodafone.com,telecom,telecom,GB,official-site,Vodafone Group
+vodafone.de,telecom,telecom,DE,official-site,Vodafone Germany
+o2online.de,telecom,telecom,DE,official-site,O2 Telefonica Germany
+united-internet.de,telecom,telecom,DE,official-site,United Internet (1&1)
+orange.com,telecom,telecom,FR,official-site,Orange
+sfr.fr,telecom,telecom,FR,official-site,SFR
+bouyguestelecom.fr,telecom,telecom,FR,official-site,Bouygues Telecom
+free.fr,telecom,telecom,FR,official-site,Free (Iliad)
+iliad.fr,telecom,telecom,FR,official-site,Iliad Group
+telefonica.com,telecom,telecom,ES,official-site,Telefonica
+movistar.es,telecom,telecom,ES,official-site,Movistar (Telefonica)
+vodafone.es,telecom,telecom,ES,official-site,Vodafone Spain
+bt.com,telecom,telecom,GB,official-site,BT Group
+ee.co.uk,telecom,telecom,GB,official-site,EE (BT)
+o2.co.uk,telecom,telecom,GB,official-site,O2 UK
+vodafone.co.uk,telecom,telecom,GB,official-site,Vodafone UK
+virginmediao2.co.uk,telecom,telecom,GB,official-site,Virgin Media O2
+three.co.uk,telecom,telecom,GB,official-site,Three UK
+talktalk.co.uk,telecom,telecom,GB,official-site,TalkTalk
+giffgaff.com,telecom,telecom,GB,official-site,giffgaff
+plusnet.com,telecom,telecom,GB,official-site,Plusnet
+sky.com,telecom,telecom,GB,official-site,Sky UK
+lycamobile.com,telecom,telecom,GB,official-site,Lycamobile
+lebara.com,telecom,telecom,NL,official-site,Lebara
+gruppotim.it,telecom,telecom,IT,official-site,TIM (Telecom Italia)
+vodafone.it,telecom,telecom,IT,official-site,Vodafone Italy
+windtre.it,telecom,telecom,IT,official-site,WindTre
+fastweb.it,telecom,telecom,IT,official-site,Fastweb
+iliad.it,telecom,telecom,IT,official-site,Iliad Italia
+swisscom.ch,telecom,telecom,CH,official-site,Swisscom
+sunrise.ch,telecom,telecom,CH,official-site,Sunrise
+salt.ch,telecom,telecom,CH,official-site,Salt Mobile
+a1.group,telecom,telecom,AT,official-site,A1 Telekom Austria Group
+magenta.at,telecom,telecom,AT,official-site,Magenta Telekom Austria
+proximus.com,telecom,telecom,BE,official-site,Proximus
+telenet.be,telecom,telecom,BE,official-site,Telenet
+orange.be,telecom,telecom,BE,official-site,Orange Belgium
+kpn.com,telecom,telecom,NL,official-site,KPN
+odido.nl,telecom,telecom,NL,official-site,Odido
+ziggo.nl,telecom,telecom,NL,official-site,Ziggo (VodafoneZiggo)
+teliacompany.com,telecom,telecom,SE,official-site,Telia Company
+telenor.com,telecom,telecom,NO,official-site,Telenor
+telenor.dk,telecom,telecom,DK,official-site,Telenor Denmark
+tele2.com,telecom,telecom,SE,official-site,Tele2
+elisa.com,telecom,telecom,FI,official-site,Elisa
+dna.fi,telecom,telecom,FI,official-site,DNA
+eir.ie,telecom,telecom,IE,official-site,Eir
+three.ie,telecom,telecom,IE,official-site,Three Ireland
+vodafone.ie,telecom,telecom,IE,official-site,Vodafone Ireland
+meo.pt,telecom,telecom,PT,official-site,MEO (Altice Portugal)
+nos.pt,telecom,telecom,PT,official-site,NOS
+vodafone.pt,telecom,telecom,PT,official-site,Vodafone Portugal
+cosmote.gr,telecom,telecom,GR,official-site,Cosmote (OTE)
+ote.gr,telecom,telecom,GR,official-site,OTE Group
+vodafone.gr,telecom,telecom,GR,official-site,Vodafone Greece
+o2.cz,telecom,telecom,CZ,official-site,O2 Czech Republic
+orange.pl,telecom,telecom,PL,official-site,Orange Polska
+play.pl,telecom,telecom,PL,official-site,Play (P4)
+plus.pl,telecom,telecom,PL,official-site,Plus (Polkomtel)
+t-mobile.pl,telecom,telecom,PL,official-site,T-Mobile Polska
+telekom.hu,telecom,telecom,HU,official-site,Magyar Telekom
+yettel.hu,telecom,telecom,HU,official-site,Yettel Hungary
+vodafone.hu,telecom,telecom,HU,official-site,Vodafone Hungary
+telekom.sk,telecom,telecom,SK,wikipedia-verified,Slovak Telekom
+orange.sk,telecom,telecom,SK,official-site,Orange Slovensko
+digi.ro,telecom,telecom,RO,official-site,Digi Communications
+vodafone.ro,telecom,telecom,RO,official-site,Vodafone Romania
+orange.ro,telecom,telecom,RO,official-site,Orange Romania
+vivacom.bg,telecom,telecom,BG,official-site,Vivacom
+telekom.rs,telecom,telecom,RS,wikipedia-verified,Telekom Srbija
+rostelecom.ru,telecom,telecom,RU,official-site,Rostelecom
+mts.ru,telecom,telecom,RU,official-site,MTS
+megafon.ru,telecom,telecom,RU,official-site,MegaFon
+beeline.ru,telecom,telecom,RU,official-site,Beeline (VimpelCom)
+veon.com,telecom,telecom,NL,official-site,VEON
+kyivstar.ua,telecom,telecom,UA,official-site,Kyivstar
+lifecell.ua,telecom,telecom,UA,official-site,lifecell
+turkcell.com.tr,telecom,telecom,TR,official-site,Turkcell
+turktelekom.com.tr,telecom,telecom,TR,official-site,Turk Telekom
+stc.com.sa,telecom,telecom,SA,official-site,STC (Saudi Telecom)
+mobily.com.sa,telecom,telecom,SA,official-site,Mobily
+zain.com,telecom,telecom,KW,official-site,Zain Group
+eand.com,telecom,telecom,AE,official-site,e& (Etisalat)
+du.ae,telecom,telecom,AE,official-site,du (EITC)
+ooredoo.com,telecom,telecom,QA,official-site,Ooredoo
+vodafone.qa,telecom,telecom,QA,official-site,Vodafone Qatar
+omantel.om,telecom,telecom,OM,official-site,Omantel
+beyon.com,telecom,telecom,BH,official-site,Beyon
+batelco.com,telecom,telecom,BH,official-site,Batelco
+bezeq.co.il,telecom,telecom,IL,official-site,Bezeq
+partner.co.il,telecom,telecom,IL,official-site,Partner Communications
+cellcom.co.il,telecom,telecom,IL,official-site,Cellcom Israel
+hot.net.il,telecom,telecom,IL,wikipedia-verified,HOT Telecommunication
+te.eg,telecom,telecom,EG,official-site,Telecom Egypt (WE)
+mtn.com,telecom,telecom,ZA,official-site,MTN Group
+mtn.ng,telecom,telecom,NG,official-site,MTN Nigeria
+vodacom.com,telecom,telecom,ZA,official-site,Vodacom
+telkom.co.za,telecom,telecom,ZA,official-site,Telkom SA
+cellc.co.za,telecom,telecom,ZA,official-site,Cell C
+airtel.africa,telecom,telecom,GB,official-site,Airtel Africa
+gloworld.com,telecom,telecom,NG,wikipedia-verified,Globacom (Glo)
+safaricom.co.ke,telecom,telecom,KE,official-site,Safaricom
+econet.co.zw,telecom,telecom,ZW,wikipedia-verified,Econet Wireless
+iam.ma,telecom,telecom,MA,official-site,Maroc Telecom
+inwi.ma,telecom,telecom,MA,wikipedia-verified,inwi
+orange.ma,telecom,telecom,MA,official-site,Orange Morocco
+ethiotelecom.et,telecom,telecom,ET,wikipedia-verified,Ethio Telecom
+jio.com,telecom,telecom,IN,official-site,Reliance Jio
+ril.com,telecom,telecom,IN,official-site,Reliance Industries
+airtel.in,telecom,telecom,IN,official-site,Bharti Airtel
+vodafoneidea.com,telecom,telecom,IN,wikipedia-verified,Vodafone Idea (Vi)
+bsnl.co.in,telecom,telecom,IN,official-site,BSNL
+tatacommunications.com,telecom,telecom,IN,official-site,Tata Communications
+jazz.com.pk,telecom,telecom,PK,official-site,Jazz (VEON)
+ptcl.com.pk,telecom,telecom,PK,official-site,PTCL
+grameenphone.com,telecom,telecom,BD,official-site,Grameenphone
+dialog.lk,telecom,telecom,LK,wikipedia-verified,Dialog Axiata
+chinamobileltd.com,telecom,telecom,CN,official-site,China Mobile Limited
+chinamobile.com,telecom,telecom,CN,official-site,China Mobile
+chinatelecom-h.com,telecom,telecom,CN,official-site,China Telecom Corporation
+chinatelecom.com.cn,telecom,telecom,CN,wikipedia-verified,China Telecom
+chinaunicom.com.hk,telecom,telecom,CN,official-site,China Unicom (Hong Kong)
+chinaunicom.com,telecom,telecom,CN,official-site,China Unicom
+pccw.com,telecom,telecom,HK,official-site,PCCW
+pccwglobal.com,telecom,telecom,HK,official-site,PCCW Global
+hkt.com,telecom,telecom,HK,official-site,HKT
+smartone.com,telecom,telecom,HK,wikipedia-verified,SmarTone
+group.ntt,telecom,telecom,JP,official-site,NTT Group
+ntt.com,telecom,telecom,JP,official-site,NTT Communications
+docomo.ne.jp,telecom,telecom,JP,official-site,NTT Docomo
+softbank.jp,telecom,telecom,JP,official-site,SoftBank
+kddi.com,telecom,telecom,JP,official-site,KDDI
+rakuten.co.jp,telecom,telecom,JP,official-site,Rakuten (Rakuten Mobile)
+sktelecom.com,telecom,telecom,KR,official-site,SK Telecom
+kt.com,telecom,telecom,KR,official-site,KT Corporation
+lguplus.com,telecom,telecom,KR,official-site,LG Uplus
+cht.com.tw,telecom,telecom,TW,official-site,Chunghwa Telecom
+taiwanmobile.com,telecom,telecom,TW,official-site,Taiwan Mobile
+fetnet.net,telecom,telecom,TW,official-site,Far EasTone
+singtel.com,telecom,telecom,SG,official-site,Singtel
+starhub.com,telecom,telecom,SG,official-site,StarHub
+m1.com.sg,telecom,telecom,SG,official-site,M1
+maxis.com.my,telecom,telecom,MY,official-site,Maxis
+celcomdigi.com,telecom,telecom,MY,official-site,CelcomDigi
+tm.com.my,telecom,telecom,MY,official-site,Telekom Malaysia
+axiata.com,telecom,telecom,MY,official-site,Axiata Group
+globe.com.ph,telecom,telecom,PH,official-site,Globe Telecom
+pldt.com,telecom,telecom,PH,official-site,PLDT
+dito.ph,telecom,telecom,PH,wikipedia-verified,DITO Telecommunity
+telkomsel.com,telecom,telecom,ID,official-site,Telkomsel
+telkom.co.id,telecom,telecom,ID,official-site,Telkom Indonesia
+ioh.co.id,telecom,telecom,ID,official-site,Indosat Ooredoo Hutchison
+xlaxiata.co.id,telecom,telecom,ID,wikipedia-verified,XL Axiata
+ais.co.th,telecom,telecom,TH,wikipedia-verified,AIS (Advanced Info Service)
+truecorp.co.th,telecom,telecom,TH,wikipedia-verified,True Corporation
+viettel.com.vn,telecom,telecom,VN,official-site,Viettel
+vnpt.com.vn,telecom,telecom,VN,official-site,VNPT
+mobifone.vn,telecom,telecom,VN,wikipedia-verified,MobiFone
+telstra.com.au,telecom,telecom,AU,official-site,Telstra
+optus.com.au,telecom,telecom,AU,official-site,Optus
+tpgtelecom.com.au,telecom,telecom,AU,official-site,TPG Telecom
+vocus.com.au,telecom,telecom,AU,official-site,Vocus
+aussiebroadband.com.au,telecom,telecom,AU,official-site,Aussie Broadband
+nbnco.com.au,telecom,telecom,AU,official-site,NBN Co
+one.nz,telecom,telecom,NZ,official-site,One NZ
+spark.co.nz,telecom,telecom,NZ,official-site,Spark New Zealand
+2degrees.nz,telecom,telecom,NZ,official-site,2degrees
+chorus.co.nz,telecom,telecom,NZ,official-site,Chorus
+arelion.com,telecom,telecom,SE,official-site,Arelion (Telia Carrier)
+tisparkle.com,telecom,telecom,IT,official-site,Sparkle (TI Sparkle)
+colt.net,telecom,telecom,GB,official-site,Colt Technology Services
+retn.net,telecom,telecom,NL,wikipedia-verified,RETN
+bics.com,telecom,telecom,BE,wikipedia-verified,BICS
+exa-infra.com,telecom,telecom,GB,wikipedia-verified,EXA Infrastructure
+ses.com,telecom,telecom,LU,official-site,SES
+eutelsat.com,telecom,telecom,FR,official-site,Eutelsat
+inmarsat.com,telecom,telecom,GB,official-site,Inmarsat (Viasat)
+oneweb.net,telecom,telecom,GB,wikipedia-verified,OneWeb

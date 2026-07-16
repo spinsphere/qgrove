@@ -20,7 +20,7 @@ WORKER = os.environ.get("QGROVE_URL", "https://qgrove-probe.g5ix.workers.dev")
 _write_lock = threading.Lock()
 _state_lock = threading.Lock()
 
-def post(path, params=None, body=None, timeout=90, retries=3):
+def post(path, params=None, body=None, timeout=90, retries=6):
     url = WORKER + path + ("?" + urllib.parse.urlencode(params) if params else "")
     data = json.dumps(body).encode() if body is not None else None
     last = None
@@ -33,7 +33,10 @@ def post(path, params=None, body=None, timeout=90, retries=3):
                 return json.loads(r.read().decode())
         except Exception as e:
             last = e
-            time.sleep(1.5 * (attempt + 1))
+            # exponential backoff + jitter; be extra patient on 503/429 (edge throttling).
+            code = getattr(e, "code", None)
+            base = 4.0 if code in (429, 503) else 1.5
+            time.sleep(base * (2 ** attempt) * (0.7 + 0.6 * random.random()))
     raise last
 
 def chunk(lst, n):
@@ -97,16 +100,23 @@ def run_breadth(args):
     counts = {"rows": 0, "batches": 0}
     def do(job):
         tag, idx, doms, cert = job
-        body = {"domains": doms, "cert": cert, "run_id": args.run_id, "pass": "breadth"}
-        data = post("/scan", body=body)
-        rows = data.get("rows", [])
-        write_rows(args.out, rows, {})
-        mark_done(args.out + ".state", batch_key(args.run_id, tag, idx))
-        with _state_lock:
-            counts["rows"] += len(rows); counts["batches"] += 1
-            if counts["batches"] % 20 == 0:
-                print(f"    {counts['batches']}/{len(jobs)} batches, {counts['rows']} rows, colo={data.get('colo')}")
-        return len(rows)
+        try:
+            body = {"domains": doms, "cert": cert, "run_id": args.run_id, "pass": "breadth"}
+            data = post("/scan", body=body)
+            rows = data.get("rows", [])
+            write_rows(args.out, rows, {})
+            mark_done(args.out + ".state", batch_key(args.run_id, tag, idx))  # only checkpoint on success
+            with _state_lock:
+                counts["rows"] += len(rows); counts["batches"] += 1
+                if counts["batches"] % 20 == 0:
+                    print(f"    {counts['batches']}/{len(jobs)} batches, {counts['rows']} rows, colo={data.get('colo')}")
+            return len(rows)
+        except Exception as e:  # a failed batch must NOT kill the run; leave it un-checkpointed for re-run
+            with _state_lock:
+                counts.setdefault("failed", 0); counts["failed"] += 1
+            with open(args.out + ".failures", "a") as f:
+                f.write(f"{batch_key(args.run_id, tag, idx)}\t{e}\n")
+            return 0
 
     with cf.ThreadPoolExecutor(max_workers=args.concurrency) as ex:
         list(ex.map(do, jobs))
@@ -133,16 +143,23 @@ def run_depth(args):
     counts = {"rows": 0, "batches": 0}
     def do(job):
         region, idx, doms, shard = job
-        body = {"domains": doms, "cert": args.cert, "run_id": args.run_id, "pass": "depth"}
-        data = post("/scan-at", params={"region": region, "shard": shard}, body=body)
-        rows = data.get("rows", [])
-        write_rows(args.out, rows, {"region_hint": region})
-        mark_done(args.out + ".state", batch_key(args.run_id, f"d-{region}", idx))
-        with _state_lock:
-            counts["rows"] += len(rows); counts["batches"] += 1
-            if counts["batches"] % 10 == 0:
-                print(f"    {counts['batches']}/{len(jobs)} batches, {counts['rows']} rows, last colo={data.get('colo')}")
-        return len(rows)
+        try:
+            body = {"domains": doms, "cert": args.cert, "run_id": args.run_id, "pass": "depth"}
+            data = post("/scan-at", params={"region": region, "shard": shard}, body=body)
+            rows = data.get("rows", [])
+            write_rows(args.out, rows, {"region_hint": region})
+            mark_done(args.out + ".state", batch_key(args.run_id, f"d-{region}", idx))
+            with _state_lock:
+                counts["rows"] += len(rows); counts["batches"] += 1
+                if counts["batches"] % 10 == 0:
+                    print(f"    {counts['batches']}/{len(jobs)} batches, {counts['rows']} rows, last colo={data.get('colo')}")
+            return len(rows)
+        except Exception as e:
+            with _state_lock:
+                counts.setdefault("failed", 0); counts["failed"] += 1
+            with open(args.out + ".failures", "a") as f:
+                f.write(f"{batch_key(args.run_id, f'd-{region}', idx)}\t{e}\n")
+            return 0
 
     with cf.ThreadPoolExecutor(max_workers=args.concurrency) as ex:
         list(ex.map(do, jobs))

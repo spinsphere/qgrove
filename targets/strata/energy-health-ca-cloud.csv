@@ -1,0 +1,624 @@
+domain,sector,sub_sector,jurisdiction,source,notes
+ost.al,energy,grid,AL,entsoe,electricity TSO Albania
+apg.at,energy,grid,AT,entsoe,electricity TSO Austria
+vuen.at,energy,grid,AT,entsoe,electricity TSO Vorarlberg
+nosbih.ba,energy,grid,BA,entsoe,electricity TSO Bosnia
+elia.be,energy,grid,BE,entsoe,electricity TSO Belgium
+eso.bg,energy,grid,BG,entsoe,electricity TSO Bulgaria
+hops.hr,energy,grid,HR,entsoe,electricity TSO Croatia
+tsoc.org.cy,energy,grid,CY,entsoe,electricity TSO Cyprus
+ceps.cz,energy,grid,CZ,entsoe,electricity TSO Czechia
+energinet.dk,energy,grid,DK,entsoe,electricity and gas TSO Denmark
+elering.ee,energy,grid,EE,entsoe,electricity TSO Estonia
+fingrid.fi,energy,grid,FI,entsoe,electricity TSO Finland
+rte-france.com,energy,grid,FR,entsoe,electricity TSO France
+transnetbw.de,energy,grid,DE,entsoe,electricity TSO Germany
+tennet.eu,energy,grid,NL,entsoe,electricity TSO Netherlands and Germany
+amprion.net,energy,grid,DE,entsoe,electricity TSO Germany
+50hertz.com,energy,grid,DE,entsoe,electricity TSO Germany
+admie.gr,energy,grid,GR,entsoe,electricity TSO Greece IPTO
+mavir.hu,energy,grid,HU,entsoe,electricity TSO Hungary
+landsnet.is,energy,grid,IS,entsoe,electricity TSO Iceland
+eirgrid.ie,energy,grid,IE,entsoe,electricity TSO Ireland
+terna.it,energy,grid,IT,entsoe,electricity TSO Italy
+ast.lv,energy,grid,LV,entsoe,electricity TSO Latvia
+litgrid.eu,energy,grid,LT,entsoe,electricity TSO Lithuania
+creos.net,energy,grid,LU,entsoe,electricity and gas grid Luxembourg
+mepso.com.mk,energy,grid,MK,entsoe,electricity TSO North Macedonia
+cges.me,energy,grid,ME,entsoe,electricity TSO Montenegro
+statnett.no,energy,grid,NO,entsoe,electricity TSO Norway
+pse.pl,energy,grid,PL,entsoe,electricity TSO Poland
+ren.pt,energy,grid,PT,entsoe,electricity and gas TSO Portugal
+transelectrica.ro,energy,grid,RO,entsoe,electricity TSO Romania
+ems.rs,energy,grid,RS,entsoe,electricity TSO Serbia
+sepsas.sk,energy,grid,SK,entsoe,electricity TSO Slovakia
+eles.si,energy,grid,SI,entsoe,electricity TSO Slovenia
+ree.es,energy,grid,ES,entsoe,electricity TSO Spain Redeia
+svk.se,energy,grid,SE,entsoe,electricity TSO Sweden Svenska Kraftnat
+swissgrid.ch,energy,grid,CH,entsoe,electricity TSO Switzerland
+soni.ltd.uk,energy,grid,GB,entsoe,electricity TSO Northern Ireland
+ukrenergo.ua,energy,grid,UA,entsoe,electricity TSO Ukraine
+entsoe.eu,energy,grid,INT,entsoe,European TSO association
+nationalgrid.com,energy,grid,GB,kb,electricity and gas transmission
+neso.energy,energy,grid,GB,kb,National Energy System Operator
+teias.gov.tr,energy,grid,TR,kb,electricity TSO Turkey
+pjm.com,energy,grid,US,kb,RTO PJM Interconnection
+ercot.com,energy,grid,US,kb,ISO Texas
+misoenergy.org,energy,grid,US,kb,RTO Midcontinent ISO
+caiso.com,energy,grid,US,kb,ISO California
+spp.org,energy,grid,US,kb,RTO Southwest Power Pool
+iso-ne.com,energy,grid,US,kb,ISO New England
+nyiso.com,energy,grid,US,kb,ISO New York
+aeso.ca,energy,grid,CA,kb,ISO Alberta
+ieso.ca,energy,grid,CA,kb,ISO Ontario
+transpower.co.nz,energy,grid,NZ,kb,electricity TSO New Zealand
+aemo.com.au,energy,grid,AU,kb,market operator Australia
+powerlink.com.au,energy,grid,AU,kb,transmission Queensland
+transgrid.com.au,energy,grid,AU,kb,transmission New South Wales
+electranet.com.au,energy,grid,AU,kb,transmission South Australia
+grid-india.in,energy,grid,IN,kb,national grid operator India
+powergrid.in,energy,grid,IN,kb,Power Grid Corporation India
+sgcc.com.cn,energy,grid,CN,kb,State Grid Corporation of China
+csg.cn,energy,grid,CN,kb,China Southern Power Grid
+duke-energy.com,energy,utility,US,kb,electric utility
+nexteraenergy.com,energy,utility,US,kb,electric utility renewables
+fpl.com,energy,utility,US,kb,Florida Power and Light
+southerncompany.com,energy,utility,US,kb,electric utility holding
+georgiapower.com,energy,utility,US,kb,electric utility
+exeloncorp.com,energy,utility,US,kb,utility holding
+comed.com,energy,utility,US,kb,Commonwealth Edison
+dominionenergy.com,energy,utility,US,kb,electric and gas utility
+aep.com,energy,utility,US,kb,American Electric Power
+pge.com,energy,utility,US,kb,Pacific Gas and Electric
+sce.com,energy,utility,US,kb,Southern California Edison
+edison.com,energy,utility,US,kb,Edison International
+sempra.com,energy,utility,US,kb,energy infrastructure
+sdge.com,energy,utility,US,kb,San Diego Gas and Electric
+socalgas.com,energy,utility,US,kb,Southern California Gas
+coned.com,energy,utility,US,kb,Consolidated Edison
+nationalgridus.com,energy,utility,US,kb,National Grid US
+xcelenergy.com,energy,utility,US,kb,electric and gas utility
+entergy.com,energy,utility,US,kb,electric utility
+firstenergycorp.com,energy,utility,US,kb,electric utility
+pseg.com,energy,utility,US,kb,Public Service Enterprise Group
+pplweb.com,energy,utility,US,kb,PPL Corporation
+ameren.com,energy,utility,US,kb,electric and gas utility
+dteenergy.com,energy,utility,US,kb,DTE Energy
+consumersenergy.com,energy,utility,US,kb,Consumers Energy
+wecenergygroup.com,energy,utility,US,kb,WEC Energy Group
+eversource.com,energy,utility,US,kb,Eversource Energy
+centerpointenergy.com,energy,utility,US,kb,CenterPoint Energy
+cmsenergy.com,energy,utility,US,kb,CMS Energy
+nisource.com,energy,utility,US,kb,NiSource
+aps.com,energy,utility,US,kb,Arizona Public Service
+srpnet.com,energy,utility,US,kb,Salt River Project
+pacificorp.com,energy,utility,US,kb,PacifiCorp
+brkenergy.com,energy,utility,US,kb,Berkshire Hathaway Energy
+tva.com,energy,utility,US,kb,Tennessee Valley Authority
+ladwp.com,energy,utility,US,kb,LA Department of Water and Power
+pse.com,energy,utility,US,kb,Puget Sound Energy
+evergy.com,energy,utility,US,kb,Evergy
+alliantenergy.com,energy,utility,US,kb,Alliant Energy
+oge.com,energy,utility,US,kb,OGE Energy
+nrg.com,energy,utility,US,kb,NRG Energy
+vistracorp.com,energy,utility,US,kb,Vistra
+hydroquebec.com,energy,utility,CA,kb,Hydro-Quebec
+opg.com,energy,utility,CA,kb,Ontario Power Generation
+hydroone.com,energy,utility,CA,kb,Hydro One
+bchydro.com,energy,utility,CA,kb,BC Hydro
+fortisinc.com,energy,utility,CA,kb,Fortis
+emera.com,energy,utility,CA,kb,Emera
+atco.com,energy,utility,CA,kb,ATCO
+enel.com,energy,utility,IT,kb,integrated utility
+endesa.com,energy,utility,ES,kb,integrated utility
+iberdrola.com,energy,utility,ES,kb,integrated utility
+edf.fr,energy,utility,FR,kb,integrated utility nuclear
+engie.com,energy,utility,FR,kb,integrated utility gas
+eon.com,energy,utility,DE,kb,energy networks and retail
+rwe.com,energy,utility,DE,kb,generation and renewables
+enbw.com,energy,utility,DE,kb,integrated utility
+vattenfall.com,energy,utility,SE,kb,integrated utility
+fortum.com,energy,utility,FI,kb,integrated utility
+uniper.energy,energy,utility,DE,kb,power generation
+orsted.com,energy,utility,DK,kb,offshore wind utility
+naturgy.com,energy,utility,ES,kb,gas and electricity utility
+edp.com,energy,utility,PT,kb,integrated utility
+a2a.eu,energy,utility,IT,kb,multi-utility
+edison.it,energy,utility,IT,kb,Edison energy
+centrica.com,energy,utility,GB,kb,British Gas parent
+sse.com,energy,utility,GB,kb,SSE energy
+scottishpower.com,energy,utility,GB,kb,ScottishPower
+drax.com,energy,utility,GB,kb,Drax power generation
+cez.cz,energy,utility,CZ,kb,CEZ Group
+gkpge.pl,energy,utility,PL,kb,PGE Group
+tauron.pl,energy,utility,PL,kb,Tauron
+verbund.com,energy,utility,AT,kb,Verbund hydro
+evn.at,energy,utility,AT,kb,EVN utility
+alpiq.com,energy,utility,CH,kb,Alpiq
+axpo.com,energy,utility,CH,kb,Axpo
+dei.gr,energy,utility,GR,kb,Public Power Corporation
+enea.pl,energy,utility,PL,kb,Enea
+eneco.com,energy,utility,NL,kb,Eneco
+tepco.co.jp,energy,utility,JP,kb,Tokyo Electric Power
+kepco.co.jp,energy,utility,JP,kb,Kansai Electric Power
+chuden.co.jp,energy,utility,JP,kb,Chubu Electric Power
+tohoku-epco.co.jp,energy,utility,JP,kb,Tohoku Electric Power
+kyuden.co.jp,energy,utility,JP,kb,Kyushu Electric Power
+energia.co.jp,energy,utility,JP,kb,Chugoku Electric Power
+jera.co.jp,energy,utility,JP,kb,JERA generation
+kepco.co.kr,energy,utility,KR,kb,Korea Electric Power
+taipower.com.tw,energy,utility,TW,kb,Taiwan Power Company
+clpgroup.com,energy,utility,HK,kb,CLP Holdings
+hkelectric.com,energy,utility,HK,kb,HK Electric
+tnb.com.my,energy,utility,MY,kb,Tenaga Nasional
+pln.co.id,energy,utility,ID,kb,PLN Indonesia
+egat.co.th,energy,utility,TH,kb,EGAT Thailand
+ntpc.co.in,energy,utility,IN,kb,NTPC generation
+adanipower.com,energy,utility,IN,kb,Adani Power
+tatapower.com,energy,utility,IN,kb,Tata Power
+agl.com.au,energy,utility,AU,kb,AGL Energy
+originenergy.com.au,energy,utility,AU,kb,Origin Energy
+energyaustralia.com.au,energy,utility,AU,kb,EnergyAustralia
+meridianenergy.co.nz,energy,utility,NZ,kb,Meridian Energy
+contact.co.nz,energy,utility,NZ,kb,Contact Energy
+genesisenergy.co.nz,energy,utility,NZ,kb,Genesis Energy
+mercury.co.nz,energy,utility,NZ,kb,Mercury NZ
+eskom.co.za,energy,utility,ZA,kb,Eskom
+iec.co.il,energy,utility,IL,kb,Israel Electric Corporation
+cfe.mx,energy,utility,MX,kb,Comision Federal de Electricidad
+eletrobras.com,energy,utility,BR,kb,Eletrobras
+cpfl.com.br,energy,utility,BR,kb,CPFL Energia
+epm.com.co,energy,utility,CO,kb,Empresas Publicas de Medellin
+exxonmobil.com,energy,oil-gas,US,kb,supermajor
+chevron.com,energy,oil-gas,US,kb,supermajor
+conocophillips.com,energy,oil-gas,US,kb,exploration and production
+phillips66.com,energy,oil-gas,US,kb,refining
+marathonpetroleum.com,energy,oil-gas,US,kb,refining
+valero.com,energy,oil-gas,US,kb,refining
+oxy.com,energy,oil-gas,US,kb,Occidental Petroleum
+eogresources.com,energy,oil-gas,US,kb,exploration and production
+devonenergy.com,energy,oil-gas,US,kb,exploration and production
+hess.com,energy,oil-gas,US,kb,exploration and production
+williams.com,energy,oil-gas,US,kb,gas pipelines
+kindermorgan.com,energy,oil-gas,US,kb,gas pipelines
+enbridge.com,energy,oil-gas,CA,kb,pipelines
+tcenergy.com,energy,oil-gas,CA,kb,pipelines
+cenovus.com,energy,oil-gas,CA,kb,integrated oil
+suncor.com,energy,oil-gas,CA,kb,oil sands integrated
+imperialoil.ca,energy,oil-gas,CA,kb,integrated oil
+cnrl.com,energy,oil-gas,CA,kb,Canadian Natural Resources
+shell.com,energy,oil-gas,GB,kb,supermajor
+bp.com,energy,oil-gas,GB,kb,supermajor
+totalenergies.com,energy,oil-gas,FR,kb,supermajor
+equinor.com,energy,oil-gas,NO,kb,integrated oil and gas
+eni.com,energy,oil-gas,IT,kb,supermajor
+repsol.com,energy,oil-gas,ES,kb,integrated oil and gas
+omv.com,energy,oil-gas,AT,kb,integrated oil and gas
+neste.com,energy,oil-gas,FI,kb,renewable fuels refining
+wintershalldea.com,energy,oil-gas,DE,kb,exploration and production
+akerbp.com,energy,oil-gas,NO,kb,exploration and production
+ineos.com,energy,oil-gas,GB,kb,petrochemicals
+aramco.com,energy,oil-gas,SA,kb,national oil company
+adnoc.ae,energy,oil-gas,AE,kb,national oil company
+qatarenergy.qa,energy,oil-gas,QA,kb,national oil and gas
+kpc.com.kw,energy,oil-gas,KW,kb,Kuwait Petroleum
+socar.az,energy,oil-gas,AZ,kb,SOCAR Azerbaijan
+gazprom.com,energy,oil-gas,RU,kb,gas major
+rosneft.com,energy,oil-gas,RU,kb,oil major
+lukoil.com,energy,oil-gas,RU,kb,oil major
+novatek.ru,energy,oil-gas,RU,kb,gas producer
+tatneft.ru,energy,oil-gas,RU,kb,oil producer
+petrobras.com.br,energy,oil-gas,BR,kb,national oil company
+pemex.com,energy,oil-gas,MX,kb,national oil company
+ecopetrol.com.co,energy,oil-gas,CO,kb,national oil company
+ypf.com,energy,oil-gas,AR,kb,national oil company
+petronas.com,energy,oil-gas,MY,kb,national oil company
+petrochina.com.cn,energy,oil-gas,CN,kb,national oil company
+sinopec.com,energy,oil-gas,CN,kb,refining and chemicals
+cnoocltd.com,energy,oil-gas,CN,kb,offshore oil and gas
+cnpc.com.cn,energy,oil-gas,CN,kb,national oil company
+ongcindia.com,energy,oil-gas,IN,kb,national oil company
+iocl.com,energy,oil-gas,IN,kb,Indian Oil
+bharatpetroleum.in,energy,oil-gas,IN,kb,refining and marketing
+hindustanpetroleum.com,energy,oil-gas,IN,kb,refining and marketing
+ril.com,energy,oil-gas,IN,kb,Reliance Industries
+pertamina.com,energy,oil-gas,ID,kb,national oil company
+pttplc.com,energy,oil-gas,TH,kb,national oil and gas
+woodside.com,energy,oil-gas,AU,kb,LNG exploration and production
+santos.com,energy,oil-gas,AU,kb,gas exploration and production
+inpex.co.jp,energy,oil-gas,JP,kb,exploration and production
+eneos.co.jp,energy,oil-gas,JP,kb,refining
+idemitsu.com,energy,oil-gas,JP,kb,refining
+skinnovation.com,energy,oil-gas,KR,kb,refining
+s-oil.com,energy,oil-gas,KR,kb,refining
+gscaltex.com,energy,oil-gas,KR,kb,refining
+sonatrach.com,energy,oil-gas,DZ,kb,national oil and gas
+nnpcgroup.com,energy,oil-gas,NG,kb,national oil company
+sasol.com,energy,oil-gas,ZA,kb,chemicals and synfuels
+constellationenergy.com,energy,nuclear,US,kb,largest US nuclear fleet
+framatome.com,energy,nuclear,FR,kb,reactor vendor and fuel
+westinghouse.com,energy,nuclear,US,kb,reactor vendor
+cameco.com,energy,nuclear,CA,kb,uranium producer
+orano.group,energy,nuclear,FR,kb,nuclear fuel cycle
+rosatom.ru,energy,nuclear,RU,kb,state nuclear corporation
+khnp.co.kr,energy,nuclear,KR,kb,Korea Hydro and Nuclear Power
+cnnc.com.cn,energy,nuclear,CN,kb,China National Nuclear Corp
+cgnpc.com.cn,energy,nuclear,CN,kb,China General Nuclear
+holtecinternational.com,energy,nuclear,US,kb,SMR and spent fuel
+nuscalepower.com,energy,nuclear,US,kb,SMR developer
+terrapower.com,energy,nuclear,US,kb,advanced reactor developer
+urenco.com,energy,nuclear,GB,kb,uranium enrichment
+bwxt.com,energy,nuclear,US,kb,nuclear components
+brucepower.com,energy,nuclear,CA,kb,nuclear operator
+tvo.fi,energy,nuclear,FI,kb,nuclear operator
+nuclearelectrica.ro,energy,nuclear,RO,kb,nuclear operator
+energoatom.com.ua,energy,nuclear,UA,kb,nuclear operator
+atomeromu.hu,energy,nuclear,HU,kb,Paks nuclear plant
+enec.gov.ae,energy,nuclear,AE,kb,Emirates Nuclear Energy Corp
+jaea.go.jp,energy,nuclear,JP,kb,atomic energy agency
+mayoclinic.org,healthcare,hospital,US,kb,academic health system
+clevelandclinic.org,healthcare,hospital,US,kb,academic health system
+kp.org,healthcare,hospital,US,kb,Kaiser Permanente
+hopkinsmedicine.org,healthcare,hospital,US,kb,Johns Hopkins Medicine
+massgeneralbrigham.org,healthcare,hospital,US,kb,Mass General Brigham
+massgeneral.org,healthcare,hospital,US,kb,Massachusetts General Hospital
+brighamandwomens.org,healthcare,hospital,US,kb,Brigham and Womens
+stanfordhealthcare.org,healthcare,hospital,US,kb,Stanford Health Care
+uclahealth.org,healthcare,hospital,US,kb,UCLA Health
+ucsfhealth.org,healthcare,hospital,US,kb,UCSF Health
+nyp.org,healthcare,hospital,US,kb,NewYork-Presbyterian
+mountsinai.org,healthcare,hospital,US,kb,Mount Sinai
+nyulangone.org,healthcare,hospital,US,kb,NYU Langone
+cedars-sinai.org,healthcare,hospital,US,kb,Cedars-Sinai
+houstonmethodist.org,healthcare,hospital,US,kb,Houston Methodist
+mdanderson.org,healthcare,hospital,US,kb,MD Anderson Cancer Center
+mskcc.org,healthcare,hospital,US,kb,Memorial Sloan Kettering
+dana-farber.org,healthcare,hospital,US,kb,Dana-Farber Cancer Institute
+dukehealth.org,healthcare,hospital,US,kb,Duke Health
+upmc.com,healthcare,hospital,US,kb,UPMC
+pennmedicine.org,healthcare,hospital,US,kb,Penn Medicine
+uofmhealth.org,healthcare,hospital,US,kb,Michigan Medicine
+nm.org,healthcare,hospital,US,kb,Northwestern Medicine
+vumc.org,healthcare,hospital,US,kb,Vanderbilt University Medical Center
+emoryhealthcare.org,healthcare,hospital,US,kb,Emory Healthcare
+intermountainhealthcare.org,healthcare,hospital,US,kb,Intermountain Health
+providence.org,healthcare,hospital,US,kb,Providence
+ascension.org,healthcare,hospital,US,kb,Ascension
+commonspirit.org,healthcare,hospital,US,kb,CommonSpirit Health
+hcahealthcare.com,healthcare,hospital,US,kb,HCA Healthcare
+tenethealth.com,healthcare,hospital,US,kb,Tenet Healthcare
+trinity-health.org,healthcare,hospital,US,kb,Trinity Health
+sutterhealth.org,healthcare,hospital,US,kb,Sutter Health
+advocatehealth.org,healthcare,hospital,US,kb,Advocate Health
+bannerhealth.com,healthcare,hospital,US,kb,Banner Health
+geisinger.org,healthcare,hospital,US,kb,Geisinger
+ochsner.org,healthcare,hospital,US,kb,Ochsner Health
+bswhealth.com,healthcare,hospital,US,kb,Baylor Scott and White
+nationwidechildrens.org,healthcare,hospital,US,kb,Nationwide Childrens
+childrenshospital.org,healthcare,hospital,US,kb,Boston Childrens
+chop.edu,healthcare,hospital,US,kb,Childrens Hospital of Philadelphia
+seattlechildrens.org,healthcare,hospital,US,kb,Seattle Childrens
+cityofhope.org,healthcare,hospital,US,kb,City of Hope
+fredhutch.org,healthcare,hospital,US,kb,Fred Hutchinson Cancer Center
+scripps.org,healthcare,hospital,US,kb,Scripps Health
+rush.edu,healthcare,hospital,US,kb,Rush University Medical Center
+ynhhs.org,healthcare,hospital,US,kb,Yale New Haven Health
+montefiore.org,healthcare,hospital,US,kb,Montefiore
+keckmedicine.org,healthcare,hospital,US,kb,Keck Medicine USC
+northwell.edu,healthcare,hospital,US,kb,Northwell Health
+henryford.com,healthcare,hospital,US,kb,Henry Ford Health
+bidmc.org,healthcare,hospital,US,kb,Beth Israel Deaconess
+uchicagomedicine.org,healthcare,hospital,US,kb,UChicago Medicine
+atriumhealth.org,healthcare,hospital,US,kb,Atrium Health
+ohiohealth.com,healthcare,hospital,US,kb,OhioHealth
+baptisthealth.net,healthcare,hospital,US,kb,Baptist Health South Florida
+bjc.org,healthcare,hospital,US,kb,BJC HealthCare
+roswellpark.org,healthcare,hospital,US,kb,Roswell Park Cancer Center
+nhs.uk,healthcare,hospital,GB,nhs,NHS national portal
+england.nhs.uk,healthcare,hospital,GB,nhs,NHS England
+digital.nhs.uk,healthcare,hospital,GB,nhs,NHS Digital
+mft.nhs.uk,healthcare,hospital,GB,nhs,Manchester University NHS FT
+newcastle-hospitals.nhs.uk,healthcare,hospital,GB,nhs,Newcastle Hospitals
+guysandstthomas.nhs.uk,healthcare,hospital,GB,nhs,Guys and St Thomas
+kch.nhs.uk,healthcare,hospital,GB,nhs,Kings College Hospital
+bartshealth.nhs.uk,healthcare,hospital,GB,nhs,Barts Health
+imperial.nhs.uk,healthcare,hospital,GB,nhs,Imperial College Healthcare
+uclh.nhs.uk,healthcare,hospital,GB,nhs,University College London Hospitals
+gosh.nhs.uk,healthcare,hospital,GB,nhs,Great Ormond Street
+ouh.nhs.uk,healthcare,hospital,GB,nhs,Oxford University Hospitals
+cuh.nhs.uk,healthcare,hospital,GB,nhs,Cambridge University Hospitals
+uhb.nhs.uk,healthcare,hospital,GB,nhs,University Hospitals Birmingham
+leedsth.nhs.uk,healthcare,hospital,GB,nhs,Leeds Teaching Hospitals
+sth.nhs.uk,healthcare,hospital,GB,nhs,Sheffield Teaching Hospitals
+nuh.nhs.uk,healthcare,hospital,GB,nhs,Nottingham University Hospitals
+liverpoolft.nhs.uk,healthcare,hospital,GB,nhs,Liverpool University Hospitals
+royalfree.nhs.uk,healthcare,hospital,GB,nhs,Royal Free London
+christie.nhs.uk,healthcare,hospital,GB,nhs,The Christie
+royalmarsden.nhs.uk,healthcare,hospital,GB,nhs,Royal Marsden
+moorfields.nhs.uk,healthcare,hospital,GB,nhs,Moorfields Eye Hospital
+wales.nhs.uk,healthcare,hospital,GB,nhs,NHS Wales
+scot.nhs.uk,healthcare,hospital,GB,nhs,NHS Scotland
+charite.de,healthcare,hospital,DE,kb,Charite Berlin
+aphp.fr,healthcare,hospital,FR,kb,Assistance Publique Hopitaux de Paris
+chu-lyon.fr,healthcare,hospital,FR,kb,Hospices Civils de Lyon
+ap-hm.fr,healthcare,hospital,FR,kb,AP-HM Marseille
+gustaveroussy.fr,healthcare,hospital,FR,kb,Gustave Roussy cancer center
+curie.fr,healthcare,hospital,FR,kb,Institut Curie
+karolinska.se,healthcare,hospital,SE,kb,Karolinska University Hospital
+sahlgrenska.se,healthcare,hospital,SE,kb,Sahlgrenska Gothenburg
+uke.de,healthcare,hospital,DE,kb,UKE Hamburg
+lmu-klinikum.de,healthcare,hospital,DE,kb,LMU Klinikum Munich
+klinikum.uni-heidelberg.de,healthcare,hospital,DE,kb,Heidelberg University Hospital
+amsterdamumc.org,healthcare,hospital,NL,kb,Amsterdam UMC
+erasmusmc.nl,healthcare,hospital,NL,kb,Erasmus MC
+lumc.nl,healthcare,hospital,NL,kb,Leiden UMC
+radboudumc.nl,healthcare,hospital,NL,kb,Radboud UMC
+umcutrecht.nl,healthcare,hospital,NL,kb,UMC Utrecht
+uzleuven.be,healthcare,hospital,BE,kb,UZ Leuven
+vallhebron.com,healthcare,hospital,ES,kb,Vall d Hebron Barcelona
+clinicbarcelona.org,healthcare,hospital,ES,kb,Hospital Clinic Barcelona
+hsr.it,healthcare,hospital,IT,kb,San Raffaele Milan
+policlinicogemelli.it,healthcare,hospital,IT,kb,Policlinico Gemelli Rome
+humanitas.it,healthcare,hospital,IT,kb,Humanitas Milan
+rigshospitalet.dk,healthcare,hospital,DK,kb,Rigshospitalet Copenhagen
+oslo-universitetssykehus.no,healthcare,hospital,NO,kb,Oslo University Hospital
+hus.fi,healthcare,hospital,FI,kb,Helsinki University Hospital
+hug.ch,healthcare,hospital,CH,kb,Geneva University Hospitals
+usz.ch,healthcare,hospital,CH,kb,University Hospital Zurich
+meduniwien.ac.at,healthcare,hospital,AT,kb,Medical University of Vienna
+fnmotol.cz,healthcare,hospital,CZ,kb,Motol University Hospital Prague
+uhn.ca,healthcare,hospital,CA,kb,University Health Network Toronto
+sickkids.ca,healthcare,hospital,CA,kb,SickKids Toronto
+sunnybrook.ca,healthcare,hospital,CA,kb,Sunnybrook Toronto
+thermh.org.au,healthcare,hospital,AU,kb,Royal Melbourne Hospital
+alfredhealth.org.au,healthcare,hospital,AU,kb,Alfred Health Melbourne
+petermac.org,healthcare,hospital,AU,kb,Peter MacCallum Cancer Centre
+sgh.com.sg,healthcare,hospital,SG,kb,Singapore General Hospital
+nuh.com.sg,healthcare,hospital,SG,kb,National University Hospital Singapore
+ttsh.com.sg,healthcare,hospital,SG,kb,Tan Tock Seng Hospital
+samsunghospital.com,healthcare,hospital,KR,kb,Samsung Medical Center
+amc.seoul.kr,healthcare,hospital,KR,kb,Asan Medical Center
+snuh.org,healthcare,hospital,KR,kb,Seoul National University Hospital
+yuhs.or.kr,healthcare,hospital,KR,kb,Severance Hospital Yonsei
+h.u-tokyo.ac.jp,healthcare,hospital,JP,kb,University of Tokyo Hospital
+luke.ac.jp,healthcare,hospital,JP,kb,St Lukes International Hospital
+pumch.cn,healthcare,hospital,CN,kb,Peking Union Medical College Hospital
+wchscu.cn,healthcare,hospital,CN,kb,West China Hospital
+apollohospitals.com,healthcare,hospital,IN,kb,Apollo Hospitals
+fortishealthcare.com,healthcare,hospital,IN,kb,Fortis Healthcare
+aiims.edu,healthcare,hospital,IN,kb,AIIMS New Delhi
+shebaonline.org,healthcare,hospital,IL,kb,Sheba Medical Center
+hadassah.org.il,healthcare,hospital,IL,kb,Hadassah Medical Center
+clalit.co.il,healthcare,hospital,IL,kb,Clalit Health Services
+kfshrc.edu.sa,healthcare,hospital,SA,kb,King Faisal Specialist Hospital
+hamad.qa,healthcare,hospital,QA,kb,Hamad Medical Corporation
+clevelandclinicabudhabi.ae,healthcare,hospital,AE,kb,Cleveland Clinic Abu Dhabi
+pfizer.com,healthcare,pharma,US,kb,pharma major
+jnj.com,healthcare,pharma,US,kb,Johnson and Johnson
+merck.com,healthcare,pharma,US,kb,Merck MSD
+abbvie.com,healthcare,pharma,US,kb,AbbVie
+bms.com,healthcare,pharma,US,kb,Bristol Myers Squibb
+lilly.com,healthcare,pharma,US,kb,Eli Lilly
+amgen.com,healthcare,pharma,US,kb,Amgen
+gilead.com,healthcare,pharma,US,kb,Gilead Sciences
+modernatx.com,healthcare,pharma,US,kb,Moderna
+biogen.com,healthcare,pharma,US,kb,Biogen
+alnylam.com,healthcare,pharma,US,kb,Alnylam
+incyte.com,healthcare,pharma,US,kb,Incyte
+organon.com,healthcare,pharma,US,kb,Organon
+viatris.com,healthcare,pharma,US,kb,Viatris
+zoetis.com,healthcare,pharma,US,kb,Zoetis animal health
+roche.com,healthcare,pharma,CH,kb,Roche
+novartis.com,healthcare,pharma,CH,kb,Novartis
+novonordisk.com,healthcare,pharma,DK,kb,Novo Nordisk
+lundbeck.com,healthcare,pharma,DK,kb,Lundbeck
+genmab.com,healthcare,pharma,DK,kb,Genmab
+bavarian-nordic.com,healthcare,pharma,DK,kb,Bavarian Nordic
+astrazeneca.com,healthcare,pharma,GB,kb,AstraZeneca
+gsk.com,healthcare,pharma,GB,kb,GSK
+hikma.com,healthcare,pharma,GB,kb,Hikma
+sanofi.com,healthcare,pharma,FR,kb,Sanofi
+servier.com,healthcare,pharma,FR,kb,Servier
+ipsen.com,healthcare,pharma,FR,kb,Ipsen
+bayer.com,healthcare,pharma,DE,kb,Bayer
+boehringer-ingelheim.com,healthcare,pharma,DE,kb,Boehringer Ingelheim
+merckgroup.com,healthcare,pharma,DE,kb,Merck KGaA
+grunenthal.com,healthcare,pharma,DE,kb,Grunenthal
+biontech.com,healthcare,pharma,DE,kb,BioNTech
+curevac.com,healthcare,pharma,DE,kb,CureVac
+stada.com,healthcare,pharma,DE,kb,STADA
+fresenius.com,healthcare,pharma,DE,kb,Fresenius
+ucb.com,healthcare,pharma,BE,kb,UCB
+recordati.com,healthcare,pharma,IT,kb,Recordati
+chiesi.com,healthcare,pharma,IT,kb,Chiesi
+menarini.com,healthcare,pharma,IT,kb,Menarini
+almirall.com,healthcare,pharma,ES,kb,Almirall
+grifols.com,healthcare,pharma,ES,kb,Grifols
+krka.biz,healthcare,pharma,SI,kb,Krka
+gedeonrichter.com,healthcare,pharma,HU,kb,Gedeon Richter
+jazzpharma.com,healthcare,pharma,IE,kb,Jazz Pharmaceuticals
+perrigo.com,healthcare,pharma,IE,kb,Perrigo
+takeda.com,healthcare,pharma,JP,kb,Takeda
+astellas.com,healthcare,pharma,JP,kb,Astellas
+daiichisankyo.com,healthcare,pharma,JP,kb,Daiichi Sankyo
+eisai.com,healthcare,pharma,JP,kb,Eisai
+otsuka.com,healthcare,pharma,JP,kb,Otsuka
+chugai-pharm.co.jp,healthcare,pharma,JP,kb,Chugai
+ono-pharma.com,healthcare,pharma,JP,kb,Ono Pharmaceutical
+sumitomo-pharma.com,healthcare,pharma,JP,kb,Sumitomo Pharma
+shionogi.com,healthcare,pharma,JP,kb,Shionogi
+tevapharm.com,healthcare,pharma,IL,kb,Teva
+sunpharma.com,healthcare,pharma,IN,kb,Sun Pharma
+drreddys.com,healthcare,pharma,IN,kb,Dr Reddys
+cipla.com,healthcare,pharma,IN,kb,Cipla
+lupin.com,healthcare,pharma,IN,kb,Lupin
+aurobindo.com,healthcare,pharma,IN,kb,Aurobindo
+zyduslife.com,healthcare,pharma,IN,kb,Zydus Lifesciences
+biocon.com,healthcare,pharma,IN,kb,Biocon
+csl.com,healthcare,pharma,AU,kb,CSL
+bauschhealth.com,healthcare,pharma,CA,kb,Bausch Health
+samsungbiologics.com,healthcare,pharma,KR,kb,Samsung Biologics
+celltrion.com,healthcare,pharma,KR,kb,Celltrion
+wuxiapptec.com,healthcare,pharma,CN,kb,WuXi AppTec
+wuxibiologics.com,healthcare,pharma,CN,kb,WuXi Biologics
+sinopharm.com,healthcare,pharma,CN,kb,Sinopharm
+beigene.com,healthcare,pharma,CN,kb,BeiGene
+hengrui.com,healthcare,pharma,CN,kb,Jiangsu Hengrui
+illumina.com,healthcare,genomics,US,kb,sequencing
+thermofisher.com,healthcare,genomics,US,kb,life sciences tools
+pacb.com,healthcare,genomics,US,kb,Pacific Biosciences
+10xgenomics.com,healthcare,genomics,US,kb,single cell genomics
+23andme.com,healthcare,genomics,US,kb,consumer genetics
+ancestry.com,healthcare,genomics,US,kb,consumer genetics
+invitae.com,healthcare,genomics,US,kb,clinical genetics
+natera.com,healthcare,genomics,US,kb,cell-free DNA testing
+guardanthealth.com,healthcare,genomics,US,kb,liquid biopsy
+foundationmedicine.com,healthcare,genomics,US,kb,genomic profiling
+myriad.com,healthcare,genomics,US,kb,Myriad Genetics
+ginkgobioworks.com,healthcare,genomics,US,kb,synthetic biology
+twistbioscience.com,healthcare,genomics,US,kb,synthetic DNA
+agilent.com,healthcare,genomics,US,kb,life sciences tools
+bio-rad.com,healthcare,genomics,US,kb,life sciences tools
+danaher.com,healthcare,genomics,US,kb,life sciences conglomerate
+color.com,healthcare,genomics,US,kb,population genomics
+tempus.com,healthcare,genomics,US,kb,Tempus AI genomics
+grail.com,healthcare,genomics,US,kb,multi-cancer early detection
+exactsciences.com,healthcare,genomics,US,kb,Exact Sciences
+questdiagnostics.com,healthcare,genomics,US,kb,diagnostics lab
+labcorp.com,healthcare,genomics,US,kb,diagnostics lab
+personalis.com,healthcare,genomics,US,kb,cancer genomics
+fulgentgenetics.com,healthcare,genomics,US,kb,genetic testing
+dnanexus.com,healthcare,genomics,US,kb,genomics cloud platform
+elementbiosciences.com,healthcare,genomics,US,kb,sequencing
+ultimagenomics.com,healthcare,genomics,US,kb,sequencing
+regeneron.com,healthcare,genomics,US,kb,biotech genetics center
+vrtx.com,healthcare,genomics,US,kb,Vertex Pharmaceuticals
+nanoporetech.com,healthcare,genomics,GB,kb,Oxford Nanopore
+genomicsengland.co.uk,healthcare,genomics,GB,kb,Genomics England
+congenica.com,healthcare,genomics,GB,kb,clinical genomics
+sophiagenetics.com,healthcare,genomics,CH,kb,genomic analytics
+qiagen.com,healthcare,genomics,DE,kb,sample and assay technologies
+bgi.com,healthcare,genomics,CN,kb,BGI Group
+mgi-tech.com,healthcare,genomics,CN,kb,MGI Tech sequencers
+ukbiobank.ac.uk,healthcare,biobank,GB,kb,UK Biobank
+allofus.nih.gov,healthcare,biobank,US,kb,All of Us Research Program
+mvp.va.gov,healthcare,biobank,US,kb,Million Veteran Program
+personalgenomes.org,healthcare,biobank,US,kb,Personal Genome Project
+biobankjp.org,healthcare,biobank,JP,kb,BioBank Japan
+finngen.fi,healthcare,biobank,FI,kb,FinnGen
+geenivaramu.ee,healthcare,biobank,EE,kb,Estonian Biobank
+decode.com,healthcare,biobank,IS,kb,deCODE genetics
+ckbiobank.org,healthcare,biobank,CN,kb,China Kadoorie Biobank
+qatarbiobank.org.qa,healthcare,biobank,QA,kb,Qatar Biobank
+digicert.com,ca,ca,US,cabforum,commercial CA
+sectigo.com,ca,ca,US,cabforum,commercial CA
+globalsign.com,ca,ca,BE,cabforum,GMO GlobalSign
+letsencrypt.org,ca,ca,US,cabforum,ISRG free CA
+entrust.com,ca,ca,US,cabforum,commercial CA
+identrust.com,ca,ca,US,cabforum,CA
+godaddy.com,ca,ca,US,cabforum,CA
+amazontrust.com,ca,ca,US,cabforum,Amazon Trust Services
+pki.goog,ca,ca,US,kb,Google Trust Services
+microsoft.com,ca,ca,US,kb,Microsoft PKI
+apple.com,ca,ca,US,kb,Apple PKI
+certum.pl,ca,ca,PL,cabforum,Asseco Certum
+buypass.com,ca,ca,NO,cabforum,Buypass
+actalis.it,ca,ca,IT,cabforum,Actalis
+ssl.com,ca,ca,US,cabforum,SSL.com
+zerossl.com,ca,ca,AT,kb,ZeroSSL
+harica.gr,ca,ca,GR,cabforum,HARICA academic CA
+d-trust.net,ca,ca,DE,cabforum,D-Trust Bundesdruckerei
+cht.com.tw,ca,ca,TW,cabforum,Chunghwa Telecom
+twca.com.tw,ca,ca,TW,cabforum,Taiwan CA
+gdca.com.cn,ca,ca,CN,web,Guangdong CA
+cfca.com.cn,ca,ca,CN,cabforum,China Financial CA
+e-tugra.com.tr,ca,ca,TR,cabforum,E-Tugra
+camerfirma.com,ca,ca,ES,cabforum,AC Camerfirma
+firmaprofesional.com,ca,ca,ES,cabforum,Firmaprofesional
+certigna.com,ca,ca,FR,cabforum,Certigna Dhimyotis
+certsign.ro,ca,ca,RO,cabforum,certSIGN
+disig.sk,ca,ca,SK,cabforum,Disig
+comsign.co.il,ca,ca,IL,cabforum,Comsign
+cybertrust.ne.jp,ca,ca,JP,cabforum,Cybertrust Japan
+secomtrust.net,ca,ca,JP,cabforum,SECOM Trust Systems
+jprs.jp,ca,ca,JP,cabforum,Japan Registry Services
+digidentity.com,ca,ca,NL,cabforum,Digidentity
+kpn.com,ca,ca,NL,cabforum,KPN PKIoverheid
+skidsolutions.eu,ca,ca,EE,cabforum,SK ID Solutions
+telia.com,ca,ca,SE,cabforum,Telia trust services
+swisssign.com,ca,ca,CH,cabforum,SwissSign
+oiste.org,ca,ca,CH,cabforum,OISTE WISeKey foundation
+wisekey.com,ca,ca,CH,kb,WISeKey
+quovadisglobal.com,ca,ca,CH,kb,QuoVadis DigiCert
+telesec.de,ca,ca,DE,kb,Telekom Security TeleSec
+fnmt.es,ca,ca,ES,kb,FNMT Spanish national CA
+anf.es,ca,ca,ES,kb,ANF AC
+izenpe.eus,ca,ca,ES,cabforum,Izenpe Basque CA
+ica.cz,ca,ca,CZ,cabforum,I.CA Prvni certifikacni autorita
+emudhra.com,ca,ca,IN,cabforum,eMudhra
+kamusm.gov.tr,ca,ca,TR,cabforum,Kamu SM
+sdaia.gov.sa,ca,ca,SA,cabforum,SDAIA Saudi national CA
+posdigicert.com.my,ca,ca,MY,cabforum,Pos Digicert
+msctrustgate.com,ca,ca,MY,cabforum,MSC Trustgate
+networksolutions.com,ca,ca,US,cabforum,Network Solutions
+oati.com,ca,ca,US,cabforum,OATI
+docusign.com,ca,ca,US,cabforum,DocuSign
+sheca.com,ca,ca,CN,web,Shanghai Electronic CA
+bjca.cn,ca,ca,CN,web,Beijing Certificate Authority
+itrus.com.cn,ca,ca,CN,web,iTrusChina
+trustasia.com,ca,ca,CN,web,TrustAsia
+console.aws.amazon.com,cloud-cdn,cloud-cdn,US,kb,AWS management console
+signin.aws.amazon.com,cloud-cdn,cloud-cdn,US,kb,AWS sign-in
+portal.azure.com,cloud-cdn,cloud-cdn,US,kb,Azure portal
+management.azure.com,cloud-cdn,cloud-cdn,US,kb,Azure Resource Manager API
+console.cloud.google.com,cloud-cdn,cloud-cdn,US,kb,Google Cloud console
+console.developers.google.com,cloud-cdn,cloud-cdn,US,kb,Google API console
+api.digitalocean.com,cloud-cdn,cloud-cdn,US,kb,DigitalOcean API
+cloud.digitalocean.com,cloud-cdn,cloud-cdn,US,kb,DigitalOcean control panel
+dashboard.heroku.com,cloud-cdn,cloud-cdn,US,kb,Heroku dashboard
+api.heroku.com,cloud-cdn,cloud-cdn,US,kb,Heroku API
+api.fastly.com,cloud-cdn,cloud-cdn,US,kb,Fastly API CDN
+manage.fastly.com,cloud-cdn,cloud-cdn,US,kb,Fastly control panel
+dashboard.cloudflare.com,cloud-cdn,cloud-cdn,US,kb,Cloudflare dashboard cloudflare-fronted unmeasurable
+api.cloudflare.com,cloud-cdn,cloud-cdn,US,kb,Cloudflare API cloudflare-fronted
+api.linode.com,cloud-cdn,cloud-cdn,US,kb,Linode Akamai API
+cloud.linode.com,cloud-cdn,cloud-cdn,US,kb,Linode control panel
+api.vultr.com,cloud-cdn,cloud-cdn,US,kb,Vultr API
+my.vultr.com,cloud-cdn,cloud-cdn,US,kb,Vultr control panel
+api.ovh.com,cloud-cdn,cloud-cdn,FR,kb,OVHcloud API
+www.ovh.com,cloud-cdn,cloud-cdn,FR,kb,OVHcloud portal
+console.hetzner.cloud,cloud-cdn,cloud-cdn,DE,kb,Hetzner Cloud console
+api.hetzner.cloud,cloud-cdn,cloud-cdn,DE,kb,Hetzner Cloud API
+console.scaleway.com,cloud-cdn,cloud-cdn,FR,web,Scaleway console
+api.scaleway.com,cloud-cdn,cloud-cdn,FR,web,Scaleway API
+cloud.oracle.com,cloud-cdn,cloud-cdn,US,kb,Oracle Cloud console
+cloud.ibm.com,cloud-cdn,cloud-cdn,US,kb,IBM Cloud console
+console.aliyun.com,cloud-cdn,cloud-cdn,CN,web,Alibaba Cloud console
+account.alibabacloud.com,cloud-cdn,cloud-cdn,CN,web,Alibaba Cloud international login
+console.cloud.tencent.com,cloud-cdn,cloud-cdn,CN,web,Tencent Cloud console
+console.huaweicloud.com,cloud-cdn,cloud-cdn,CN,web,Huawei Cloud console
+app.netlify.com,cloud-cdn,cloud-cdn,US,kb,Netlify app
+api.netlify.com,cloud-cdn,cloud-cdn,US,kb,Netlify API
+vercel.com,cloud-cdn,cloud-cdn,US,kb,Vercel dashboard
+api.vercel.com,cloud-cdn,cloud-cdn,US,kb,Vercel API
+dashboard.render.com,cloud-cdn,cloud-cdn,US,kb,Render dashboard
+api.render.com,cloud-cdn,cloud-cdn,US,kb,Render API
+fly.io,cloud-cdn,cloud-cdn,US,kb,Fly.io platform
+api.upcloud.com,cloud-cdn,cloud-cdn,FI,web,UpCloud API
+hub.upcloud.com,cloud-cdn,cloud-cdn,FI,web,UpCloud control panel
+api.civo.com,cloud-cdn,cloud-cdn,GB,web,Civo API
+www.civo.com,cloud-cdn,cloud-cdn,GB,web,Civo dashboard
+api.gcore.com,cloud-cdn,cloud-cdn,LU,web,Gcore API CDN
+control.akamai.com,cloud-cdn,cloud-cdn,US,kb,Akamai Control Center CDN
+dashboard.bunny.net,cloud-cdn,cloud-cdn,SI,kb,Bunny CDN dashboard
+app.keycdn.com,cloud-cdn,cloud-cdn,SE,kb,KeyCDN dashboard
+console.equinix.com,cloud-cdn,cloud-cdn,US,kb,Equinix Metal console
+login.rackspace.com,cloud-cdn,cloud-cdn,US,kb,Rackspace login
+admin.google.com,cloud-cdn,cloud-cdn,US,kb,Google Workspace admin
+admin.microsoft.com,cloud-cdn,cloud-cdn,US,kb,Microsoft 365 admin
+login.salesforce.com,cloud-cdn,cloud-cdn,US,kb,Salesforce login SaaS
+dashboard.stripe.com,cloud-cdn,cloud-cdn,US,kb,Stripe dashboard SaaS
+console.twilio.com,cloud-cdn,cloud-cdn,US,kb,Twilio console SaaS
+cloud.mongodb.com,cloud-cdn,cloud-cdn,US,kb,MongoDB Atlas console
+app.snowflake.com,cloud-cdn,cloud-cdn,US,kb,Snowflake console
+app.datadoghq.com,cloud-cdn,cloud-cdn,US,kb,Datadog app SaaS
