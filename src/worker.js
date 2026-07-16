@@ -14,7 +14,18 @@
 import { scanDomain } from "./scan.js";
 import { mapPool } from "./pool.js";
 import { probe } from "./probe.js";
+import { seedRun, readBatch, putResults, putJSON, getJSON, foldCounters } from "./storage.js";
 export { Vantage } from "./vantage.js";
+
+const nowIso = () => new Date(Date.now()).toISOString();
+
+async function coloOf() {
+  try {
+    const t = await fetch("https://cloudflare.com/cdn-cgi/trace", { headers: { "cache-control": "no-cache" } });
+    const txt = await t.text();
+    return { colo: (txt.match(/colo=([A-Z0-9]+)/) || [])[1] || null, country: (txt.match(/loc=([A-Z]+)/) || [])[1] || null };
+  } catch { return { colo: null, country: null }; }
+}
 
 const REGION_HINTS = ["wnam", "enam", "sam", "weur", "eeur", "apac", "apac-ne", "apac-se", "oc", "afr", "me"];
 
@@ -32,6 +43,14 @@ export default {
           return await handleScanAt(request, url, env);
         case "/vantage":
           return await handleVantage(url, env);
+        case "/seed":
+          return await handleSeed(request, env);
+        case "/status":
+          return await handleStatus(url, env);
+        case "/run-once":
+          return json(await runOneBatch(env)); // debug: manually drive one cron step
+        case "/export":
+          return await handleExport(url, env);
         default:
           return await handleDebug(url, cf);
       }
@@ -39,7 +58,116 @@ export default {
       return json({ error: e && e.message, stack: e && e.stack }, 500);
     }
   },
+
+  // Cron trigger: process ONE batch per fire. Requests originate from Cloudflare's scheduler,
+  // not an external IP, so this sidesteps the workers.dev inbound rate limiter entirely.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runOneBatch(env));
+  },
 };
+
+// ---- unattended cron scanner (R2-coordinated) ----
+
+async function runOneBatch(env) {
+  const runs = (await getJSON(env, "runs.json")) || [];
+  for (const run_id of runs) {
+    const state = await getJSON(env, `${run_id}/state.json`);
+    if (!state || state.done) continue;
+    return state.pass === "depth" ? await stepDepth(env, run_id, state) : await stepBreadth(env, run_id, state);
+  }
+  return { idle: true, runs };
+}
+
+async function stepBreadth(env, run_id, state) {
+  const cursor = state.cursor || 0;
+  if (cursor >= state.total) { state.done = true; await putJSON(env, `${run_id}/state.json`, state); return { run_id, done: true }; }
+  const batch = await readBatch(env, run_id, cursor, state.batch);
+  if (!batch.length) { state.done = true; await putJSON(env, `${run_id}/state.json`, state); return { run_id, done: true }; }
+  const rows = await mapPool(batch, 6, (d) => scanDomain(d, { cert: state.cert }));
+  const where = await coloOf();
+  const ts = nowIso();
+  for (const r of rows) { r.run_id = run_id; r.pass = "breadth"; r.colo = where.colo; r.colo_country = where.country; r.ts = ts; }
+  await putResults(env, run_id, `b-${String(cursor).padStart(7, "0")}`, rows);
+  foldCounters(state.counters, rows);
+  state.cursor = cursor + state.batch;
+  if (state.cursor >= state.total) state.done = true;
+  await putJSON(env, `${run_id}/state.json`, state);
+  return { run_id, pass: "breadth", cursor, processed: rows.length, colo: where.colo, done: state.done };
+}
+
+async function stepDepth(env, run_id, state) {
+  // pick the region that has made the least progress and isn't finished
+  let pick = null, min = Infinity;
+  for (const region of state.regions) {
+    const c = state.region_cursors[region] || 0;
+    if (c < state.total && c < min) { min = c; pick = region; }
+  }
+  if (pick === null) { state.done = true; await putJSON(env, `${run_id}/state.json`, state); return { run_id, done: true }; }
+  const cursor = state.region_cursors[pick] || 0;
+  const batch = await readBatch(env, run_id, cursor, state.batch);
+  const id = env.VANTAGE.idFromName(`v3-${pick}-0`);
+  const stub = env.VANTAGE.get(id, { locationHint: pick });
+  const resp = await stub.fetch("https://do/scan", { method: "POST", body: JSON.stringify({ domains: batch, cert: state.cert }) });
+  const data = await resp.json();
+  const rows = data.rows || [];
+  const ts = nowIso();
+  for (const r of rows) { r.run_id = run_id; r.pass = "depth"; r.region_hint = pick; r.ts = ts; } // colo stamped by DO
+  await putResults(env, run_id, `d-${pick}-${String(cursor).padStart(7, "0")}`, rows);
+  foldCounters(state.counters, rows);
+  state.region_cursors[pick] = cursor + state.batch;
+  if (state.regions.every((r) => (state.region_cursors[r] || 0) >= state.total)) state.done = true;
+  await putJSON(env, `${run_id}/state.json`, state);
+  return { run_id, pass: "depth", region: pick, colo: data.colo, cursor, processed: rows.length, done: state.done };
+}
+
+async function handleSeed(request, env) {
+  const body = await request.json();
+  const domains = (body.domains || []).map((s) => String(s).trim()).filter(Boolean);
+  if (!domains.length) return json({ error: "no domains" }, 400);
+  const state = await seedRun(env, body.run_id, domains, {
+    pass: body.pass || "breadth", batch: body.batch || (body.cert ? 25 : 50), cert: !!body.cert,
+    regions: body.regions || [],
+  });
+  return json({ seeded: body.run_id, pass: state.pass, total: state.total, batch: state.batch, cert: state.cert, regions: state.regions });
+}
+
+async function handleStatus(url, env) {
+  const run_id = url.searchParams.get("run_id");
+  if (run_id) {
+    const state = await getJSON(env, `${run_id}/state.json`);
+    if (!state) return json({ error: "no such run" }, 404);
+    const scanned = state.pass === "depth"
+      ? Object.values(state.region_cursors).reduce((a, b) => a + Math.min(b, state.total), 0)
+      : Math.min(state.cursor, state.total);
+    const denom = state.pass === "depth" ? state.total * state.regions.length : state.total;
+    return json({ run_id, pass: state.pass, total: state.total, done: state.done,
+      progress: `${scanned}/${denom} (${(100 * scanned / denom).toFixed(1)}%)`,
+      cursor: state.cursor, region_cursors: state.region_cursors, counters: state.counters });
+  }
+  const runs = (await getJSON(env, "runs.json")) || [];
+  return json({ runs });
+}
+
+// Paginated raw-results export: returns up to `limit` result objects concatenated as JSONL.
+async function handleExport(url, env) {
+  const run_id = url.searchParams.get("run_id");
+  const cursor = url.searchParams.get("cursor") || undefined;
+  const limit = Math.min(parseInt(url.searchParams.get("limit") || "200", 10) || 200, 400);
+  const listed = await env.BUCKET.list({ prefix: `${run_id}/results/`, cursor, limit });
+  const parts = [];
+  for (const obj of listed.objects) {
+    const o = await env.BUCKET.get(obj.key);
+    if (o) parts.push(await o.text());
+  }
+  return new Response(parts.join("\n") + (parts.length ? "\n" : ""), {
+    headers: {
+      "content-type": "application/x-ndjson",
+      "x-qgrove-truncated": String(listed.truncated),
+      "x-qgrove-cursor": listed.truncated ? listed.cursor : "",
+      "x-qgrove-count": String(listed.objects.length),
+    },
+  });
+}
 
 async function readBatchParams(request, url) {
   let body = {};

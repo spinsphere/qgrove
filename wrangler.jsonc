@@ -13,5 +13,13 @@
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["Vantage"] }
-  ]
+  ],
+  "r2_buckets": [
+    { "binding": "BUCKET", "bucket_name": "qgrove-data" }
+  ],
+  // Unattended scan: process one batch per fire. Requests originate from Cloudflare's
+  // scheduler (not an external IP), sidestepping the workers.dev inbound rate limiter.
+  "triggers": {
+    "crons": ["* * * * *"]
+  }
 }

@@ -33,11 +33,28 @@ def post(path, params=None, body=None, timeout=90, retries=6):
                 return json.loads(r.read().decode())
         except Exception as e:
             last = e
-            # exponential backoff + jitter; be extra patient on 503/429 (edge throttling).
+            # exponential backoff + jitter, CAPPED at 15s (transient 503/429 recover fast;
+            # long sleeps just stall the whole run).
             code = getattr(e, "code", None)
-            base = 4.0 if code in (429, 503) else 1.5
-            time.sleep(base * (2 ** attempt) * (0.7 + 0.6 * random.random()))
+            base = 2.0 if code in (429, 503) else 1.0
+            time.sleep(min(15.0, base * (2 ** attempt)) * (0.6 + 0.8 * random.random()))
     raise last
+
+# Gentle startup ramp: stagger the first wave so we don't hit the edge with N cold
+# connections in the same instant (which returns a transient 503 burst).
+_ramp = {"n": 0}
+def ramp_stagger(concurrency, pace=0.0):
+    with _state_lock:
+        i = _ramp["n"]; _ramp["n"] += 1
+    if i < concurrency:
+        time.sleep(i * 0.4)
+    # global pacing: space out submissions to stay under the workers.dev rate limiter
+    if pace > 0:
+        with _state_lock:
+            wait = _ramp.get("next", 0) - time.time()
+            if wait < 0: wait = 0
+            _ramp["next"] = time.time() + max(wait, 0) + pace
+        time.sleep(wait)
 
 def chunk(lst, n):
     for i in range(0, len(lst), n):
@@ -101,6 +118,7 @@ def run_breadth(args):
     def do(job):
         tag, idx, doms, cert = job
         try:
+            ramp_stagger(args.concurrency, args.pace)
             body = {"domains": doms, "cert": cert, "run_id": args.run_id, "pass": "breadth"}
             data = post("/scan", body=body)
             rows = data.get("rows", [])
@@ -144,6 +162,7 @@ def run_depth(args):
     def do(job):
         region, idx, doms, shard = job
         try:
+            ramp_stagger(args.concurrency, args.pace)
             body = {"domains": doms, "cert": args.cert, "run_id": args.run_id, "pass": "depth"}
             data = post("/scan-at", params={"region": region, "shard": shard}, body=body)
             rows = data.get("rows", [])
@@ -177,6 +196,7 @@ def main():
     ap.add_argument("--regions", default="wnam,enam,weur,eeur,apac,apac-ne,oc,afr")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--pace", type=float, default=0.0, help="seconds between submissions (paced sequential mode)")
     args = ap.parse_args()
     t0 = time.time()
     (run_breadth if args.mode == "breadth" else run_depth)(args)
