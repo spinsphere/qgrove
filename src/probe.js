@@ -37,12 +37,17 @@ function raceTimeout(promise, ms) {
  */
 export async function probe(hostname, { port = 443, mode = "tls13", timeoutMs = 10000 } = {}) {
   const started = Date.now();
+  // ONE deadline for the whole probe (connect + read). Applying timeoutMs separately to each
+  // phase let a single probe run for ~2x the documented timeout, which both blew the batch
+  // wall-clock and made the reported timeout wrong. The stated timeout must be the real bound.
+  const deadline = started + timeoutMs;
+  const remaining = () => deadline - Date.now();
   let socket;
   try {
     socket = connect({ hostname, port }, { secureTransport: "off", allowHalfOpen: false });
     // Surface connect errors early (the CF-IP block rejects socket.opened).
     try {
-      await raceTimeout(socket.opened, timeoutMs);
+      await raceTimeout(socket.opened, Math.max(1, remaining()));
     } catch (e) {
       if (e.message === "__timeout__") return row(hostname, port, mode, { status: "timeout" }, started);
       return row(hostname, port, mode, { status: classifyConnectError(e.message), error: e.message }, started);
@@ -55,17 +60,15 @@ export async function probe(hostname, { port = 443, mode = "tls13", timeoutMs = 
     const reader = socket.readable.getReader();
     let buf = new Uint8Array(0);
     let result = { status: "no_response" };
-    const deadline = Date.now() + timeoutMs;
 
     while (true) {
-      const remaining = deadline - Date.now();
-      if (remaining <= 0) {
+      if (remaining() <= 0) {
         result = { status: "timeout" };
         break;
       }
       let chunk;
       try {
-        chunk = await raceTimeout(reader.read(), remaining);
+        chunk = await raceTimeout(reader.read(), remaining());
       } catch (e) {
         result = e.message === "__timeout__" ? { status: "timeout" } : { status: "read_error", error: e.message };
         break;
@@ -95,7 +98,17 @@ export async function probe(hostname, { port = 443, mode = "tls13", timeoutMs = 
   } catch (e) {
     return row(hostname, port, mode, { status: "error", error: e && e.message }, started);
   } finally {
-    try { if (socket) await socket.close(); } catch {}
+    // DO NOT `await socket.close()`. On a socket whose TCP connect never completed, close()
+    // blocks until the OS-level connect gives up (~19.5s observed) — so a probe that correctly
+    // timed out at 2s still took ~19.5s to return, making the documented timeout meaningless and
+    // costing ~10x scan throughput. We are abandoning the socket anyway; fire-and-forget and let
+    // the runtime reclaim it. (Verified: the timer itself fires correctly — see /timertest.)
+    if (socket) {
+      try {
+        const p = socket.close();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch {}
+    }
   }
 }
 

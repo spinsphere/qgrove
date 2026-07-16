@@ -53,6 +53,8 @@ export default {
           return await handleExport(url, env);
         case "/control":
           return await handleControl(url, env);
+        case "/timertest":
+          return await handleTimerTest(url);
         default:
           return await handleDebug(url, cf);
       }
@@ -120,6 +122,29 @@ async function stepDepth(env, run_id, state) {
   if (state.regions.every((r) => (state.region_cursors[r] || 0) >= state.total)) state.done = true;
   await putJSON(env, `${run_id}/state.json`, state);
   return { run_id, pass: "depth", region: pick, colo: data.colo, cursor, processed: rows.length, done: state.done };
+}
+
+// Diagnostic: does setTimeout actually fire while a socket connect is pending? Probes against
+// blackholed hosts were taking ~19.5s despite a 2s racing timeout, so the timer racing may not
+// bound socket I/O in this runtime. Reports which side of the race wins and when.
+async function handleTimerTest(url) {
+  const { connect } = await import("cloudflare:sockets");
+  const host = url.searchParams.get("host") || "lummi-nsn.gov";
+  const ms = parseInt(url.searchParams.get("ms") || "2000", 10);
+  const t0 = Date.now();
+
+  // (a) bare timer, nothing else pending
+  const bare = await new Promise((res) => setTimeout(() => res(Date.now() - t0), 500));
+
+  // (b) timer raced against a pending socket connect
+  const t1 = Date.now();
+  const sock = connect({ hostname: host, port: 443 }, { secureTransport: "off" });
+  const winner = await Promise.race([
+    sock.opened.then(() => ({ who: "socket.opened", ms: Date.now() - t1 })).catch((e) => ({ who: "socket.error", ms: Date.now() - t1, err: String(e.message).slice(0, 60) })),
+    new Promise((res) => setTimeout(() => res({ who: "timer", ms: Date.now() - t1 }), ms)),
+  ]);
+  try { await sock.close(); } catch {}
+  return json({ host, timer_ms_requested: ms, bare_timer_fired_after_ms: bare, race_winner: winner });
 }
 
 // Reorder / inspect the active-run priority list (runs.json). e.g. ?order=depth-cron,breadth-cron
