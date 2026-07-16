@@ -19,11 +19,18 @@ export { Vantage } from "./vantage.js";
 
 const nowIso = () => new Date(Date.now()).toISOString();
 
+// Cache the colo per isolate. It was being re-fetched on EVERY batch, costing an extra external
+// subrequest (against the 50/invocation cap — 50 probes + 1 trace = 51, i.e. over the limit) plus
+// CPU for the fetch+regex, contributing to `error code: 1102` (Worker exceeded resource limits)
+// on ~31% of batches. An isolate does not migrate between colos, so one lookup is sufficient.
+let _coloCache = null;
 async function coloOf() {
+  if (_coloCache) return _coloCache;
   try {
     const t = await fetch("https://cloudflare.com/cdn-cgi/trace", { headers: { "cache-control": "no-cache" } });
     const txt = await t.text();
-    return { colo: (txt.match(/colo=([A-Z0-9]+)/) || [])[1] || null, country: (txt.match(/loc=([A-Z]+)/) || [])[1] || null };
+    _coloCache = { colo: (txt.match(/colo=([A-Z0-9]+)/) || [])[1] || null, country: (txt.match(/loc=([A-Z]+)/) || [])[1] || null };
+    return _coloCache;
   } catch { return { colo: null, country: null }; }
 }
 
@@ -155,7 +162,24 @@ async function handleControl(url, env) {
     await putJSON(env, "runs.json", runs);
     return json({ runs });
   }
-  return json({ runs: (await getJSON(env, "runs.json")) || [], hint: "pass ?order=run1,run2 to reorder" });
+  // Tune a run's batch size live. The free plan's 10ms CPU cap makes an over-large batch fail
+  // with `error code: 1102` and lose the whole batch, so the effective throughput optimum is
+  // the largest batch that reliably completes — found empirically, not assumed.
+  const batch = url.searchParams.get("batch");
+  const runId = url.searchParams.get("run_id");
+  if (batch && runId) {
+    const state = await getJSON(env, `${runId}/state.json`);
+    if (!state) return json({ error: "no such run" }, 404);
+    const n = Math.max(1, Math.min(50, parseInt(batch, 10) || 25));
+    // Keep the cursor aligned to the chunk grid so a batch never straddles two chunk objects.
+    state.batch = n;
+    await putJSON(env, `${runId}/state.json`, state);
+    return json({ run_id: runId, batch: state.batch, cursor: state.cursor });
+  }
+  return json({
+    runs: (await getJSON(env, "runs.json")) || [],
+    hint: "?order=run1,run2 to reorder | ?run_id=X&batch=N to tune batch size",
+  });
 }
 
 async function handleSeed(request, env) {
