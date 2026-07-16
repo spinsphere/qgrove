@@ -2,6 +2,10 @@
 """Pull a cron run's raw results out of R2 via the Worker's paginated /export endpoint.
 Usage: fetch_results.py <run_id> <out.jsonl>"""
 import sys, urllib.request, urllib.parse, json
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import dnsfix as _dnsfix
+_dnsfix.pin("qgrove-probe.g5ix.workers.dev")   # bypass wedged systemd-resolved (NOTES.md §7)
 
 WORKER = "https://qgrove-probe.g5ix.workers.dev"
 UA = {"user-agent": "qgrove-research/0.1 (+https://spinsphere.xyz/qgrove)"}

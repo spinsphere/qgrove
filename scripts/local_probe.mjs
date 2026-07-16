@@ -15,6 +15,40 @@
 import net from "node:net";
 import fs from "node:fs";
 import readline from "node:readline";
+import { Resolver } from "node:dns/promises";
+import { cfRangesLoad, classifyIp } from "./cfranges.mjs";
+
+// DNS DISCIPLINE (learned the hard way — see NOTES.md §7):
+// getaddrinfo() has no timeout control and issues A+AAAA+retries per call. Bulk-probing a list
+// whose tail is full of dead domains produced thousands of NXDOMAIN queries and got this host
+// RATE-LIMITED by the configured resolver (1.1.1.1), after which getaddrinfo() simply hung —
+// which in turn manufactured spurious `timeout` rows (survivorship bias). We therefore resolve
+// EXPLICITLY via c-ares with a hard timeout, cap DNS concurrency, and then connect to the
+// resolved IP with SNI set to the hostname. One lookup per domain, bounded, and it yields the
+// ground-truth IP for the Cloudflare-range check for free.
+const resolver = new Resolver({ timeout: 3000, tries: 1 });
+const DNS_SERVERS = ["1.1.1.1", "8.8.8.8", "9.9.9.9"];  // spread load across resolvers
+resolver.setServers(DNS_SERVERS);
+
+async function resolveHost(host) {
+  if (net.isIP(host)) return { ip: host, err: null };
+  try {
+    const a = await resolver.resolve4(host);
+    if (a && a.length) return { ip: a[0], err: null };
+  } catch (e) {
+    // fall through to AAAA only for NODATA; NOTFOUND means the name doesn't exist
+    if (e.code !== "ENODATA" && e.code !== "ENOTFOUND" && e.code !== "ESERVFAIL") {
+      return { ip: null, err: e.code || "dns_error" };
+    }
+  }
+  try {
+    const aaaa = await resolver.resolve6(host);
+    if (aaaa && aaaa.length) return { ip: aaaa[0], err: null };
+  } catch (e) {
+    return { ip: null, err: e.code || "dns_error" };
+  }
+  return { ip: null, err: "ENOTFOUND" };
+}
 import { buildClientHello } from "../src/clienthello.js";
 import { extractRecords, reassembleHandshakes, parseServerHello, extractLeafCertTls12 } from "../src/parse.js";
 import { parseCertificate } from "../src/x509.js";
@@ -50,18 +84,21 @@ function classifyErr(e) {
   return "connect_error";
 }
 
-function probeOnce(host, mode) {
+// Connect to a PRE-RESOLVED ip, but always send SNI = host (so the server picks the right cert
+// and TLS config — connecting by IP without SNI would measure the wrong vhost).
+function probeOnce(host, ip, mode) {
   return new Promise((resolve) => {
     const t0 = Date.now();
     let buf = new Uint8Array(0);
     let settled = false;
-    const sock = net.connect({ host, port: 443 });
+    const sock = net.connect({ host: ip, port: 443 });
     sock.setTimeout(TIMEOUT_MS);
+    const remoteIp = ip;
     const done = (o) => {
       if (settled) return;
       settled = true;
       try { sock.destroy(); } catch {}
-      resolve({ ...o, elapsed_ms: Date.now() - t0 });
+      resolve({ ...o, remote_ip: remoteIp, elapsed_ms: Date.now() - t0 });
     };
     sock.on("connect", () => {
       try { sock.write(Buffer.from(buildClientHello(host, mode))); }
@@ -113,7 +150,21 @@ function probeOnce(host, mode) {
 async function scanDomain(host) {
   const t0 = Date.now();
   const row = { ...BASE_ROW, domain: host };
-  const r13 = await probeOnce(host, "tls13");
+
+  // Resolve once, explicitly, with a bounded timeout (see DNS DISCIPLINE above).
+  const { ip, err } = await resolveHost(host);
+  if (!ip) {
+    row.status = err === "ENOTFOUND" || err === "ENODATA" ? "dns_fail" : "dns_error";
+    row.error = err;
+    row.blocked_truth = "dns_fail";
+    row.elapsed_ms = Date.now() - t0;
+    row.pass = "breadth-cf-fill"; row.vantage_class = "local-host";
+    row.colo = "LOCAL-NZ"; row.colo_country = "NZ"; row.run_id = "cf-fill-v1";
+    row.ts = new Date().toISOString();
+    return row;
+  }
+
+  const r13 = await probeOnce(host, ip, "tls13");
   row.status = r13.status;
   row.error = r13.error ?? null;
   if (r13._sh) {
@@ -129,7 +180,7 @@ async function scanDomain(host) {
   }
   const reachable = ["ok", "ok_hrr"].includes(r13.status);
   if (wantCert && reachable) {
-    const r12 = await probeOnce(host, "tls12");
+    const r12 = await probeOnce(host, ip, "tls12");
     row.tls12_status = r12.status;
     if (r12._sh) {
       row.tls12_version = versionName(r12._sh.negotiatedVersion);
@@ -140,6 +191,14 @@ async function scanDomain(host) {
     if (r12._cert) Object.assign(row, r12._cert);
     if (r12._certErr) row.cert_parse_error = r12._certErr;
   }
+  // Ground truth for the Worker's ambiguous cf_blocked status (NOTES.md §0), from the IP we
+  // resolved and actually connected to. Independent of whether the TLS probe itself succeeded.
+  row.remote_ip = ip;
+  const ipClass = classifyIp(ip);
+  row.blocked_truth = ipClass === "cf" ? "cf_fronted"          // genuine, unmeasurable-from-edge
+    : ipClass === "non-cf" ? "blocked_other"                    // refused by the Worker for another reason
+    : "unknown";
+
   row.elapsed_ms = Date.now() - t0;
   row.pass = "breadth-cf-fill";
   row.vantage_class = "local-host";   // vs "cf-edge" for Worker rows
@@ -165,7 +224,10 @@ let domains = [];
   }
 }
 if (limit) domains = domains.slice(0, limit);
+const cfr = await cfRangesLoad();   // one fetch; enables per-row Cloudflare ground truth
 console.log(`local_probe: ${domains.length} domains to probe (${done.size} already done), concurrency=${concurrency}, cert=${wantCert}`);
+console.log(`  loaded Cloudflare published ranges: ${cfr.v4} v4 + ${cfr.v6} v6`);
+if (concurrency > 30) console.warn(`  WARNING: concurrency ${concurrency} > 30 induced ~94% spurious timeouts + local DNS saturation in testing (see NOTES.md). Results may be survivorship-biased.`);
 
 const out = fs.createWriteStream(outPath, { flags: "a" });
 const state = fs.createWriteStream(statePath, { flags: "a" });

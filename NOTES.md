@@ -133,6 +133,36 @@ produce false agreement).
   correct for a scanner that never decapsulates (we only read the plaintext ServerHello group) but
   is cryptographically improper for a real client — noted so nobody mistakes it for a client impl.
 
+## 7. The measurement apparatus can manufacture its own failures (two incidents)
+
+Both of these produced *plausible-looking but wrong* data. Both are worth a sentence in the
+paper's limitations, because any replication attempt will hit them.
+
+**(a) Concurrency-induced timeouts → survivorship bias.** The first local fill ran at
+concurrency 100 and reported **~94% timeouts** with a **100% hybrid rate** among the 6% that
+answered. That hybrid figure was garbage: only the fastest hosts survived. A concurrency sweep
+over the *same* 60 domains showed **0 induced timeouts at concurrency 5, 15 and 30** and
+identical results at each — i.e. the timeouts were entirely an artefact of our own load, not a
+property of the targets. The run was quarantined (`cf-fill-INVALID-conc100.jsonl`) and redone at
+concurrency 20. **Rule: if a scan's failure rate moves when you change your own concurrency, the
+failures are yours, not the network's — and any rate computed over the survivors is biased.**
+
+**(b) We wedged our own DNS resolver.** Bulk-probing a list whose tail is full of dead domains
+generated thousands of NXDOMAIN lookups. This host resolves via `nsswitch` → the `resolve` NSS
+module → **systemd-resolved**, which stopped responding entirely (even `resolvectl statistics`
+hung). Afterwards `getaddrinfo()` — and therefore curl, python urllib and anything using glibc —
+blocked indefinitely, while `dig` and c-ares kept working because they read `/etc/resolv.conf`
+directly. **A hung resolver silently manufactures `timeout` rows that look exactly like
+unresponsive servers.** Fixes applied: (1) `local_probe.mjs` now resolves explicitly via c-ares
+with a 3s timeout and one try, spread across three resolvers, instead of calling `getaddrinfo`;
+(2) it connects to the resolved IP with SNI set to the hostname — one bounded lookup per domain,
+which also yields the ground-truth IP for the Cloudflare-range check for free; (3) `dnsfix.py`
+pins the Worker's own hostname via `dig` so the driver is unaffected by the wedged resolver.
+
+_Operator note: **systemd-resolved on this machine is still wedged** and will need
+`sudo systemctl restart systemd-resolved` (or a reboot) to restore normal `getaddrinfo` for
+other applications. Everything in this project routes around it and is unaffected._
+
 ## 5. What genuinely surprised me
 
 - **How much of the popular web is Cloudflare-fronted** (~38% of Tranco top domains) — and thus

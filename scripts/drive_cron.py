@@ -6,6 +6,10 @@ whatever runs are active (breadth-cron, then depth-cron) until all report idle.
 
 Usage: drive_cron.py [pace_seconds]"""
 import sys, json, time, urllib.request
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import dnsfix as _dnsfix
+_dnsfix.pin("qgrove-probe.g5ix.workers.dev")   # bypass wedged systemd-resolved (NOTES.md §7)
 
 WORKER = "https://qgrove-probe.g5ix.workers.dev"
 UA = "qgrove-research/0.1 (+https://spinsphere.xyz/qgrove; abuse: simon@spinsphere.xyz)"
