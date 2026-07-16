@@ -3,16 +3,54 @@
 Written plainly and up front, per the brief: "I would much rather know about a methodological
 weakness now than have a reviewer find it."
 
-## 1. The Cloudflare-fronted blind spot is large (the biggest limitation)
+## 0. CORRECTION — `cf_blocked` ≠ "Cloudflare-fronted" (caught pre-publication)
 
-Workers block raw sockets to Cloudflare IP ranges, so **~38–39% of popular (Tranco) domains are
-`cf_blocked` and unmeasurable from the edge.** This is the single biggest threat to a "PQC
-readiness of the internet" headline, because Cloudflare is one of the largest edge-PQC
-deployers — the population we *can* measure is skewed toward non-Cloudflare origins/CDNs, which
-likely **under-represents** true internet-wide PQC adoption. It is confirmed (21/22 cross-check)
-and quantified per stratum in `summary.md`, but it cannot be fixed from a Worker vantage. The
-Rust CLI scanner (parent repo) can reach these hosts from a normal host if you want to fill the
-gap from a different vantage class.
+**This is the most important correction in the project, and it invalidates an earlier headline.**
+
+The Workers runtime throws the *same* error — `"proxy request failed, cannot connect to the
+specified address"` — for **every** address it refuses. That set includes Cloudflare IP ranges
+**and domains that do not resolve at all**. Demonstration from the deployed Worker:
+
+| target | Worker status |
+|---|---|
+| `this-domain-definitely-does-not-exist-qgrove-test-12345.com` | `cf_blocked` ← **does not exist** |
+| `44.in-addr.arpa` (a reverse-DNS zone, not a host) | `cf_blocked` |
+| `2mdn.net` (no apex A record) | `cf_blocked` |
+| `cloudflare.com` (genuinely Cloudflare-fronted) | `cf_blocked` |
+| `github.com` | `ok` |
+
+So the earlier claim "**~35–39% of popular domains are Cloudflare-fronted and unmeasurable**" was
+**wrong and inflated**: it silently counted every non-resolving domain in the Tranco tail
+(dead domains, infrastructure zones, apex-less ad/CDN domains) as Cloudflare-fronted.
+
+**Why the original validation missed it:** `verify_cf_block.py` compared 22 domains and got 21/22
+agreement — but *every domain in that sample resolved*. The test had no negative control for
+DNS failure. A validation that only samples the easy case validates nothing about the hard one.
+
+**The fix:** `disambiguate_blocked.py` resolves every `cf_blocked` domain from this host and
+classifies it against Cloudflare's *published* IP ranges into:
+- `dns_fail` — no A/AAAA record. A **normal scan outcome**, not a blind spot.
+- `cf_fronted` — resolves into a Cloudflare range. The **genuine** unmeasurable-from-edge cohort.
+- `blocked_other` — resolves outside published CF ranges but is still refused (e.g. `1.1.1.1`:
+  Cloudflare infrastructure outside the published *CDN* ranges — the documented superset).
+
+Only `cf_fronted` may be reported as the Cloudflare blind spot. The corrected figures are in
+`summary.md`; the blind spot is **materially smaller** than first reported, and the `dns_fail`
+share is a legitimate scan-completeness statistic in its own right.
+
+**Generalisable lesson for the paper:** never infer a *cause* from a runtime's error string when
+that string is shared across causes. Establish ground truth out-of-band (here: DNS + published
+IP ranges).
+
+## 1. The Cloudflare-fronted blind spot (still the biggest structural limitation)
+
+Workers block raw sockets to Cloudflare IP ranges, so genuinely Cloudflare-fronted domains
+(`cf_fronted` per §0) are unmeasurable from the edge. Cloudflare is one of the largest edge-PQC
+deployers, so the edge-measurable population is skewed toward non-Cloudflare origins and
+**under-represents** internet-wide PQC adoption. **This is now filled**: those domains are
+re-probed from the operator's host with the identical ClientHello and parser (`local_probe.mjs`),
+and the two vantage classes are shown to be measurement-equivalent by an explicit calibration
+(§6) before any pooled figure is quoted.
 
 ## 2. The `*.workers.dev` rate-limiter forced the collection architecture
 

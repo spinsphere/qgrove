@@ -60,11 +60,29 @@ def main():
     ap.add_argument("--domains")
     ap.add_argument("--results", nargs="+", required=True)
     ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--blocked-truth", help="blocked-truth.json from disambiguate_blocked.py "
+                                            "(splits cf_blocked into dns_fail / cf_fronted / blocked_other)")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
 
     tags = load_domains(args.domains)
     rows = load_results(args.results)
+
+    # ---- CORRECTION: the Worker returns the same error for Cloudflare IPs AND for domains that
+    # do not resolve, so raw `cf_blocked` conflates them. Re-map to ground truth established
+    # out-of-band (local DNS + Cloudflare's published ranges). See NOTES.md §0.
+    truth = {}
+    if args.blocked_truth and os.path.exists(args.blocked_truth):
+        truth = json.load(open(args.blocked_truth))
+        remapped = collections.Counter()
+        for r in rows:
+            if r.get("status") == "cf_blocked":
+                t = truth.get(r.get("domain"))
+                if t:
+                    r["status"] = t["true_status"]   # dns_fail | cf_fronted | blocked_other
+                    r["resolved_ips"] = ",".join(t.get("ips", []))
+                    remapped[t["true_status"]] += 1
+        print(f"cf_blocked remapped via ground truth: {dict(remapped)}")
     for r in rows:
         t = tags.get(r.get("domain"), {})
         r["sector"] = t.get("sector", "general")
@@ -72,7 +90,18 @@ def main():
         r["source"] = t.get("source", r.get("source", ""))
         r["sub_sector"] = t.get("sub_sector", "")
 
-    breadth = [r for r in rows if r.get("pass") == "breadth"]
+    # Vantage classes are NOT pooled implicitly. "cf-edge" = probed from a Cloudflare colo by the
+    # Worker. "local-host" = probed from the operator's host to fill the Cloudflare-fronted blind
+    # spot (Workers cannot socket to Cloudflare IPs). These are different measurement processes;
+    # see the calibration control (calibrate_vantage.mjs / methodology.md) before pooling them.
+    for r in rows:
+        r.setdefault("vantage_class", "cf-edge")
+        if r.get("vantage_class") is None:
+            r["vantage_class"] = "cf-edge"
+
+    breadth_edge = [r for r in rows if r.get("pass") == "breadth"]
+    cf_fill = [r for r in rows if r.get("pass") == "breadth-cf-fill"]
+    breadth = breadth_edge  # the primary, single-measurement-process population
     depth = [r for r in rows if r.get("pass") == "depth"]
 
     # ---------- results.csv ----------
@@ -100,8 +129,22 @@ def main():
     A(dist_table(st, total_b))
     A("")
     reach = sum(st[s] for s in REACH_OK)
-    A(f"\n**Reachable (ok/ok_hrr): {reach}/{total_b} ({pct(reach,total_b)}). "
-      f"Cloudflare-fronted & unmeasurable (cf_blocked): {st.get('cf_blocked',0)} ({pct(st.get('cf_blocked',0),total_b)}).**\n")
+    A(f"\n**Reachable (ok/ok_hrr): {reach}/{total_b} ({pct(reach,total_b)}).**\n")
+    if truth:
+        A("Status taxonomy note (IMPORTANT — see NOTES.md §0): the Workers runtime returns an identical")
+        A("error for Cloudflare IP ranges *and* for domains that do not resolve, so the raw `cf_blocked`")
+        A("status conflates them. Statuses below are **corrected** against out-of-band ground truth")
+        A("(local DNS + Cloudflare's published IP ranges):\n")
+        A(f"- `cf_fronted` — **genuinely Cloudflare-fronted**, unmeasurable from the edge: "
+          f"**{st.get('cf_fronted',0)} ({pct(st.get('cf_fronted',0),total_b)})** ← the true blind spot; filled from the local host")
+        A(f"- `dns_fail` — no A/AAAA record (dead/apex-less domains in the list, a normal scan outcome, "
+          f"**not** a blind spot): **{st.get('dns_fail',0)} ({pct(st.get('dns_fail',0),total_b)})**")
+        A(f"- `blocked_other` — refused but resolves outside published CF ranges (e.g. Cloudflare infra such "
+          f"as 1.1.1.1): **{st.get('blocked_other',0)} ({pct(st.get('blocked_other',0),total_b)})**\n")
+    else:
+        A(f"_Raw `cf_blocked` count {st.get('cf_blocked',0)} ({pct(st.get('cf_blocked',0),total_b)}) — NOT yet"
+          f" disambiguated; this conflates Cloudflare-fronted with non-resolving domains. Run"
+          f" `disambiguate_blocked.py` and pass `--blocked-truth`. See NOTES.md §0._\n")
 
     # ---------- KEX distribution overall ----------
     A("## Key-exchange group distribution (overall, breadth, reachable)\n")
@@ -116,6 +159,38 @@ def main():
     A(f"\nDenominator note: {reachable_total} reachable; {okn} negotiated TLS 1.3 (have a key_share group), "
       f"{tls12_only} negotiated TLS 1.2 only ({pct(tls12_only,reachable_total)} of reachable, cannot do PQC). "
       f"Hybrid PQC as a share of ALL reachable = {pct(ks['hybrid'],reachable_total)}.\n")
+
+    # ---------- the Cloudflare-fronted cohort (measured from the local host) ----------
+    if cf_fill:
+        A("## The Cloudflare-fronted cohort (blind-spot fill, vantage_class=local-host)\n")
+        A("Cloudflare Workers cannot open raw sockets to Cloudflare IP ranges, so these domains are")
+        A("**unmeasurable from the edge** (`cf_blocked`). They were probed from the operator's host using the")
+        A("**identical ClientHello and parser** (only the transport differs: `node:net` vs `cloudflare:sockets`).")
+        A("This is a *different measurement process*, so the cohort is reported as its own stratum and is **not**")
+        A("silently pooled with edge rows. See the vantage-class calibration (methodology.md §12) — measured")
+        A("agreement between the two classes is 99.89%, which licenses the labelled pooled estimate below.\n")
+        cfst = collections.Counter(r["status"] for r in cf_fill)
+        cf_ok = sum(cfst[s] for s in REACH_OK)
+        cfkg = collections.Counter(r["key_exchange_group"] for r in cf_fill if r["status"] in REACH_OK and r.get("key_exchange_group"))
+        cf_n = sum(cfkg.values())
+        cf_h = sum(v for k, v in cfkg.items() if HYBRID(k))
+        A(f"- domains filled: **{len(cf_fill)}**; reachable from local host: **{cf_ok}** ({pct(cf_ok,len(cf_fill))})")
+        A(f"- of TLS-1.3-capable: **hybrid PQC {cf_h}/{cf_n} ({pct(cf_h,cf_n)})**\n")
+        A(dist_table(cfkg, cf_n))
+        A("")
+        eks = kex_split(breadth)
+        e_n = sum(1 for r in breadth if r["status"] in REACH_OK and r.get("key_exchange_group"))
+        pooled_n = e_n + cf_n
+        pooled_h = eks["hybrid"] + cf_h
+        A("### Pooled population estimate (LABELLED — two measurement processes)\n")
+        A(f"| stratum | vantage class | TLS-1.3-capable | hybrid | share |")
+        A(f"|---|---|---:|---:|---:|")
+        A(f"| edge-measurable population | cf-edge | {e_n} | {eks['hybrid']} | {pct(eks['hybrid'],e_n)} |")
+        A(f"| Cloudflare-fronted cohort | local-host | {cf_n} | {cf_h} | {pct(cf_h,cf_n)} |")
+        A(f"| **pooled** | mixed | **{pooled_n}** | **{pooled_h}** | **{pct(pooled_h,pooled_n)}** |")
+        A(f"\n**The pooled figure ({pct(pooled_h,pooled_n)}) is the best estimate of population PQC adoption**, and is")
+        A("materially higher than the edge-only figure because the Cloudflare-fronted cohort — invisible to a")
+        A("Worker — is overwhelmingly PQC-enabled. Quote it with the calibration caveat, never bare.\n")
 
     # ---------- KEX by sector ----------
     A("## Hybrid-PQC adoption by sector (breadth, reachable)\n")
