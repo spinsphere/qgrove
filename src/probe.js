@@ -10,6 +10,9 @@ import { groupName, classifyGroup, cipherName, versionName, isRsaKeyTransport } 
 import { parseCertificate } from "./x509.js";
 
 const MAX_READ_BYTES = 65536; // safety cap on how much we buffer per probe
+// How long to wait for socket.close() before abandoning it. Healthy peers close in ~ms; dead
+// peers can take ~19.5s (OS connect timeout), which we must not pay. See the finally block.
+const CLOSE_GRACE_MS = 400;
 
 function classifyConnectError(msg) {
   const m = (msg || "").toLowerCase();
@@ -98,16 +101,20 @@ export async function probe(hostname, { port = 443, mode = "tls13", timeoutMs = 
   } catch (e) {
     return row(hostname, port, mode, { status: "error", error: e && e.message }, started);
   } finally {
-    // DO NOT `await socket.close()`. On a socket whose TCP connect never completed, close()
-    // blocks until the OS-level connect gives up (~19.5s observed) — so a probe that correctly
-    // timed out at 2s still took ~19.5s to return, making the documented timeout meaningless and
-    // costing ~10x scan throughput. We are abandoning the socket anyway; fire-and-forget and let
-    // the runtime reclaim it. (Verified: the timer itself fires correctly — see /timertest.)
+    // Closing needs a BOUNDED wait, and both extremes are wrong:
+    //  * `await socket.close()` blocks until the OS connect gives up (~19.5s) on a socket whose
+    //    TCP connect never completed — the probe timed out at 2s but took 19.5s to return, which
+    //    made the documented timeout a lie and cost ~3x throughput.
+    //  * fire-and-forget leaves up to `batch` sockets pending per invocation, and the runtime
+    //    kills the whole invocation with `503 error code: 1102` (exceeded resource limits).
+    // So: wait a little (healthy sockets close in ~ms), then abandon. Only the handful of dead
+    // sockets per batch are left for the runtime to reclaim, which it tolerates.
     if (socket) {
       try {
-        const p = socket.close();
-        if (p && typeof p.catch === "function") p.catch(() => {});
-      } catch {}
+        await raceTimeout(socket.close(), CLOSE_GRACE_MS);
+      } catch {
+        /* close is slow (dead peer) — abandon it; the runtime reclaims it */
+      }
     }
   }
 }
