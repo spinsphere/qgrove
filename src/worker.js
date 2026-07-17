@@ -189,6 +189,28 @@ async function handleControl(url, env) {
     await putJSON(env, `${runId}/state.json`, state);
     return json({ run_id: runId, batch: state.batch, cursor: state.cursor });
   }
+  // Skip a poison batch: advance the breadth cursor by `skip` domains WITHOUT probing, recording
+  // the skipped domains as status=skipped_resource_limit so completeness accounting stays honest.
+  // Needed because a batch of all-dead domains reliably 1102s (too many pending sockets), and the
+  // cursor only advances on success — so without skipping, one poison batch stalls the run forever.
+  const skip = url.searchParams.get("skip");
+  if (skip && runId) {
+    const state = await getJSON(env, `${runId}/state.json`);
+    if (!state || state.pass === "depth") return json({ error: "skip is breadth-only" }, 400);
+    const n = Math.max(1, Math.min(50, parseInt(skip, 10) || state.batch));
+    const cursor = state.cursor || 0;
+    const doms = await readBatch(env, runId, cursor, n);
+    const ts = nowIso();
+    const rows = doms.map((d) => ({ domain: d, status: "skipped_resource_limit", run_id: runId, pass: "breadth", ts }));
+    if (rows.length) {
+      await putResults(env, runId, `skip-${String(cursor).padStart(7, "0")}`, rows);
+      foldCounters(state.counters, rows);
+    }
+    state.cursor = cursor + n;
+    if (state.cursor >= state.total) state.done = true;
+    await putJSON(env, `${runId}/state.json`, state);
+    return json({ run_id: runId, skipped: rows.length, from: cursor, cursor: state.cursor });
+  }
   return json({
     runs: (await getJSON(env, "runs.json")) || [],
     hint: "?order=run1,run2 to reorder | ?run_id=X&batch=N to tune batch size",
