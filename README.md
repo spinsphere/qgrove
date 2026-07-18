@@ -93,9 +93,10 @@ through c-ares (see `NOTES.md` §7).
 ## Results
 
 `results/2026-07-16/` holds the committed dataset: `results.csv` (one row per domain × vantage,
-202,258 rows) and `summary.md` (all aggregate findings). The full merged `results.jsonl`
-(~148 MB, identical rows in JSON-lines form) is **not committed** — it exceeds GitHub's file
-limit and is 100 % redundant with the CSV; regenerate it any time with
+202,258 rows), `summary.md` (all aggregate findings), and `results.jsonl.zip` (the same 202,258
+rows in JSON-lines form, gzip-of-record — ~5 MB zipped / ~180 MB unzipped; `unzip` it in place).
+The uncompressed `results.jsonl` itself is git-ignored (it exceeds GitHub's 100 MB file limit);
+regenerate it any time with
 `python3 scripts/aggregate.py --domains domains.csv --blocked-truth data/blocked-truth.json --results 'data/*.jsonl' --out-dir results/<date>`.
 
 Headline: of TLS-1.3-capable endpoints, **35.5 % negotiate hybrid PQC** at the Cloudflare edge;
