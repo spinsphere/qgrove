@@ -1,0 +1,19 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Node / Wrangler build artefacts
+node_modules/
+.wrangler/
+dist/
+
+# Raw per-run collection data (large, reproducible via scripts/run_scan.py + fetch_results.py)
+data/
+
+# The full merged JSONL results dump is large (~148 MB) and 100% redundant with results.csv;
+# regenerate it with scripts/aggregate.py. The CSV is the committed tabular deliverable.
+results/**/results.jsonl
+
+# Logs
+*.log

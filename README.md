@@ -4,10 +4,10 @@
 
 `qgrove` measures, for each domain and from multiple geographic vantages, which TLS
 key-exchange group a server actually selects — the metric that decides whether a session is
-exposed to "harvest now, decrypt later" (HNDL). It is the Workers-based companion to the Rust
-CLI scanner in the parent repo (`nzism-pqc-audit`): same question, but at greater scale and,
-crucially, from **multiple Cloudflare edge colos** so geographic variance in negotiated crypto
-becomes measurable.
+exposed to "harvest now, decrypt later" (HNDL). It is a Workers-based companion to the Rust CLI
+scanner [`nzism-pqc-audit`](https://github.com/spinsphere/nzism-pqc-audit): same question, but
+at greater scale and, crucially, from **multiple Cloudflare edge colos** so geographic variance
+in negotiated crypto becomes measurable.
 
 Everything runs inside the **Cloudflare free tier**. No billing is enabled.
 
@@ -65,7 +65,7 @@ Two orchestration modes, both free:
 
 **1. HTTP-driven (fast, operator-driven).** Each batch is one Worker invocation.
 ```
-cd qgrove && npm install && npm run gen-keys && npx wrangler deploy
+npm install && npm run gen-keys && npx wrangler deploy
 python3 scripts/build_domains.py
 python3 scripts/run_scan.py --mode breadth --domains domains.csv --out data/breadth.jsonl --run-id b1 --pace 2
 python3 scripts/run_scan.py --mode depth   --domains domains.csv --out data/depth.jsonl   --run-id d1 --pace 2 \
@@ -85,7 +85,24 @@ rate-limiter never applies.
 #   GET  /export?run_id=...&cursor=...  -> paginated raw JSONL results from R2
 ```
 
-Requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in `../.env` (git-ignored).
+Requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in a git-ignored `.env` at the repo
+root (copy `.env.example`). If your local `getaddrinfo`/systemd-resolved is flaky, deploy with
+`NODE_OPTIONS="--require $PWD/scripts/dnspatch.cjs" npx wrangler deploy` to route Node DNS
+through c-ares (see `NOTES.md` §7).
+
+## Results
+
+`results/2026-07-16/` holds the committed dataset: `results.csv` (one row per domain × vantage,
+202,258 rows) and `summary.md` (all aggregate findings). The full merged `results.jsonl`
+(~148 MB, identical rows in JSON-lines form) is **not committed** — it exceeds GitHub's file
+limit and is 100 % redundant with the CSV; regenerate it any time with
+`python3 scripts/aggregate.py --domains domains.csv --blocked-truth data/blocked-truth.json --results 'data/*.jsonl' --out-dir results/<date>`.
+
+Headline: of TLS-1.3-capable endpoints, **35.5 % negotiate hybrid PQC** at the Cloudflare edge;
+pooling in the locally-filled Cloudflare-fronted cohort (measurement-equivalence verified at
+99.89 %) raises the population estimate to **61.1 %**. Cross-vantage variance is ~0 (single-vantage
+measurement generalises). See `summary.md`, `methodology.md`, and `NOTES.md` for the full story
+and the caveats a reviewer will want.
 
 ## Responsible scanning
 
