@@ -17,3 +17,7 @@ results/**/results.jsonl
 
 # Logs
 *.log
+
+# Python bytecode
+__pycache__/
+*.pyc

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Self-healing supervisor for the queue driver. Restarts drive_cron.py whenever it exits,
 # until BOTH runs report done. Survives driver crashes and throttle-escalation stalls.
-cd REPO_ROOT || exit 1
+cd "$(dirname "$0")/.." || exit 1   # repo root, wherever this is checked out
 B="https://qgrove-probe.g5ix.workers.dev"
 UA="qgrove-research/0.1 (+https://spinsphere.xyz/qgrove)"
 log() { echo "$(date -u +%H:%M:%S) watchdog: $*" >> data/watchdog.log; }
