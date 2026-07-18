@@ -116,6 +116,11 @@ def main():
         for r in rows:
             w.writerow(r)
 
+    # Full merged JSONL (every field per row, deduped), the machine-readable companion to the CSV.
+    with open(os.path.join(args.out_dir, "results.jsonl"), "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+
     L = []
     A = L.append
     today = dt.date.today().isoformat()
