@@ -26,12 +26,27 @@ import { cfRangesLoad, classifyIp } from "./cfranges.mjs";
 // EXPLICITLY via c-ares with a hard timeout, cap DNS concurrency, and then connect to the
 // resolved IP with SNI set to the hostname. One lookup per domain, bounded, and it yields the
 // ground-truth IP for the Cloudflare-range check for free.
-const resolver = new Resolver({ timeout: 3000, tries: 1 });
-const DNS_SERVERS = ["1.1.1.1", "8.8.8.8", "9.9.9.9"];  // spread load across resolvers
-resolver.setServers(DNS_SERVERS);
+const DNS_SERVERS = ["1.1.1.1", "8.8.8.8", "9.9.9.9"];
+// One c-ares resolver per upstream, used round-robin so no single public resolver takes the load.
+const resolvers = DNS_SERVERS.map((s) => {
+  const r = new Resolver({ timeout: 3000, tries: 1 });
+  r.setServers([s]);
+  return r;
+});
+let nextResolver = 0;
+const RUN_ID = process.env.RUN_ID || "cf-fill-v1";
 
 async function resolveHost(host) {
   if (net.isIP(host)) return { ip: host, err: null };
+  const first = nextResolver++ % resolvers.length;
+  const r1 = await resolveWith(resolvers[first], host);
+  // A definitive answer (an address, NXDOMAIN or no data) stands; a resolver failure gets one
+  // more try on a different upstream so it is not mistaken for a dead domain.
+  if (r1.ip || r1.err === "ENOTFOUND" || r1.err === "ENODATA") return r1;
+  return resolveWith(resolvers[(first + 1) % resolvers.length], host);
+}
+
+async function resolveWith(resolver, host) {
   try {
     const a = await resolver.resolve4(host);
     if (a && a.length) return { ip: a[0], err: null };
@@ -159,7 +174,7 @@ async function scanDomain(host) {
     row.blocked_truth = "dns_fail";
     row.elapsed_ms = Date.now() - t0;
     row.pass = "breadth-cf-fill"; row.vantage_class = "local-host";
-    row.colo = "LOCAL-NZ"; row.colo_country = "NZ"; row.run_id = "cf-fill-v1";
+    row.colo = "LOCAL-NZ"; row.colo_country = "NZ"; row.run_id = RUN_ID;
     row.ts = new Date().toISOString();
     return row;
   }
@@ -204,7 +219,7 @@ async function scanDomain(host) {
   row.vantage_class = "local-host";   // vs "cf-edge" for Worker rows
   row.colo = "LOCAL-NZ";              // this host's egress (Auckland, NZ)
   row.colo_country = "NZ";
-  row.run_id = "cf-fill-v1";
+  row.run_id = RUN_ID;
   row.ts = new Date().toISOString();
   return row;
 }
@@ -241,7 +256,7 @@ async function worker() {
     const host = domains[i];
     let row;
     try { row = await scanDomain(host); }
-    catch (e) { row = { ...BASE_ROW, domain: host, status: "error", error: String(e && e.message), pass: "breadth-cf-fill", vantage_class: "local-host", colo: "LOCAL-NZ", colo_country: "NZ", run_id: "cf-fill-v1", ts: new Date().toISOString() }; }
+    catch (e) { row = { ...BASE_ROW, domain: host, status: "error", error: String(e && e.message), pass: "breadth-cf-fill", vantage_class: "local-host", colo: "LOCAL-NZ", colo_country: "NZ", run_id: RUN_ID, ts: new Date().toISOString() }; }
     out.write(JSON.stringify(row) + "\n");
     state.write(host + "\n");
     completed++;

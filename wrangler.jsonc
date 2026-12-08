@@ -17,9 +17,9 @@
   "r2_buckets": [
     { "binding": "BUCKET", "bucket_name": "qgrove-data" }
   ],
-  // Unattended scan: process one batch per fire. Requests originate from Cloudflare's
-  // scheduler (not an external IP), sidestepping the workers.dev inbound rate limiter.
+  // Cron is OFF between measurement runs so the idle worker consumes no quota. For an
+  // unattended R2-cursor run set ["* * * * *"], redeploy, and set back to [] afterwards.
   "triggers": {
-    "crons": ["* * * * *"]
+    "crons": []
   }
 }

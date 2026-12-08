@@ -62,9 +62,14 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--blocked-truth", help="blocked-truth.json from disambiguate_blocked.py "
                                             "(splits cf_blocked into dns_fail / cf_fronted / blocked_other)")
+    ap.add_argument("--calibration", help="calibration.json from calibrate_vantage.mjs")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
 
+    calib = "99.89%"  # July 2026 run
+    if args.calibration:
+        rep = json.load(open(args.calibration))["report"]
+        calib = rep["between_class_hybrid_classification_agreement"]
     tags = load_domains(args.domains)
     rows = load_results(args.results)
 
@@ -172,8 +177,8 @@ def main():
         A("**unmeasurable from the edge** (`cf_blocked`). They were probed from the operator's host using the")
         A("**identical ClientHello and parser** (only the transport differs: `node:net` vs `cloudflare:sockets`).")
         A("This is a *different measurement process*, so the cohort is reported as its own stratum and is **not**")
-        A("silently pooled with edge rows. See the vantage-class calibration (methodology.md §12) — measured")
-        A("agreement between the two classes is 99.89%, which licenses the labelled pooled estimate below.\n")
+        A("silently pooled with edge rows. In the vantage-class calibration (calibrate_vantage.mjs) the two")
+        A(f"classes agreed on hybrid/classical for {calib}, which licenses the labelled pooled estimate below.\n")
         # The fill covers every AMBIGUOUS cf_blocked domain, which is NOT the same set as the
         # Cloudflare-fronted cohort. Split by the per-row ground truth before quoting any rate:
         #   cf_fronted    -> genuinely behind Cloudflare (the real blind spot)
@@ -212,7 +217,7 @@ def main():
         A(f"\n**The pooled figure ({pct(pooled_h,pooled_n)}) is the best estimate of population PQC adoption.** It is")
         A(f"materially higher than the edge-only figure ({pct(eks['hybrid'],e_n)}) because the Cloudflare-fronted cohort —")
         A("invisible to a Worker — is almost universally PQC-enabled. Two conditions must accompany this figure:")
-        A("(1) it pools two measurement processes, licensed by the 99.89% vantage-class calibration; and (2) an")
+        A(f"(1) it pools two measurement processes, licensed by the {calib} vantage-class calibration; and (2) an")
         A("edge-only scan of this population is **biased low by construction** — a Worker-based study that reports")
         A("its edge-measurable figure as an internet-wide rate systematically under-reports PQC adoption.")
         A("`dns_fail` domains are excluded from every rate above (they have no key exchange to measure).\n")
@@ -282,6 +287,10 @@ def main():
     # ---------- cert signature algorithm ----------
     certrows = [r for r in rows if r.get("cert_signature_algorithm")]
     A("## Certificate signature algorithm (cert probe sample)\n")
+    src = collections.Counter("local fill (" + str(r.get("blocked_truth")) + ")" if r["pass"] == "breadth-cf-fill"
+                              else "edge" for r in certrows)
+    A("The sample is dominated by whichever cohorts were cert-probed, so check its composition before comparing "
+      "runs: " + ", ".join(f"{k} {v}" for k, v in src.most_common()) + ".\n")
     csa = collections.Counter(r["cert_signature_algorithm"] for r in certrows)
     A(dist_table(csa, len(certrows)))
     pqc_certs = sum(1 for r in certrows if "ML-DSA" in (r["cert_signature_algorithm"] or "") or "SLH" in (r["cert_signature_algorithm"] or ""))
