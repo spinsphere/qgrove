@@ -1,0 +1,1243 @@
+{
+ "runs": {
+  "jul": {
+   "domains": 115946,
+   "published": {
+    "rows": 119341,
+    "tls13": 47090,
+    "hybrid": 16727
+   },
+   "edge": {
+    "n": 66566,
+    "reach": 60449,
+    "tls13": 45610,
+    "hybrid": 16147
+   },
+   "local_cf": {
+    "n": 28519,
+    "reach": 28422,
+    "tls13": 27688,
+    "hybrid": 27682
+   },
+   "local_other": {
+    "n": 4964,
+    "reach": 3564,
+    "tls13": 3507,
+    "hybrid": 3455
+   },
+   "pooled": {
+    "n": 115946,
+    "reach": 92435,
+    "tls13": 76805,
+    "hybrid": 47284
+   },
+   "completeness": {
+    "reachable": 92435,
+    "no address (DNS)": 15897,
+    "timeout / unreachable": 5268,
+    "connected but no usable answer": 2346
+   },
+   "cohort": {
+    "edge": 66566,
+    "cf_fronted": 28519,
+    "dns_fail": 15897,
+    "blocked_other": 4964
+   },
+   "tls_version": {
+    "TLS 1.3": 76805,
+    "TLS 1.2": 15589,
+    "TLS 1.0": 41
+   },
+   "tls_version_edge": {
+    "TLS 1.3": 45610,
+    "TLS 1.2": 14798,
+    "TLS 1.0": 41
+   },
+   "groups": {
+    "secp521r1": 636,
+    "x25519": 27017,
+    "X25519MLKEM768": 47284,
+    "secp256r1": 1051,
+    "secp384r1": 817
+   },
+   "groups_edge": {
+    "secp521r1": 635,
+    "x25519": 26961,
+    "X25519MLKEM768": 16147,
+    "secp256r1": 1050,
+    "secp384r1": 817
+   }
+  },
+  "dec": {
+   "domains": 116589,
+   "published": {
+    "rows": 116589,
+    "tls13": 47463,
+    "hybrid": 26422
+   },
+   "edge": {
+    "n": 65860,
+    "reach": 60071,
+    "tls13": 47463,
+    "hybrid": 26422
+   },
+   "local_cf": {
+    "n": 29475,
+    "reach": 29392,
+    "tls13": 28707,
+    "hybrid": 28705
+   },
+   "local_other": {
+    "n": 4818,
+    "reach": 3644,
+    "tls13": 3602,
+    "hybrid": 3582
+   },
+   "pooled": {
+    "n": 116589,
+    "reach": 93107,
+    "tls13": 79772,
+    "hybrid": 58709
+   },
+   "completeness": {
+    "reachable": 93107,
+    "no address (DNS)": 16436,
+    "timeout / unreachable": 5027,
+    "connected but no usable answer": 2019
+   },
+   "cohort": {
+    "edge": 65860,
+    "cf_fronted": 29475,
+    "blocked_other": 4818,
+    "dns_fail": 16436
+   },
+   "tls_version": {
+    "TLS 1.3": 79772,
+    "TLS 1.2": 13302,
+    "TLS 1.0": 33
+   },
+   "tls_version_edge": {
+    "TLS 1.3": 47463,
+    "TLS 1.2": 12575,
+    "TLS 1.0": 33
+   },
+   "groups": {
+    "X25519MLKEM768": 58708,
+    "x25519": 20001,
+    "secp256r1": 444,
+    "secp384r1": 535,
+    "secp521r1": 83,
+    "SecP384r1MLKEM1024": 1
+   },
+   "groups_edge": {
+    "X25519MLKEM768": 26421,
+    "x25519": 19980,
+    "secp256r1": 443,
+    "secp384r1": 535,
+    "secp521r1": 83,
+    "SecP384r1MLKEM1024": 1
+   }
+  }
+ },
+ "matched": {
+  "domains_in_both": 115946,
+  "panel": 74819,
+  "flows": {
+   "cc": 18646,
+   "ch": 9832,
+   "hc": 530,
+   "hh": 45811
+  },
+  "paths": {
+   "edge->edge": {
+    "cc": 18601,
+    "ch": 8909,
+    "hc": 270,
+    "hh": 15244
+   },
+   "edge->local": {
+    "cc": 8,
+    "ch": 910,
+    "hc": 0,
+    "hh": 353
+   },
+   "local->edge": {
+    "cc": 27,
+    "ch": 8,
+    "hc": 260,
+    "hh": 526
+   },
+   "local->local": {
+    "cc": 10,
+    "ch": 5,
+    "hc": 0,
+    "hh": 29688
+   }
+  },
+  "reach_flows": {
+   "up->up": 90435,
+   "down->down": 21353,
+   "down->up": 2158,
+   "up->down": 2000
+  },
+  "lost_to": {
+   "timeout / unreachable": 854,
+   "connected but no usable answer": 261,
+   "no address (DNS)": 885
+  },
+  "ver_flows": {
+   "TLS 1.3 -> TLS 1.3": 74819,
+   "TLS 1.2 -> TLS 1.2": 12416,
+   "TLS 1.2 -> TLS 1.3": 2659,
+   "TLS 1.3 -> TLS 1.2": 507,
+   "TLS 1.0 -> TLS 1.0": 31,
+   "TLS 1.2 -> TLS 1.0": 1,
+   "TLS 1.0 -> TLS 1.3": 2
+  },
+  "jul_only": {
+   "n": 1986,
+   "reach": 1986,
+   "tls13": 1986,
+   "hybrid": 943
+  },
+  "dec_only": {
+   "n": 4953,
+   "reach": 4953,
+   "tls13": 4953,
+   "hybrid": 3066
+  }
+ },
+ "strata": [
+  {
+   "label": "All domains",
+   "jul": {
+    "n": 115946,
+    "reach": 92435,
+    "tls13": 76805,
+    "hybrid": 47284
+   },
+   "dec": {
+    "n": 116589,
+    "reach": 93107,
+    "tls13": 79772,
+    "hybrid": 58709
+   },
+   "jul_edge": {
+    "n": 66566,
+    "reach": 60449,
+    "tls13": 45610,
+    "hybrid": 16147
+   },
+   "dec_edge": {
+    "n": 65860,
+    "reach": 60071,
+    "tls13": 47463,
+    "hybrid": 26422
+   },
+   "panel": 74819,
+   "panel_jul_hybrid": 46341,
+   "panel_dec_hybrid": 55643,
+   "flows": {
+    "cc": 18646,
+    "ch": 9832,
+    "hc": 530,
+    "hh": 45811
+   }
+  },
+  {
+   "label": "General (Tranco)",
+   "jul": {
+    "n": 98143,
+    "reach": 78310,
+    "tls13": 66075,
+    "hybrid": 41361
+   },
+   "dec": {
+    "n": 98786,
+    "reach": 78678,
+    "tls13": 68372,
+    "hybrid": 50632
+   },
+   "jul_edge": {
+    "n": 54671,
+    "reach": 49564,
+    "tls13": 38097,
+    "hybrid": 13432
+   },
+   "dec_edge": {
+    "n": 54160,
+    "reach": 49261,
+    "tls13": 39666,
+    "hybrid": 21946
+   },
+   "panel": 64305,
+   "panel_jul_hybrid": 40511,
+   "panel_dec_hybrid": 48248,
+   "flows": {
+    "cc": 15611,
+    "ch": 8183,
+    "hc": 446,
+    "hh": 40065
+   }
+  },
+  {
+   "label": "Government",
+   "jul": {
+    "n": 16429,
+    "reach": 12878,
+    "tls13": 9694,
+    "hybrid": 5412
+   },
+   "dec": {
+    "n": 16429,
+    "reach": 13191,
+    "tls13": 10347,
+    "hybrid": 7358
+   },
+   "jul_edge": {
+    "n": 10854,
+    "reach": 9898,
+    "tls13": 6734,
+    "hybrid": 2460
+   },
+   "dec_edge": {
+    "n": 10662,
+    "reach": 9841,
+    "tls13": 7012,
+    "hybrid": 4025
+   },
+   "panel": 9498,
+   "panel_jul_hybrid": 5327,
+   "panel_dec_hybrid": 6692,
+   "flows": {
+    "cc": 2727,
+    "ch": 1444,
+    "hc": 79,
+    "hh": 5248
+   }
+  },
+  {
+   "label": "Finance",
+   "jul": {
+    "n": 118,
+    "reach": 106,
+    "tls13": 87,
+    "hybrid": 34
+   },
+   "dec": {
+    "n": 118,
+    "reach": 106,
+    "tls13": 89,
+    "hybrid": 71
+   },
+   "jul_edge": {
+    "n": 94,
+    "reach": 90,
+    "tls13": 72,
+    "hybrid": 19
+   },
+   "dec_edge": {
+    "n": 93,
+    "reach": 89,
+    "tls13": 72,
+    "hybrid": 54
+   },
+   "panel": 87,
+   "panel_jul_hybrid": 34,
+   "panel_dec_hybrid": 69,
+   "flows": {
+    "cc": 18,
+    "ch": 35,
+    "hc": 0,
+    "hh": 34
+   }
+  },
+  {
+   "label": "Defence",
+   "jul": {
+    "n": 153,
+    "reach": 129,
+    "tls13": 113,
+    "hybrid": 55
+   },
+   "dec": {
+    "n": 153,
+    "reach": 129,
+    "tls13": 114,
+    "hybrid": 75
+   },
+   "jul_edge": {
+    "n": 111,
+    "reach": 97,
+    "tls13": 81,
+    "hybrid": 23
+   },
+   "dec_edge": {
+    "n": 115,
+    "reach": 96,
+    "tls13": 81,
+    "hybrid": 42
+   },
+   "panel": 109,
+   "panel_jul_hybrid": 55,
+   "panel_dec_hybrid": 73,
+   "flows": {
+    "cc": 33,
+    "ch": 21,
+    "hc": 3,
+    "hh": 52
+   }
+  },
+  {
+   "label": "Telecom",
+   "jul": {
+    "n": 250,
+    "reach": 233,
+    "tls13": 176,
+    "hybrid": 74
+   },
+   "dec": {
+    "n": 250,
+    "reach": 224,
+    "tls13": 172,
+    "hybrid": 97
+   },
+   "jul_edge": {
+    "n": 212,
+    "reach": 202,
+    "tls13": 145,
+    "hybrid": 43
+   },
+   "dec_edge": {
+    "n": 215,
+    "reach": 194,
+    "tls13": 142,
+    "hybrid": 67
+   },
+   "panel": 168,
+   "panel_jul_hybrid": 71,
+   "panel_dec_hybrid": 95,
+   "flows": {
+    "cc": 73,
+    "ch": 24,
+    "hc": 0,
+    "hh": 71
+   }
+  },
+  {
+   "label": "Energy",
+   "jul": {
+    "n": 255,
+    "reach": 217,
+    "tls13": 178,
+    "hybrid": 80
+   },
+   "dec": {
+    "n": 255,
+    "reach": 217,
+    "tls13": 184,
+    "hybrid": 119
+   },
+   "jul_edge": {
+    "n": 191,
+    "reach": 178,
+    "tls13": 139,
+    "hybrid": 42
+   },
+   "dec_edge": {
+    "n": 188,
+    "reach": 175,
+    "tls13": 142,
+    "hybrid": 77
+   },
+   "panel": 176,
+   "panel_jul_hybrid": 79,
+   "panel_dec_hybrid": 116,
+   "flows": {
+    "cc": 59,
+    "ch": 38,
+    "hc": 1,
+    "hh": 78
+   }
+  },
+  {
+   "label": "Healthcare",
+   "jul": {
+    "n": 254,
+    "reach": 235,
+    "tls13": 189,
+    "hybrid": 88
+   },
+   "dec": {
+    "n": 254,
+    "reach": 235,
+    "tls13": 194,
+    "hybrid": 129
+   },
+   "jul_edge": {
+    "n": 191,
+    "reach": 184,
+    "tls13": 138,
+    "hybrid": 37
+   },
+   "dec_edge": {
+    "n": 188,
+    "reach": 183,
+    "tls13": 142,
+    "hybrid": 77
+   },
+   "panel": 187,
+   "panel_jul_hybrid": 86,
+   "panel_dec_hybrid": 126,
+   "flows": {
+    "cc": 60,
+    "ch": 41,
+    "hc": 1,
+    "hh": 85
+   }
+  },
+  {
+   "label": "International orgs",
+   "jul": {
+    "n": 127,
+    "reach": 123,
+    "tls13": 109,
+    "hybrid": 69
+   },
+   "dec": {
+    "n": 127,
+    "reach": 125,
+    "tls13": 115,
+    "hybrid": 85
+   },
+   "jul_edge": {
+    "n": 79,
+    "reach": 78,
+    "tls13": 65,
+    "hybrid": 25
+   },
+   "dec_edge": {
+    "n": 78,
+    "reach": 78,
+    "tls13": 68,
+    "hybrid": 38
+   },
+   "panel": 109,
+   "panel_jul_hybrid": 69,
+   "panel_dec_hybrid": 82,
+   "flows": {
+    "cc": 27,
+    "ch": 13,
+    "hc": 0,
+    "hh": 69
+   }
+  },
+  {
+   "label": "Cloud / CDN",
+   "jul": {
+    "n": 55,
+    "reach": 53,
+    "tls13": 50,
+    "hybrid": 25
+   },
+   "dec": {
+    "n": 55,
+    "reach": 53,
+    "tls13": 49,
+    "hybrid": 37
+   },
+   "jul_edge": {
+    "n": 44,
+    "reach": 44,
+    "tls13": 41,
+    "hybrid": 16
+   },
+   "dec_edge": {
+    "n": 45,
+    "reach": 45,
+    "tls13": 41,
+    "hybrid": 29
+   },
+   "panel": 48,
+   "panel_jul_hybrid": 24,
+   "panel_dec_hybrid": 36,
+   "flows": {
+    "cc": 12,
+    "ch": 12,
+    "hc": 0,
+    "hh": 24
+   }
+  },
+  {
+   "label": "Certificate authorities",
+   "jul": {
+    "n": 55,
+    "reach": 47,
+    "tls13": 37,
+    "hybrid": 19
+   },
+   "dec": {
+    "n": 55,
+    "reach": 45,
+    "tls13": 39,
+    "hybrid": 22
+   },
+   "jul_edge": {
+    "n": 40,
+    "reach": 38,
+    "tls13": 28,
+    "hybrid": 10
+   },
+   "dec_edge": {
+    "n": 40,
+    "reach": 36,
+    "tls13": 30,
+    "hybrid": 13
+   },
+   "panel": 35,
+   "panel_jul_hybrid": 18,
+   "panel_dec_hybrid": 22,
+   "flows": {
+    "cc": 13,
+    "ch": 4,
+    "hc": 0,
+    "hh": 18
+   }
+  },
+  {
+   "label": "NZ critical infrastructure",
+   "jul": {
+    "n": 107,
+    "reach": 104,
+    "tls13": 97,
+    "hybrid": 67
+   },
+   "dec": {
+    "n": 107,
+    "reach": 104,
+    "tls13": 97,
+    "hybrid": 84
+   },
+   "jul_edge": {
+    "n": 79,
+    "reach": 76,
+    "tls13": 70,
+    "hybrid": 40
+   },
+   "dec_edge": {
+    "n": 76,
+    "reach": 73,
+    "tls13": 67,
+    "hybrid": 54
+   },
+   "panel": 97,
+   "panel_jul_hybrid": 67,
+   "panel_dec_hybrid": 84,
+   "flows": {
+    "cc": 13,
+    "ch": 17,
+    "hc": 0,
+    "hh": 67
+   }
+  },
+  {
+   "label": "NZ-tagged curated",
+   "jul": {
+    "n": 122,
+    "reach": 118,
+    "tls13": 109,
+    "hybrid": 75
+   },
+   "dec": {
+    "n": 122,
+    "reach": 118,
+    "tls13": 109,
+    "hybrid": 92
+   },
+   "jul_edge": {
+    "n": 89,
+    "reach": 86,
+    "tls13": 78,
+    "hybrid": 44
+   },
+   "dec_edge": {
+    "n": 86,
+    "reach": 83,
+    "tls13": 75,
+    "hybrid": 58
+   },
+   "panel": 109,
+   "panel_jul_hybrid": 75,
+   "panel_dec_hybrid": 92,
+   "flows": {
+    "cc": 17,
+    "ch": 17,
+    "hc": 0,
+    "hh": 75
+   }
+  },
+  {
+   "label": ".nz domains",
+   "jul": {
+    "n": 218,
+    "reach": 203,
+    "tls13": 183,
+    "hybrid": 132
+   },
+   "dec": {
+    "n": 219,
+    "reach": 204,
+    "tls13": 188,
+    "hybrid": 159
+   },
+   "jul_edge": {
+    "n": 151,
+    "reach": 143,
+    "tls13": 124,
+    "hybrid": 73
+   },
+   "dec_edge": {
+    "n": 147,
+    "reach": 140,
+    "tls13": 124,
+    "hybrid": 95
+   },
+   "panel": 183,
+   "panel_jul_hybrid": 132,
+   "panel_dec_hybrid": 155,
+   "flows": {
+    "cc": 27,
+    "ch": 24,
+    "hc": 1,
+    "hh": 131
+   }
+  },
+  {
+   "label": ".govt.nz domains",
+   "jul": {
+    "n": 30,
+    "reach": 29,
+    "tls13": 27,
+    "hybrid": 19
+   },
+   "dec": {
+    "n": 30,
+    "reach": 29,
+    "tls13": 27,
+    "hybrid": 22
+   },
+   "jul_edge": {
+    "n": 24,
+    "reach": 23,
+    "tls13": 21,
+    "hybrid": 13
+   },
+   "dec_edge": {
+    "n": 24,
+    "reach": 23,
+    "tls13": 21,
+    "hybrid": 16
+   },
+   "panel": 27,
+   "panel_jul_hybrid": 19,
+   "panel_dec_hybrid": 22,
+   "flows": {
+    "cc": 5,
+    "ch": 3,
+    "hc": 0,
+    "hh": 19
+   }
+  },
+  {
+   "label": ".au domains",
+   "jul": {
+    "n": 581,
+    "reach": 531,
+    "tls13": 457,
+    "hybrid": 271
+   },
+   "dec": {
+    "n": 586,
+    "reach": 537,
+    "tls13": 486,
+    "hybrid": 395
+   },
+   "jul_edge": {
+    "n": 418,
+    "reach": 393,
+    "tls13": 322,
+    "hybrid": 136
+   },
+   "dec_edge": {
+    "n": 403,
+    "reach": 381,
+    "tls13": 332,
+    "hybrid": 241
+   },
+   "panel": 456,
+   "panel_jul_hybrid": 271,
+   "panel_dec_hybrid": 373,
+   "flows": {
+    "cc": 82,
+    "ch": 103,
+    "hc": 1,
+    "hh": 270
+   }
+  }
+ ],
+ "colo": [
+  {
+   "colo": "AKL",
+   "jul": {
+    "n": 1723,
+    "hybrid": 560
+   },
+   "dec": {
+    "n": 1848,
+    "hybrid": 1018
+   },
+   "jul_pair": {
+    "n": 1628,
+    "hybrid": 535
+   },
+   "dec_pair": {
+    "n": 1628,
+    "hybrid": 906
+   }
+  },
+  {
+   "colo": "AMS",
+   "jul": {
+    "n": 1758,
+    "hybrid": 575
+   },
+   "dec": {
+    "n": 1852,
+    "hybrid": 1025
+   },
+   "jul_pair": {
+    "n": 1673,
+    "hybrid": 550
+   },
+   "dec_pair": {
+    "n": 1673,
+    "hybrid": 925
+   }
+  },
+  {
+   "colo": "KIX",
+   "jul": {
+    "n": 1738,
+    "hybrid": 580
+   },
+   "dec": {
+    "n": 1835,
+    "hybrid": 1016
+   },
+   "jul_pair": {
+    "n": 1646,
+    "hybrid": 552
+   },
+   "dec_pair": {
+    "n": 1646,
+    "hybrid": 923
+   }
+  },
+  {
+   "colo": "LAX",
+   "jul": {
+    "n": 1762,
+    "hybrid": 584
+   },
+   "dec": {
+    "n": 1818,
+    "hybrid": 1021
+   },
+   "jul_pair": {
+    "n": 1639,
+    "hybrid": 554
+   },
+   "dec_pair": {
+    "n": 1639,
+    "hybrid": 931
+   }
+  },
+  {
+   "colo": "MAD",
+   "jul": {
+    "n": 1801,
+    "hybrid": 587
+   },
+   "dec": {
+    "n": 1856,
+    "hybrid": 1022
+   },
+   "jul_pair": {
+    "n": 1707,
+    "hybrid": 560
+   },
+   "dec_pair": {
+    "n": 1707,
+    "hybrid": 945
+   }
+  },
+  {
+   "colo": "NRT",
+   "jul": {
+    "n": 1767,
+    "hybrid": 583
+   },
+   "dec": {
+    "n": 1841,
+    "hybrid": 1016
+   },
+   "jul_pair": {
+    "n": 1667,
+    "hybrid": 556
+   },
+   "dec_pair": {
+    "n": 1667,
+    "hybrid": 927
+   }
+  },
+  {
+   "colo": "ORD",
+   "jul": {
+    "n": 1793,
+    "hybrid": 583
+   },
+   "dec": {
+    "n": 1863,
+    "hybrid": 1023
+   },
+   "jul_pair": {
+    "n": 1707,
+    "hybrid": 558
+   },
+   "dec_pair": {
+    "n": 1707,
+    "hybrid": 944
+   }
+  },
+  {
+   "colo": "VIE",
+   "jul": {
+    "n": 1783,
+    "hybrid": 583
+   },
+   "dec": {
+    "n": 1848,
+    "hybrid": 1021
+   },
+   "jul_pair": {
+    "n": 1690,
+    "hybrid": 557
+   },
+   "dec_pair": {
+    "n": 1690,
+    "hybrid": 943
+   }
+  }
+ ],
+ "variance": {
+  "jul": {
+   "ge5": 1787,
+   "group_varies": 3,
+   "flips": [
+    "cookieconfirm.com",
+    "imf.org",
+    "thefp.com"
+   ]
+  },
+  "dec": {
+   "ge5": 1848,
+   "group_varies": 9,
+   "flips": [
+    "einfachmalene.de",
+    "emmikochteinfach.de",
+    "lcsomo.gov",
+    "loteriadeboyaca.gov.co",
+    "lpc.co.nz",
+    "wbs-law.de",
+    "wbs.legal",
+    "wikinews.org",
+    "zilwaukeemichigan.gov"
+   ]
+  }
+ },
+ "certs": {
+  "jul": {
+   "cf": {
+    "n": 28072,
+    "sig_family": {
+     "ECDSA": 26782,
+     "RSA": 1290
+    },
+    "sig": {
+     "ecdsa-with-SHA256": 23033,
+     "ecdsa-with-SHA384": 3749,
+     "sha256WithRSAEncryption": 1280,
+     "sha512WithRSAEncryption": 5,
+     "sha384WithRSAEncryption": 5
+    },
+    "key": {
+     "ECDSA P-256": 26778,
+     "RSA": 1287,
+     "ECDSA P-384": 7
+    },
+    "issuer": {
+     "WE1": 22941,
+     "YE2": 1612,
+     "YE1": 1583,
+     "E7": 278,
+     "E8": 258,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 205,
+     "Sectigo Public Server Authentication CA DV R36": 191,
+     "Go Daddy Secure Certificate Authority - G2": 149
+    },
+    "median_days": 90.0,
+    "p90_days": 90,
+    "over_100_days": 1196
+   },
+   "other": {
+    "n": 3554,
+    "sig_family": {
+     "RSA": 301,
+     "ECDSA": 3253
+    },
+    "sig": {
+     "sha256WithRSAEncryption": 299,
+     "ecdsa-with-SHA384": 1527,
+     "ecdsa-with-SHA256": 1726,
+     "oid(1.2.840.113549.1.1.4)": 1,
+     "sha1WithRSAEncryption": 1
+    },
+    "key": {
+     "RSA": 280,
+     "ECDSA P-256": 3270,
+     "ECDSA P-384": 4
+    },
+    "issuer": {
+     "WE1": 1713,
+     "YE2": 687,
+     "YE1": 643,
+     "E8": 95,
+     "E7": 88,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 49,
+     "WR1": 31,
+     "Sectigo Public Server Authentication CA DV R36": 28
+    },
+    "median_days": 90.0,
+    "p90_days": 90,
+    "over_100_days": 235
+   },
+   "edge": {
+    "n": 213,
+    "sig_family": {
+     "RSA": 185,
+     "ECDSA": 28
+    },
+    "sig": {
+     "sha256WithRSAEncryption": 183,
+     "ecdsa-with-SHA384": 27,
+     "ecdsa-with-SHA256": 1,
+     "sha512WithRSAEncryption": 2
+    },
+    "key": {
+     "RSA": 182,
+     "ECDSA P-256": 24,
+     "ECDSA P-384": 7
+    },
+    "issuer": {
+     "YR2": 42,
+     "YR1": 26,
+     "YE1": 16,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 15,
+     "Sectigo Public Server Authentication CA DV R36": 15,
+     "R13": 12,
+     "YE2": 8,
+     "R12": 8
+    },
+    "median_days": 89,
+    "p90_days": 395,
+    "over_100_days": 92
+   }
+  },
+  "dec": {
+   "cf": {
+    "n": 28983,
+    "sig_family": {
+     "ECDSA": 27739,
+     "RSA": 1244
+    },
+    "sig": {
+     "ecdsa-with-SHA256": 23110,
+     "ecdsa-with-SHA384": 4629,
+     "sha256WithRSAEncryption": 1229,
+     "sha512WithRSAEncryption": 5,
+     "sha384WithRSAEncryption": 10
+    },
+    "key": {
+     "ECDSA P-256": 27735,
+     "RSA": 1237,
+     "ECDSA P-384": 11
+    },
+    "issuer": {
+     "WE1": 22988,
+     "YE1": 2305,
+     "YE2": 2302,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 175,
+     "Sectigo Public Server Authentication CA DV R36": 170,
+     "WR1": 96,
+     "Cloudflare TLS Issuing ECC CA 3": 92,
+     "GoDaddy TLS Intermediate CA DV - R1v1": 88
+    },
+    "median_days": 90,
+    "p90_days": 90,
+    "over_100_days": 1114
+   },
+   "other": {
+    "n": 3648,
+    "sig_family": {
+     "ECDSA": 3379,
+     "RSA": 269
+    },
+    "sig": {
+     "ecdsa-with-SHA384": 1670,
+     "sha256WithRSAEncryption": 265,
+     "ecdsa-with-SHA256": 1709,
+     "sha384WithRSAEncryption": 3,
+     "sha512WithRSAEncryption": 1
+    },
+    "key": {
+     "ECDSA P-256": 3430,
+     "RSA": 216,
+     "ECDSA P-384": 2
+    },
+    "issuer": {
+     "WE1": 1697,
+     "YE1": 765,
+     "YE2": 730,
+     "E7": 163,
+     "WR1": 61,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 42,
+     "Sectigo Public Server Authentication CA OV R36": 20,
+     "GoDaddy TLS Intermediate CA DV - R1v1": 19
+    },
+    "median_days": 90.0,
+    "p90_days": 90,
+    "over_100_days": 196
+   },
+   "edge": {
+    "n": 7383,
+    "sig_family": {
+     "RSA": 6123,
+     "ECDSA": 1260
+    },
+    "sig": {
+     "sha256WithRSAEncryption": 6045,
+     "ecdsa-with-SHA384": 1163,
+     "ecdsa-with-SHA256": 97,
+     "sha384WithRSAEncryption": 50,
+     "sha512WithRSAEncryption": 25,
+     "sha1WithRSAEncryption": 2,
+     "oid(1.2.840.113549.1.1.4)": 1
+    },
+    "key": {
+     "RSA": 6013,
+     "ECDSA P-256": 1253,
+     "ECDSA P-384": 117
+    },
+    "issuer": {
+     "YR1": 1118,
+     "YR2": 1110,
+     "YE1": 503,
+     "YE2": 456,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 436,
+     "Sectigo Public Server Authentication CA DV R36": 303,
+     "Amazon RSA 2048 M04": 242,
+     "GeoTrust TLS RSA CA G1": 234
+    },
+    "median_days": 90,
+    "p90_days": 365,
+    "over_100_days": 3655
+   }
+  },
+  "cf_matched": {
+   "jul": {
+    "n": 26638,
+    "sig_family": {
+     "ECDSA": 25417,
+     "RSA": 1221
+    },
+    "sig": {
+     "ecdsa-with-SHA256": 21911,
+     "ecdsa-with-SHA384": 3506,
+     "sha256WithRSAEncryption": 1214,
+     "sha512WithRSAEncryption": 3,
+     "sha384WithRSAEncryption": 4
+    },
+    "key": {
+     "ECDSA P-256": 25413,
+     "RSA": 1218,
+     "ECDSA P-384": 7
+    },
+    "issuer": {
+     "WE1": 21821,
+     "YE2": 1509,
+     "YE1": 1489,
+     "E7": 256,
+     "E8": 235,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 185,
+     "Sectigo Public Server Authentication CA DV R36": 185,
+     "Go Daddy Secure Certificate Authority - G2": 144
+    },
+    "median_days": 90.0,
+    "p90_days": 90,
+    "over_100_days": 1138
+   },
+   "dec": {
+    "n": 26638,
+    "sig_family": {
+     "ECDSA": 25493,
+     "RSA": 1145
+    },
+    "sig": {
+     "ecdsa-with-SHA256": 21697,
+     "ecdsa-with-SHA384": 3796,
+     "sha256WithRSAEncryption": 1130,
+     "sha512WithRSAEncryption": 5,
+     "sha384WithRSAEncryption": 10
+    },
+    "key": {
+     "ECDSA P-256": 25488,
+     "RSA": 1140,
+     "ECDSA P-384": 10
+    },
+    "issuer": {
+     "WE1": 21583,
+     "YE2": 1901,
+     "YE1": 1875,
+     "Sectigo Public Server Authentication CA DV R36": 162,
+     "DigiCert Global G2 TLS RSA SHA256 2020 CA1": 158,
+     "WR1": 91,
+     "Cloudflare TLS Issuing ECC CA 3": 89,
+     "GoDaddy TLS Intermediate CA DV - R1v1": 81
+    },
+    "median_days": 90.0,
+    "p90_days": 90,
+    "over_100_days": 1025
+   }
+  }
+ },
+ "rsa_kt": {
+  "jul": {
+   "n": 31839,
+   "rsa": 16
+  },
+  "dec": {
+   "n": 40005,
+   "rsa": 210
+  }
+ }
+}

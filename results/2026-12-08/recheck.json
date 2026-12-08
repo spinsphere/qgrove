@@ -1,0 +1,19 @@
+{
+ "c2h_edge": {
+  "population": 8909,
+  "sampled": 300,
+  "repeats": 5,
+  "verdict": {
+   "consistently December answer": 300
+  }
+ },
+ "h2c_edge": {
+  "population": 270,
+  "sampled": 270,
+  "repeats": 5,
+  "verdict": {
+   "consistently December answer": 266,
+   "mixed": 4
+  }
+ }
+}

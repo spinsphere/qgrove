@@ -175,3 +175,19 @@ other applications. Everything in this project routes around it and is unaffecte
 - **The near-total absence of stable geographic variance** (pending the repeat-probe control) —
   if it holds at full scale, single-vantage TLS measurement studies are more defensible than the
   multi-vantage framing assumed, which is a useful (if slightly deflationary) contribution.
+
+## 8. December 2026 re-run: what differed, and July defects found while comparing
+
+- **Driver.** `scripts/run_pass.py` posts batches to `/scan` and `/scan-at` and writes local JSONL, with the
+  cron trigger off and nothing written to R2. Same probe code, batch of 50, 7 s timeout. The whole run took
+  about two hours.
+- **Error 1102 was frequent** (thousands of failed batch attempts, worst in the `.gov` stretch). The driver
+  bisects a failing batch; no domain ended up skipped. Bisecting re-probes some domains.
+- **`colo_country` is wrong on HTTP-driven depth rows.** The Durable Object's trace reports the caller's country
+  (NZ) as `loc`. The `colo` code is right. December rows were corrected from the colo code before aggregation.
+- **July's certificate table is not a web-wide sample.** About 99 % of those certificates came from the
+  Cloudflare-fronted local fill; the intended edge cert sample was only 213 domains. Compare by cohort.
+- **July's breadth is missing 643 domains and holds 3,395 twice.** `compare.py` counts each domain once.
+- **Calibration sample** is now a seeded random draw (July took the head of the list) resolved through c-ares.
+- **The Worker's endpoints are unauthenticated** (`/scan`, `/seed`, `/control`) and the URL is in this public
+  repo, so anyone can spend the account's free quota or write to the bucket. Worth adding a shared secret.

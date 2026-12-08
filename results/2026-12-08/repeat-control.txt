@@ -1,0 +1,37 @@
+=== INTRA-VANTAGE REPEAT CONTROL (6 probes per domain per vantage) ===
+zilwaukeemichigan.gov  wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+zilwaukeemichigan.gov  oc/AKL         6 probes -> ['x25519']  STABLE
+zilwaukeemichigan.gov  eeur/VIE       6 probes -> ['x25519']  STABLE
+  => zilwaukeemichigan.gov: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+lcsomo.gov             wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+lcsomo.gov             oc/AKL         6 probes -> ['x25519']  STABLE
+lcsomo.gov             eeur/VIE       6 probes -> ['x25519']  STABLE
+  => lcsomo.gov: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+lpc.co.nz              wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+lpc.co.nz              oc/AKL         6 probes -> ['x25519']  STABLE
+lpc.co.nz              eeur/VIE       6 probes -> ['x25519']  STABLE
+  => lpc.co.nz: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+wbs.legal              wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+wbs.legal              oc/AKL         6 probes -> ['x25519']  STABLE
+wbs.legal              eeur/VIE       6 probes -> ['x25519']  STABLE
+  => wbs.legal: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+wbs-law.de             wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+wbs-law.de             oc/AKL         6 probes -> ['x25519']  STABLE
+wbs-law.de             eeur/VIE       6 probes -> ['x25519']  STABLE
+  => wbs-law.de: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+wikinews.org           wnam/LAX       6 probes -> ['x25519']  STABLE
+wikinews.org           oc/AKL         6 probes -> ['x25519']  STABLE
+wikinews.org           eeur/VIE       6 probes -> ['X25519MLKEM768']  STABLE
+  => wikinews.org: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+emmikochteinfach.de    wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+emmikochteinfach.de    oc/AKL         6 probes -> ['x25519']  STABLE
+emmikochteinfach.de    eeur/VIE       6 probes -> ['x25519']  STABLE
+  => emmikochteinfach.de: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+einfachmalene.de       wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+einfachmalene.de       oc/AKL         6 probes -> ['x25519']  STABLE
+einfachmalene.de       eeur/VIE       6 probes -> ['x25519']  STABLE
+  => einfachmalene.de: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)
+loteriadeboyaca.gov.co wnam/LAX       6 probes -> ['X25519MLKEM768']  STABLE
+loteriadeboyaca.gov.co oc/AKL         6 probes -> ['x25519']  STABLE
+loteriadeboyaca.gov.co eeur/VIE       6 probes -> ['x25519']  STABLE
+  => loteriadeboyaca.gov.co: REAL GEOGRAPHIC VARIANCE (stable within each colo, differs between)

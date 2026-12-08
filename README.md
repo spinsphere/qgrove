@@ -92,6 +92,11 @@ through c-ares (see `NOTES.md` §7).
 
 ## Results
 
+**December 2026 re-run:** `results/2026-12-08/` (same domain list). Start with
+[`comparison.md`](results/2026-12-08/comparison.md). Hybrid PQC rose from 35.5 % to **55.7 %** of TLS 1.3
+endpoints at the edge, and the pooled estimate from 61.1 % to **73.6 %**. The root `summary.md` is a copy of
+the latest run's summary. The Worker's cron trigger is now off; `scripts/run_pass.py` drives a run directly.
+
 `results/2026-07-16/` holds the committed dataset: `results.csv` (one row per domain × vantage,
 202,258 rows), `summary.md` (all aggregate findings), and `results.jsonl.zip` (the same 202,258
 rows in JSON-lines form, gzip-of-record — ~5 MB zipped / ~180 MB unzipped; `unzip` it in place).
@@ -99,10 +104,10 @@ The uncompressed `results.jsonl` itself is git-ignored (it exceeds GitHub's 100 
 regenerate it any time with
 `python3 scripts/aggregate.py --domains domains.csv --blocked-truth data/blocked-truth.json --results 'data/*.jsonl' --out-dir results/<date>`.
 
-Headline: of TLS-1.3-capable endpoints, **35.5 % negotiate hybrid PQC** at the Cloudflare edge;
+July headline: of TLS-1.3-capable endpoints, **35.5 % negotiate hybrid PQC** at the Cloudflare edge;
 pooling in the locally-filled Cloudflare-fronted cohort (measurement-equivalence verified at
 99.89 %) raises the population estimate to **61.1 %**. Cross-vantage variance is ~0 (single-vantage
-measurement generalises). See `summary.md`, `methodology.md`, and `NOTES.md` for the full story
+measurement generalises). See `results/2026-07-16/summary.md`, `methodology.md`, and `NOTES.md` for the full story
 and the caveats a reviewer will want.
 
 ## Responsible scanning

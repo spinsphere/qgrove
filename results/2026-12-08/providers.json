@@ -1,0 +1,149 @@
+{
+ "panel": 12000,
+ "unresolved": 156,
+ "asns": 1895,
+ "total": {
+  "n": 11844,
+  "jul": 4266,
+  "dec": 6635,
+  "ch": 2455,
+  "hc": 86
+ },
+ "networks": [
+  {
+   "asn": "396982",
+   "name": "GOOGLE-CLOUD-PLATFORM - Google LLC, US",
+   "n": 456,
+   "jul": 38,
+   "dec": 395,
+   "ch": 357,
+   "hc": 0
+  },
+  {
+   "asn": "16509",
+   "name": "AMAZON-02 - Amazon.com, Inc., US",
+   "n": 3072,
+   "jul": 2049,
+   "dec": 2357,
+   "ch": 315,
+   "hc": 7
+  },
+  {
+   "asn": "20940",
+   "name": "AKAMAI-ASN1 - Akamai International B.V., NL",
+   "n": 320,
+   "jul": 5,
+   "dec": 319,
+   "ch": 314,
+   "hc": 0
+  },
+  {
+   "asn": "8075",
+   "name": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US",
+   "n": 538,
+   "jul": 25,
+   "dec": 269,
+   "ch": 248,
+   "hc": 4
+  },
+  {
+   "asn": "16625",
+   "name": "AKAMAI-AS - Akamai Technologies, Inc., US",
+   "n": 187,
+   "jul": 3,
+   "dec": 187,
+   "ch": 184,
+   "hc": 0
+  },
+  {
+   "asn": "2635",
+   "name": "AUTOMATTIC - Automattic, Inc, US",
+   "n": 193,
+   "jul": 83,
+   "dec": 193,
+   "ch": 110,
+   "hc": 0
+  },
+  {
+   "asn": "15169",
+   "name": "GOOGLE - Google LLC, US",
+   "n": 165,
+   "jul": 117,
+   "dec": 163,
+   "ch": 46,
+   "hc": 0
+  },
+  {
+   "asn": "24940",
+   "name": "HETZNER-AS - Hetzner Online GmbH, DE",
+   "n": 251,
+   "jul": 54,
+   "dec": 95,
+   "ch": 42,
+   "hc": 1
+  },
+  {
+   "asn": "16276",
+   "name": "OVH - OVH SAS, FR",
+   "n": 213,
+   "jul": 39,
+   "dec": 76,
+   "ch": 38,
+   "hc": 1
+  },
+  {
+   "asn": "35280",
+   "name": "F5 - F5 Networks SARL, FR",
+   "n": 37,
+   "jul": 0,
+   "dec": 37,
+   "ch": 37,
+   "hc": 0
+  },
+  {
+   "asn": "47583",
+   "name": "AS-HOSTINGER - Hostinger Operations UAB, LT",
+   "n": 77,
+   "jul": 33,
+   "dec": 68,
+   "ch": 37,
+   "hc": 2
+  },
+  {
+   "asn": "14618",
+   "name": "AMAZON-AES - Amazon.com, Inc., US",
+   "n": 333,
+   "jul": 33,
+   "dec": 67,
+   "ch": 35,
+   "hc": 1
+  },
+  {
+   "asn": "200325",
+   "name": "BunnyCDN - BUNNYWAY, informacijske storitve d.o.o., SI",
+   "n": 26,
+   "jul": 1,
+   "dec": 26,
+   "ch": 25,
+   "hc": 0
+  },
+  {
+   "asn": "9790",
+   "name": "TWO-DEGREES-AS-AP - Two Degrees Networks Limited, NZ",
+   "n": 21,
+   "jul": 1,
+   "dec": 21,
+   "ch": 20,
+   "hc": 0
+  },
+  {
+   "asn": "63949",
+   "name": "AKAMAI-LINODE-AP - Akamai Connected Cloud, SG",
+   "n": 81,
+   "jul": 9,
+   "dec": 29,
+   "ch": 20,
+   "hc": 0
+  }
+ ]
+}
