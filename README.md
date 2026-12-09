@@ -50,7 +50,10 @@ src/
 scripts/
   gen-keys.mjs        precompute the fixed X25519 + ML-KEM-768 public key material
   build_domains.py    assemble tagged domains.csv (Tranco + strata + dotgov + NZ)
-  run_scan.py         HTTP orchestration driver (breadth/depth, resumable, paced)
+  run_scan.py         HTTP orchestration driver (breadth/depth, resumable, paced; July run)
+  run_pass.py         single-session driver for one pass (breadth/depth/cert); used for the December run
+  compare.py          domain-by-domain comparison of two runs -> metrics.json
+  make_charts.py      July-vs-December charts (SVG + PNG) from metrics.json (needs matplotlib)
   aggregate.py        results.jsonl + domain tags -> results.csv + summary.md
   verify_cf_block.py  cross-check the Cloudflare-fronted blind spot
 domains.csv        116,589 tagged domains (4,000-domain depth subsample)
@@ -61,7 +64,21 @@ summary.md         the aggregate findings (generated)
 
 ## Running
 
-Two orchestration modes, both free:
+The Worker's endpoints have no authentication, so between runs its public `workers.dev` URL is **off**
+(`"workers_dev": false` and `"preview_urls": false` in `wrangler.jsonc`) and the cron trigger is empty. To run a
+scan, set both URL flags to `true` and `npx wrangler deploy`; afterwards set them back to `false` and redeploy.
+
+**Re-run against the same list (December 2026 method).** One driver per pass, resumable, writing local JSONL:
+```
+python3 scripts/run_pass.py breadth --run-id breadth-<yyyy-mm> --out data/<run>/breadth.jsonl
+python3 scripts/run_pass.py depth   --run-id depth-<yyyy-mm>   --out data/<run>/depth.jsonl
+python3 scripts/run_pass.py cert    --run-id cert-<yyyy-mm>    --out data/<run>/cert.jsonl
+python3 scripts/compare.py results/2026-07-16/results.jsonl.zip results/<date>/results.jsonl.zip results/<date>/metrics.json
+python3 scripts/make_charts.py results/<date>/metrics.json results/<date>/charts
+```
+See `NOTES.md` §8 for what differed from July.
+
+The original July run used one of two orchestration modes, both free:
 
 **1. HTTP-driven (fast, operator-driven).** Each batch is one Worker invocation.
 ```
@@ -76,7 +93,8 @@ Note: the `*.workers.dev` endpoint rate-limits sustained concurrency; drive sequ
 `--pace` (concurrency 1). See `freetier.md`.
 
 **2. Unattended cron (robust, hands-off).** The Worker self-scans from an R2 cursor on a
-per-minute cron trigger — requests originate from Cloudflare's scheduler, so the inbound
+per-minute cron trigger (set `"crons": ["* * * * *"]` in `wrangler.jsonc`, redeploy, and empty it
+again afterwards) — requests originate from Cloudflare's scheduler, so the inbound
 rate-limiter never applies.
 ```
 # seed a run (POST the domain list to /seed), then the cron drains it at 50 domains/min:
@@ -93,9 +111,11 @@ through c-ares (see `NOTES.md` §7).
 ## Results
 
 **December 2026 re-run:** `results/2026-12-08/` (same domain list). Start with
-[`comparison.md`](results/2026-12-08/comparison.md). Hybrid PQC rose from 35.5 % to **55.7 %** of TLS 1.3
-endpoints at the edge, and the pooled estimate from 61.1 % to **73.6 %**. The root `summary.md` is a copy of
-the latest run's summary. The Worker's cron trigger is now off; `scripts/run_pass.py` drives a run directly.
+[`comparison.md`](results/2026-12-08/comparison.md), with charts in `charts/`. Counting each domain once, hybrid
+PQC rose from 35.4 % to **55.7 %** of TLS 1.3 endpoints at the edge, and the pooled estimate from 61.6 % to
+**73.6 %** (July's published row-weighted figures were 35.5 % and 61.1 %). On the 74,819 domains measured in both
+runs, 9,832 switched to hybrid and 530 went back. No post-quantum certificate was seen in either run. The root
+`summary.md` is a copy of the latest run's summary.
 
 `results/2026-07-16/` holds the committed dataset: `results.csv` (one row per domain × vantage,
 202,258 rows), `summary.md` (all aggregate findings), and `results.jsonl.zip` (the same 202,258
@@ -109,6 +129,14 @@ pooling in the locally-filled Cloudflare-fronted cohort (measurement-equivalence
 99.89 %) raises the population estimate to **61.1 %**. Cross-vantage variance is ~0 (single-vantage
 measurement generalises). See `results/2026-07-16/summary.md`, `methodology.md`, and `NOTES.md` for the full story
 and the caveats a reviewer will want.
+
+## Write-ups
+
+The scans are discussed on the [Kaysec blog](https://kaysec.spinsphere.xyz). Archived copies, with figures, are in
+the companion repository's [`articles/`](https://github.com/spinsphere/nzism-pqc-audit/tree/main/articles):
+
+- [Quantum Springtime: harvest now, decrypt later](https://github.com/spinsphere/nzism-pqc-audit/blob/main/articles/2026-08-06-quantum-springtime-harvest-now-decrypt-later/README.md) (6 August 2026), built on the July run.
+- [Nothing is broken yet. Move anyway.](https://github.com/spinsphere/nzism-pqc-audit/blob/main/articles/2026-12-08-nothing-is-broken-yet-move-anyway/README.md) (8 December 2026), which uses the December run.
 
 ## Responsible scanning
 
